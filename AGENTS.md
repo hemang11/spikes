@@ -80,3 +80,4 @@ The **agent** does the bookkeeping; the **human** makes the call.
 - When a spike is pursued: convert `PLAN.md` into `IMPLEMENTATION.md` in the
   new project's repo (not here), note the graduation in `ORPHANS.md`, and
   follow that project's own custom workflow.
+
