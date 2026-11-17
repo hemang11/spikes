@@ -1,0 +1,150 @@
+1. Somnath Jyotirlinga | Prabhas Patan, Gujarat
+2. Mallikarjuna Jyotirlinga | Srisailam, Andhra Pradesh
+3. Mahakaleshwar Jyotirlinga | Ujjain, Madhya Pradesh
+4. Omkareshwar Jyotirlinga | Omkareshwar, Madhya Pradesh
+5. Kedarnath | Kedarnath, Uttarakhand
+6. Bhimashankar Jyotirlinga | Pune district, Maharashtra
+7. Kashi Vishwanath | Varanasi, Uttar Pradesh
+8. Trimbakeshwar Jyotirlinga | Nashik, Maharashtra
+9. Baba Baidyanath Dham | Deoghar, Jharkhand
+10. Nageshwar Jyotirlinga | Dwarka, Gujarat
+11. Ramanathaswamy Temple | Rameswaram, Tamil Nadu
+12. Grishneshwar Jyotirlinga | Ellora, Maharashtra
+13. Badrinath Temple | Badrinath, Uttarakhand
+14. Gangotri Temple | Gangotri, Uttarakhand
+15. Yamunotri Temple | Yamunotri, Uttarakhand
+16. Dwarkadhish Temple | Dwarka, Gujarat
+17. Shri Jagannath Temple | Puri, Odisha
+18. Ganga Aarti, Dashashwamedh Ghat | Varanasi, Uttar Pradesh
+19. Subah-e-Banaras Ganga Aarti, Assi Ghat | Varanasi, Uttar Pradesh
+20. Ganga Aarti, Har Ki Pauri | Haridwar, Uttarakhand
+21. Ganga Aarti, Parmarth Niketan | Rishikesh, Uttarakhand
+22. Ganga Aarti, Triveni Ghat | Rishikesh, Uttarakhand
+23. Narmada Aarti, Gwarighat | Jabalpur, Madhya Pradesh
+24. Saryu Aarti, Naya Ghat | Ayodhya, Uttar Pradesh
+25. Yamuna Aarti, Vishram Ghat | Mathura, Uttar Pradesh
+26. Kshipra Aarti, Ramghat | Ujjain, Madhya Pradesh
+27. Godavari Aarti, Ramkund | Nashik, Maharashtra
+28. Sangam Aarti, Triveni Sangam | Prayagraj, Uttar Pradesh
+29. Mata Vaishno Devi | Katra, Jammu & Kashmir
+30. Kamakhya Temple | Guwahati, Assam
+31. Kalighat Kali Temple | Kolkata, West Bengal
+32. Dakshineswar Kali Temple | Kolkata, West Bengal
+33. Tarapith | Birbhum, West Bengal
+34. Jwalamukhi Temple | Kangra, Himachal Pradesh
+35. Chintpurni Temple | Una, Himachal Pradesh
+36. Naina Devi Temple | Bilaspur, Himachal Pradesh
+37. Mata Mansa Devi | Panchkula, Haryana
+38. Mansa Devi Temple | Haridwar, Uttarakhand
+39. Chamunda Devi Temple | Kangra, Himachal Pradesh
+40. Brajeshwari Devi Temple | Kangra, Himachal Pradesh
+41. Ambaji Temple | Banaskantha, Gujarat
+42. Pavagadh Mahakali Temple | Panchmahal, Gujarat
+43. Mahalakshmi Temple | Kolhapur, Maharashtra
+44. Tulja Bhavani Temple | Tuljapur, Maharashtra
+45. Saptashrungi Devi | Vani, Nashik, Maharashtra
+46. Renuka Devi Temple | Mahur, Maharashtra
+47. Vindhyavasini Devi | Mirzapur, Uttar Pradesh
+48. Maa Sharda Devi | Maihar, Madhya Pradesh
+49. Kamakshi Amman Temple | Kanchipuram, Tamil Nadu
+50. Meenakshi Amman Temple | Madurai, Tamil Nadu
+51. Chamundeshwari Temple | Mysuru, Karnataka
+52. Mookambika Temple | Kollur, Karnataka
+53. Attukal Bhagavathy Temple | Thiruvananthapuram, Kerala
+54. Chottanikkara Bhagavathy Temple | Ernakulam, Kerala
+55. Kanaka Durga Temple | Vijayawada, Andhra Pradesh
+56. Mumba Devi Temple | Mumbai, Maharashtra
+57. Mahalaxmi Temple | Mumbai, Maharashtra
+58. Jhandewalan Devi Temple | Delhi
+59. Kalkaji Mandir | Delhi
+60. Karni Mata Temple | Deshnoke, Rajasthan
+61. Tripura Sundari Temple | Udaipur, Tripura
+62. Maa Tarini Temple | Ghatagaon, Odisha
+63. Chandi Devi Temple | Haridwar, Uttarakhand
+64. Kheer Bhawani Temple | Tulmulla, Jammu & Kashmir
+65. Chhinnamastika Temple | Rajrappa, Jharkhand
+66. Shri Ram Janmabhoomi Mandir | Ayodhya, Uttar Pradesh
+67. Hanuman Garhi | Ayodhya, Uttar Pradesh
+68. Banke Bihari Temple | Vrindavan, Uttar Pradesh
+69. ISKCON Krishna Balaram Mandir | Vrindavan, Uttar Pradesh
+70. Prem Mandir | Vrindavan, Uttar Pradesh
+71. Shri Radha Rani Temple | Barsana, Uttar Pradesh
+72. Shri Krishna Janmasthan | Mathura, Uttar Pradesh
+73. Daan Ghati Temple, Govardhan | Govardhan, Uttar Pradesh
+74. Shrinathji Temple | Nathdwara, Rajasthan
+75. Govind Dev Ji Temple | Jaipur, Rajasthan
+76. Khatu Shyam Ji | Sikar, Rajasthan
+77. Salasar Balaji | Churu, Rajasthan
+78. Mehandipur Balaji | Dausa, Rajasthan
+79. Tirumala Venkateswara Temple | Tirupati, Andhra Pradesh
+80. Sri Padmavathi Ammavari Temple | Tiruchanur, Andhra Pradesh
+81. Sri Ranganathaswamy Temple | Srirangam, Tamil Nadu
+82. Guruvayur Sri Krishna Temple | Guruvayur, Kerala
+83. Sabarimala Sree Dharma Sastha Temple | Pathanamthitta, Kerala
+84. Sree Padmanabhaswamy Temple | Thiruvananthapuram, Kerala
+85. Udupi Sri Krishna Matha | Udupi, Karnataka
+86. Yadagirigutta Lakshmi Narasimha Temple | Yadadri, Telangana
+87. Simhachalam Varaha Lakshmi Narasimha Temple | Visakhapatnam, Andhra Pradesh
+88. Annavaram Satyanarayana Swamy Temple | Annavaram, Andhra Pradesh
+89. Bhadrachalam Sita Ramachandra Swamy Temple | Bhadrachalam, Telangana
+90. Vitthal Rukmini Temple | Pandharpur, Maharashtra
+91. ISKCON Mayapur (Sri Mayapur Chandrodaya Mandir) | Mayapur, West Bengal
+92. ISKCON Bangalore (Sri Radha Krishna Temple) | Bengaluru, Karnataka
+93. ISKCON Juhu (Sri Sri Radha Rasabihari) | Mumbai, Maharashtra
+94. Swaminarayan Akshardham | Delhi
+95. Swaminarayan Akshardham | Gandhinagar, Gujarat
+96. Ranchhodraiji Temple | Dakor, Gujarat
+97. Sanwaliya Seth Temple | Chittorgarh, Rajasthan
+98. Ram Raja Temple | Orchha, Madhya Pradesh
+99. Kanak Bhawan | Ayodhya, Uttar Pradesh
+100. Brahma Temple | Pushkar, Rajasthan
+101. Raghunath Temple | Jammu, Jammu & Kashmir
+102. Laxminarayan Temple (Birla Mandir) | Delhi
+103. Birla Mandir | Hyderabad, Telangana
+104. Mahabaleshwar Temple | Gokarna, Karnataka
+105. Murudeshwar Temple | Murudeshwar, Karnataka
+106. Arunachaleswarar Temple | Tiruvannamalai, Tamil Nadu
+107. Brihadeeswarar Temple | Thanjavur, Tamil Nadu
+108. Thillai Nataraja Temple | Chidambaram, Tamil Nadu
+109. Ekambareswarar Temple | Kanchipuram, Tamil Nadu
+110. Lingaraj Temple | Bhubaneswar, Odisha
+111. Amarnath Cave Temple | Jammu & Kashmir
+112. Tungnath Temple | Rudraprayag, Uttarakhand
+113. Neelkanth Mahadev Temple | Rishikesh, Uttarakhand
+114. Babulnath Temple | Mumbai, Maharashtra
+115. Srikalahasti Temple | Srikalahasti, Andhra Pradesh
+116. Vadakkunnathan Temple | Thrissur, Kerala
+117. Baijnath Temple | Kangra, Himachal Pradesh
+118. Jageshwar Dham | Almora, Uttarakhand
+119. Pashupatinath Temple | Mandsaur, Madhya Pradesh
+120. Bhojeshwar Temple | Bhojpur, Madhya Pradesh
+121. Dharmasthala Manjunatha Temple | Dharmasthala, Karnataka
+122. Shree Siddhivinayak Temple | Mumbai, Maharashtra
+123. Shrimant Dagdusheth Halwai Ganpati | Pune, Maharashtra
+124. Mayureshwar Temple (Ashtavinayak) | Morgaon, Maharashtra
+125. Ganpatipule Temple | Ratnagiri, Maharashtra
+126. Lalbaugcha Raja (seasonal pandal) | Mumbai, Maharashtra
+127. Khajrana Ganesh Temple | Indore, Madhya Pradesh
+128. Kanipakam Varasiddhi Vinayaka Temple | Chittoor, Andhra Pradesh
+129. Palani Murugan Temple | Palani, Tamil Nadu
+130. Tiruchendur Murugan Temple | Tiruchendur, Tamil Nadu
+131. Kukke Subramanya Temple | Dakshina Kannada, Karnataka
+132. Sankat Mochan Hanuman Temple | Varanasi, Uttar Pradesh
+133. Kainchi Dham | Nainital, Uttarakhand
+134. Shri Saibaba Samadhi Mandir | Shirdi, Maharashtra
+135. Shani Shingnapur | Ahmednagar, Maharashtra
+136. Hanuman Mandir, Connaught Place | Delhi
+137. Kal Bhairav Temple | Ujjain, Madhya Pradesh
+138. Kaal Bhairav Temple | Varanasi, Uttar Pradesh
+139. Annapurna Devi Temple | Varanasi, Uttar Pradesh
+140. Jagannath Temple | Ahmedabad, Gujarat
+141. Gorakhnath Temple | Gorakhpur, Uttar Pradesh
+142. Bade Hanuman (Lete Hanuman) Temple | Prayagraj, Uttar Pradesh
+143. Shri Mangueshi Temple | Ponda, Goa
+144. Shri Shantadurga Temple | Kavlem, Goa
+145. Harsiddhi Mata Temple | Ujjain, Madhya Pradesh
+146. Pitambara Peeth | Datia, Madhya Pradesh
+147. Chhatarpur Temple | Delhi
+148. Kateel Durgaparameshwari Temple | Dakshina Kannada, Karnataka
+149. Belur Math (evening aarti) | Howrah, West Bengal
+150. Maa Bamleshwari Temple | Dongargarh, Chhattisgarh

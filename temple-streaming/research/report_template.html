@@ -1,0 +1,359 @@
+<title>Temple Streaming Spike</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~70ch) for the narrative, widening to a full-width ledger for the 150-site rights map. Lamp-lit marigold accent on cool paper; indigo ink. */
+:root {
+  --paper: #f7f7fb;
+  --panel: #ffffff;
+  --ink: #1d1b3a;
+  --muted: #5d5b78;
+  --rule: #dcdbe8;
+  --accent: #b86e00;        /* marigold / brass diya */
+  --accent-soft: #fbefd9;
+  --tender: #8a3ffc;
+  --streaming: #0f7b5f;
+  --notstreaming: #b42318;
+  --unknown: #6b6a80;
+  --warn-bg: #fdecea;
+  --font-head: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12111f; --panel: #1b1a2d; --ink: #ecebf7; --muted: #a6a4c2; --rule: #2f2d48;
+    --accent: #f2a93b; --accent-soft: #3a2a12; --tender: #b48cff; --streaming: #4cc9a0;
+    --notstreaming: #ff8a7a; --unknown: #a3a2b8; --warn-bg: #3a1c1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12111f; --panel: #1b1a2d; --ink: #ecebf7; --muted: #a6a4c2; --rule: #2f2d48;
+  --accent: #f2a93b; --accent-soft: #3a2a12; --tender: #b48cff; --streaming: #4cc9a0;
+  --notstreaming: #ff8a7a; --unknown: #a3a2b8; --warn-bg: #3a1c1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-body);
+  font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.col { max-width: 72ch; margin-inline: auto; }
+.wide { max-width: 1280px; margin-inline: auto; }
+header.hero { display: grid; gap: 10px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); margin-bottom: 36px; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-head); font-weight: 700; font-size: 28px; line-height: 1.2; margin: 56px 0 12px; text-wrap: balance; }
+h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; margin: 28px 0 6px; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.quote { font-size: 22px; font-weight: 500; color: var(--accent); margin: 4px 0 0; }
+.quote small { display: block; font-size: 15px; color: var(--muted); font-weight: 400; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-data); font-size: 13px; color: var(--muted); }
+.verdict { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 16px 18px; border-radius: 4px; margin: 18px 0; }
+.verdict strong { display: block; font-size: 18px; margin-bottom: 4px; }
+.alert { background: var(--warn-bg); border-left: 4px solid var(--notstreaming); padding: 14px 18px; border-radius: 4px; margin: 18px 0; }
+.timeline { display: grid; gap: 14px; margin: 16px 0; }
+.step { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; }
+.step .v { font-family: var(--font-data); font-size: 13px; color: var(--accent); padding-top: 3px; }
+.step p { margin: 0; }
+.tablewrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+table.simple { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.simple th, table.simple td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.simple th { font-family: var(--font-data); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+table.simple tr:last-child td { border-bottom: 0; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-data); }
+
+/* Tier bar */
+.tierbar { display: flex; height: 34px; border-radius: 5px; overflow: hidden; margin: 14px 0 8px; }
+.tierbar div { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-data); font-size: 13px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+.t-tender { --c: var(--tender); background: var(--tender); }
+.t-streaming { --c: var(--streaming); background: var(--streaming); }
+.t-not { --c: var(--notstreaming); background: var(--notstreaming); }
+.t-unknown { --c: var(--unknown); background: var(--unknown); }
+
+/* Rights map */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 10px; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.controls input[type="search"], .controls select { font: inherit; font-size: 15px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.controls input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.count { font-family: var(--font-data); font-size: 13px; color: var(--muted); }
+table.map { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 14.5px; }
+table.map th { position: sticky; top: 0; background: var(--panel); text-align: left; padding: 10px; font-family: var(--font-data); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--rule); }
+table.map td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.map tr.row { cursor: pointer; }
+table.map tr.row:hover td { background: var(--accent-soft); }
+table.map tr.detail td { background: var(--paper); padding: 16px 18px; }
+.pill { display: inline-block; font-size: 12px; font-family: var(--font-data); padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.conf { font-family: var(--font-data); font-size: 12px; }
+.conf.low { color: var(--notstreaming); }
+.conf.medium { color: var(--accent); }
+.conf.high { color: var(--streaming); }
+.name { font-weight: 700; }
+.sub { color: var(--muted); font-size: 13px; }
+.clip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+dl.kv { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 8px 18px; margin: 0; }
+dl.kv dt { font-family: var(--font-data); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 3px; }
+dl.kv dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 640px) { dl.kv { grid-template-columns: 1fr; gap: 2px; } dl.kv dd { margin-bottom: 10px; } .step { grid-template-columns: 1fr; gap: 2px; } }
+.srcs { font-size: 14px; overflow-wrap: anywhere; }
+footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { table.map tr.row td { transition: background .12s; } }
+</style>
+
+<div class="col">
+  <header class="hero">
+    <div class="eyebrow">Spike report · temple-streaming · 17 Nov 2026 · status: active</div>
+    <h1>Temple Streaming</h1>
+    <p class="quote">"अगर भगवान का बुलावा आएगा तो चले जाएंगे"<small>"If it is God's will, we will be able to visit." The founder's mother. This product is for everyone who is still waiting for that call.</small></p>
+    <div class="meta"><span>Owner: founder</span><span>Research: desk only, 6 AI agents</span><span>Sites mapped: 150</span></div>
+  </header>
+
+  <section>
+    <h2 id="summary">Summary</h2>
+    <p>The idea: one platform where anyone can watch the live aarti of India's most revered temples and ghats, rewatch past aartis, and donate with the full amount going to the temple. Phase 1 licenses feeds that temples already produce, the way Disney+ Hotstar streams IPL without owning the cameras. Later, our own production makes every temple look the same.</p>
+    <div class="verdict"><strong>Recommendation: go, but prove temple deals before building at scale.</strong>The streaming technology is the easy part. The hard parts are getting rights from each temple, running the aarti schedule, and holding a single quality standard across all of them. The research shows these are real but solvable, and that the ad and replay model must be agreed temple by temple.</div>
+    <div class="alert"><strong>Time-sensitive:</strong> Tulja Bhavani (Tuljapur) has an open e-tender, No. 762, "for broadcasting online darshan", published 17 Nov 2026 with bids due <strong>2 Dec 2026, 17:00</strong> on mahatenders.gov.in. Found by an agent and not yet verified by a person.</div>
+  </section>
+
+  <section>
+    <h2 id="evolution">How the idea took shape</h2>
+    <div class="timeline">
+      <div class="step"><div class="v">v1</div><p><strong>For Mom.</strong> A simple page of official YouTube aarti streams with outbound donation links. Weekend-sized. Market check found Sri Mandir, i2i Live, Shemaroo Bhakti, Tata Play Darshan and many temple-run channels.</p></div>
+      <div class="step"><div class="v">v2</div><p><strong>Real platform.</strong> Own streaming instead of YouTube embeds, past aartis stored for replay, donations through the platform with split payments to temples, and broad temple coverage.</p></div>
+      <div class="step"><div class="v">v3</div><p><strong>Top 100, product first.</strong> Focus on the most revered temples and ghat aartis. The real work is broadcast-rights fees, schedule operations, and identical quality everywhere. Revenue: subscriptions (platform-wide or per temple) plus ads before and after the aarti, never during.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="market">Who already does this</h2>
+    <div class="tablewrap"><table class="simple">
+      <thead><tr><th>Player</th><th>What they offer</th><th>Relevance</th></tr></thead>
+      <tbody>
+        <tr><td>Sri Mandir (AppsForBharat)</td><td>Online puja and chadhava at 70+ temples, some live darshan. Raised about USD 38M (Series B and C, 2025).</td><td>Best-funded player; has an official deal with the Kangra district administration.</td></tr>
+        <tr><td>Tata Play Darshan</td><td>About Rs 60/month for 9 shrines, including Kashi Vishwanath and Somnath.</td><td>The paid product already in this space.</td></tr>
+        <tr><td>Utsav portal (Ministry of Tourism)</td><td>Free live darshan for Somnath, Mahakal, Omkareshwar, Kashi, Har Ki Pauri.</td><td>Free viewing is common, so paying needs a reason.</td></tr>
+        <tr><td>DD / Prasar Bharati, JioTV, MH1, Shemaroo</td><td>Carry Ram Mandir, Amarnath, the Kangra temples, Lalbaugcha Raja.</td><td>Hold or share rights at several top sites.</td></tr>
+        <tr><td>Temple-run channels</td><td>TTD's SVBC, ISKCON, Siddhivinayak, Dagdusheth and many more on YouTube.</td><td>Feeds exist; quality and look vary widely.</td></tr>
+        <tr><td>Small vendors and apps</td><td>i2i Live, MyPujaLIVE, rixCast (Goa), Suyogya Media (Banke Bihari).</td><td>Potential partners for production, or competitors.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The gap: no one offers one calm, consistent, premium aarti experience across the top temples, with a replay library and nothing pushing paid pujas.</p>
+  </section>
+
+  <section>
+    <h2 id="model">The business model</h2>
+    <h3>Rights work like IPL</h3>
+    <p>Hotstar has no cameras at IPL. It buys rights from BCCI and receives a professional feed. For us, each temple is the rights holder. Big trusts already sell feed rights by tender, typically for 2 to 3 years with a royalty. We cannot pull a temple's YouTube stream and re-host it.</p>
+    <h3>Three kinds of temple deal</h3>
+    <div class="tablewrap"><table class="simple">
+      <thead><tr><th>Tier</th><th>Examples</th><th>Deal</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill t-tender">Tender / licensed</span></td><td>Shirdi, Vaishno Devi, Kashi, Siddhivinayak, Tulja Bhavani</td><td>Bid or wait for the term to end; royalty; strict rules.</td></tr>
+        <tr><td><span class="pill t-streaming">Already streaming</span></td><td>Mahakal, Khatu Shyam, ISKCON, Dagdusheth, Ambaji</td><td>Non-exclusive licence of their feed; fee or revenue share; we add our graphics package.</td></tr>
+        <tr><td><span class="pill t-not">Not streaming</span></td><td>Many famous temples and ghats</td><td>We install and run a standard camera kit; pay a fee or share revenue.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Revenue</h3>
+    <ul>
+      <li><strong>Subscriptions:</strong> platform-wide, or a pass for one temple (for example Mahakal only).</li>
+      <li><strong>Ads before and after the aarti, never during.</strong> Some temples forbid ads entirely (see findings).</li>
+      <li><strong>Reasons to pay</strong> when viewing is free elsewhere: past aartis, better quality, remote seva. Annavaram has sold a paid remote ritual for Rs 1,116.</li>
+    </ul>
+    <h3>Donations: 100% to the temple</h3>
+    <ul>
+      <li>Never hold the money. Use a licensed payment aggregator's split-payment product (for example Razorpay Route), with each temple paid directly.</li>
+      <li>An unconditional donation is generally outside GST (CBIC circular 116/35/2019). Paid sevas can be taxable. Confirm with a CA, along with 80G receipts, FCRA for NRI donors, and platform TDS/TCS.</li>
+      <li>Show a Donate button only for temples that have signed. Siddhivinayak filed a police complaint against an app that collected without consent; Ayodhya, Shirdi, Somnath and Badrinath-Kedarnath have all warned publicly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="ops">Running it: schedule and quality</h2>
+    <h3>When to go live</h3>
+    <p>Each temple has its own aartis, and times shift with season, festivals (Shivratri runs all night), eclipses (temples close) and closures (Char Dham shuts for about 6 months). We need a per-temple calendar, with the temple as source of truth, cross-checked against the panchang. Most aartis cluster around sunrise and sunset, so the control room's busiest windows are about 5 to 7 am and 6 to 8 pm.</p>
+    <h3>One broadcast standard</h3>
+    <ul>
+      <li>A one-page spec: camera angles (sanctum wide, deity close-up, aarti plate), clear bells and chanting, lighting, backup uplink.</li>
+      <li>Our graphics package on every feed: same intro and outro, temple name, aarti name, date and tithi.</li>
+      <li>A central control room that watches every feed, checks quality and logs each aarti delivered.</li>
+      <li>A contract SLA: share of scheduled aartis delivered, with penalties both ways.</li>
+      <li>Respect for sanctity rules: no-filming zones, sanctum limits, no editing of the deity.</li>
+    </ul>
+    <h3>Streaming cost (for scale only)</h3>
+    <p>Managed services such as Cloudflare Stream list $1 per 1,000 minutes watched and $5 per 1,000 minutes stored per month. 100 temples with two 30-minute aartis a day add about $900 a month of storage every month if everything is kept, so the replay library needs a retention rule (for example 30 days plus festivals).</p>
+  </section>
+</div>
+
+<div class="wide">
+  <section>
+    <div class="col">
+      <h2 id="rights-map">Rights map: 150 temples and ghats</h2>
+      <p>Six research agents covered Jyotirlingas, Char Dham, Shakti Peeths, ghat aartis (Varanasi, Haridwar, Rishikesh, Ayodhya, Ujjain, Nashik and more), Vaishnava, Ganesh, Hanuman and regional temples. Select any row for full details and sources.</p>
+      <div class="tierbar" id="tierbar" role="img" aria-label="Sites by tier"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="col">
+      <h3>What the map shows</h3>
+      <ul>
+        <li><strong>Ad and replay rules differ by temple.</strong> Shirdi's 2025 tender bans ads and tickers on the feed and gives no rights to recordings. Vaishno Devi bans ads only during the aarti. Puri lets ad-free broadcast run free and asks channels with ads to share revenue. Mayapur TV takes no ads at all.</li>
+        <li><strong>Exclusive deals backfire.</strong> Puri's 2019 exclusive Rath Yatra auction (top bid Rs 54 lakh) was reversed after a PIL. Vaishno Devi's exclusive EOI was extended twice for poor response and needs a TV uplink licence.</li>
+        <li><strong>Filming is restricted at many top sites.</strong> Tamil Nadu banned camera phones in 52 temples from 1 Sep 2026; Kerala courts limit filming at Sabarimala and Guruvayur; Char Dham sanctums are closed to cameras; Puri, Lingaraj and both Akshardhams ban phones and cameras.</li>
+        <li><strong>One deal can cover several temples.</strong> The Kangra district administration (3 temples), Tamil Nadu HR&amp;CE, Chinchwad Devasthan Trust (4 Ashtavinayak temples), TTD.</li>
+        <li><strong>Governance risk.</strong> Court-run or disputed management at Banke Bihari, Kalkaji, Chandi Devi, Gokarna and Shani Shingnapur; management rotates every 2 years at Udupi; the ghat aartis at Ujjain Ram Ghat and Nashik Ramkund are contested.</li>
+        <li><strong>Fake and compromised sites.</strong> Fake "official" sites for Dakshineswar and Vindhyachal; srirangam.org hosts a betting site; Siddhivinayak's homepage showed unrelated gambling links. Verify every contact and donation link.</li>
+        <li><strong>Easiest first partners.</strong> Temples that stream and own their feed: Dagdusheth, Ganpatipule, ISKCON temples, Khatu Shyam, Mehandipur, Ambaji, Saptashrungi.</li>
+      </ul>
+      <div class="alert"><strong>Read with care:</strong> <span id="lowcount"></span> of 150 rows are low confidence. The agents' shared web-search limit ran out midway, so later sites in each batch were researched from official sites and Wikipedia only. Every row is a draft to verify before outreach.</div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Filter sites">
+      <button class="chip" type="button" data-tier="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-tier="Tender / licensed" aria-pressed="false">Tender / licensed</button>
+      <button class="chip" type="button" data-tier="Already streaming" aria-pressed="false">Already streaming</button>
+      <button class="chip" type="button" data-tier="Not streaming" aria-pressed="false">Not streaming</button>
+      <button class="chip" type="button" data-tier="Unknown" aria-pressed="false">Unknown</button>
+      <select id="conf" aria-label="Confidence">
+        <option value="all">Any confidence</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <input id="q" type="search" placeholder="Search name, state, deity, body…" aria-label="Search sites">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap" style="max-height: 78vh; overflow: auto;">
+      <table class="map">
+        <thead><tr><th>#</th><th>Site</th><th>Tier</th><th>Managed by</th><th>How it streams today</th><th>Aarti schedule</th><th>Conf.</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2 id="next">Open questions and next steps</h2>
+    <ul>
+      <li>Verify the Tulja Bhavani tender and decide whether to read it in full before 2 Dec 2026.</li>
+      <li>Fill in the 100 low-confidence and Unknown rows with a fresh search allowance.</li>
+      <li>Rank the 150 into a top 100 and choose a 5-temple pilot: one tender temple, one self-streaming temple, one non-streaming temple, plus two more.</li>
+      <li>Write the one-page broadcast standard and use it in every temple conversation.</li>
+      <li>Price the subscription against Tata Play Darshan (about Rs 60/month) and free feeds.</li>
+      <li>CA and lawyer review: donation tax, 80G, FCRA, payment aggregator, broadcasting approvals.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="method">Method and sources</h2>
+    <p>Desk research on 17 Nov 2026: web search and official pages, plus six parallel AI research agents each covering 25 sites against a fixed brief (no facts invented; "not found" where unknown; source URLs per row). Two rows were corrected by hand (Siddhivinayak and Pandharpur moved to Tender / licensed based on tender documents). Nothing here has been confirmed with any temple. The full data is in <span class="num">research/temple_rights_map.xlsx</span> in the spike folder.</p>
+    <p class="srcs">Key sources:
+      <a href="https://techcrunch.com/2025/06/30/sri-mandir-keeps-investors-hooked-as-digital-devotion-grows" target="_blank" rel="noopener">Sri Mandir funding (TechCrunch)</a> ·
+      <a href="https://www.tataplay.com/dth/services/devotion/darshan" target="_blank" rel="noopener">Tata Play Darshan</a> ·
+      <a href="https://sai.org.in/sites/default/files/Extension%202%20wt%20dates.pdf" target="_blank" rel="noopener">Shirdi tender</a> ·
+      <a href="https://www.siddhivinayak.org/wp-content/uploads/2022/12/Live_Darshan_Tender.pdf" target="_blank" rel="noopener">Siddhivinayak tender</a> ·
+      <a href="https://www.maavaishnodevi.org/sites/default/files/2023-12/EOIDocument.pdf" target="_blank" rel="noopener">Vaishno Devi EOI</a> ·
+      <a href="https://developers.cloudflare.com/stream/pricing" target="_blank" rel="noopener">Cloudflare Stream pricing</a> ·
+      <a href="https://razorpay.com/docs/payments/route/" target="_blank" rel="noopener">Razorpay Route</a> ·
+      <a href="https://www.gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-116.pdf" target="_blank" rel="noopener">CBIC circular 116</a> ·
+      <a href="https://www.oneindia.com/mumbai/dont-fall-prey-to-fake-siddhivinayak-temple-apps-3600403.html" target="_blank" rel="noopener">Siddhivinayak complaint</a> ·
+      <a href="https://theprint.in/india/delhi-hc-refuses-to-restrain-pvt-channel-from-telecasting-golden-temple-gurbani/3015014/" target="_blank" rel="noopener">Golden Temple rights dispute</a>
+    </p>
+  </section>
+  <footer>Draft for internal review. Not legal, tax or financial advice. Verify every fact with the temple or a primary source before use.</footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+const TIERS = [
+  ["Tender / licensed", "t-tender"],
+  ["Already streaming", "t-streaming"],
+  ["Not streaming", "t-not"],
+  ["Unknown", "t-unknown"],
+];
+const cls = Object.fromEntries(TIERS);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+
+// tier bar
+const bar = document.getElementById("tierbar"), legend = document.getElementById("legend");
+TIERS.forEach(([t, c]) => {
+  const n = DATA.filter(r => r.tier === t).length;
+  const d = document.createElement("div");
+  d.className = c; d.style.flex = String(n); d.textContent = n; d.title = `${t}: ${n}`;
+  bar.appendChild(d);
+  const l = document.createElement("span"); l.className = c; l.style.background = "none";
+  l.textContent = `${t} · ${n}`; legend.appendChild(l);
+});
+document.getElementById("lowcount").textContent = DATA.filter(r => String(r.confidence).toLowerCase() === "low").length;
+
+const FIELDS = [
+  ["why_reputed", "Why reputed"], ["category", "Category"], ["deity_tradition", "Deity / tradition"],
+  ["managing_body", "Managing body"], ["managing_body_type", "Body type"],
+  ["official_stream_channels", "Official streams"], ["third_party_streams", "Third-party streams"],
+  ["rights_holder_and_term", "Rights holder and term"], ["tender_links", "Tender links"],
+  ["aarti_schedule", "Aarti schedule"], ["schedule_variations", "Schedule changes"],
+  ["filming_rules", "Filming rules"], ["ads_or_content_restrictions", "Ad / content rules"],
+  ["online_donation", "Online donation"], ["existing_aggregator_presence", "On other apps"],
+  ["opportunity_notes", "How to approach"], ["sources", "Sources"], ["last_checked", "Last checked"],
+];
+
+let tier = "all", conf = "all", q = "", open = new Set();
+const tbody = document.getElementById("rows");
+function render() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = DATA.filter(r =>
+    (tier === "all" || r.tier === tier) &&
+    (conf === "all" || String(r.confidence).toLowerCase() === conf) &&
+    words.every(w => [r.name, r.location, r.deity_tradition, r.category, r.managing_body].join(" ").toLowerCase().includes(w)));
+  document.getElementById("count").textContent = `${rows.length} of ${DATA.length}`;
+  tbody.innerHTML = rows.map(r => {
+    const c = String(r.confidence).toLowerCase();
+    let h = `<tr class="row" tabindex="0" data-id="${r.id}" aria-expanded="${open.has(r.id)}">
+      <td class="num">${r.id}</td>
+      <td><div class="name">${esc(r.name)}</div><div class="sub">${esc(r.location)}</div></td>
+      <td><span class="pill ${cls[r.tier] || "t-unknown"}">${esc(r.tier)}</span></td>
+      <td><div class="clip">${esc(r.managing_body)}</div></td>
+      <td><div class="clip">${esc(r.official_stream_channels)}</div></td>
+      <td><div class="clip">${esc(r.aarti_schedule)}</div></td>
+      <td><span class="conf ${c}">${esc(c)}</span></td></tr>`;
+    if (open.has(r.id)) {
+      h += `<tr class="detail"><td colspan="7"><dl class="kv">${FIELDS.map(([k, label]) =>
+        `<dt>${label}</dt><dd>${linkify(r[k] || "not found")}</dd>`).join("")}</dl></td></tr>`;
+    }
+    return h;
+  }).join("") || `<tr><td colspan="7">No sites match these filters. Clear the search or pick another tier.</td></tr>`;
+}
+function toggle(el) {
+  const id = Number(el.dataset.id);
+  open.has(id) ? open.delete(id) : open.add(id);
+  render();
+}
+tbody.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("tr.row"); if (tr) toggle(tr);
+});
+tbody.addEventListener("keydown", e => {
+  const tr = e.target.closest("tr.row");
+  if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); }
+});
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  tier = b.dataset.tier;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+document.getElementById("conf").addEventListener("change", e => { conf = e.target.value; render(); });
+document.getElementById("q").addEventListener("input", e => { q = e.target.value; render(); });
+render();
+</script>
