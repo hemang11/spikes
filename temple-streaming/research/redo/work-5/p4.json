@@ -1,0 +1,35 @@
+{
+  "128": {
+    "schedule_variations": "21-day Brahmotsavams around Vinayaka Chaturthi (Incredible India event page); timings change on festivals without notice"
+  },
+  "129": {
+    "official_stream_channels": "No regular official live stream found; official site palanimurugan.hrce.tn.gov.in (connection refused during check); puja chants uploaded to temple website and YouTube (TOI via inkl, date unclear; channel not identified); Kumbabhishekam broadcast live (event-only)",
+    "aarti_schedule": "Aggregators only (official site unreachable): Viswaroopa ~5:40, Vila Pooja ~6:50, Uchikala ~12:00, Sayaraksha ~17:30, Rakkala ~20:00; temple ~5:30-21:00",
+    "schedule_variations": "Thaipusam, Panguni Uthiram, Kanda Sashti; early opening on festival days; eclipse closures; paid 'break darshan' introduced at Palani, Tiruchendur, Tiruvannamalai (DT Next)",
+    "filming_rules": "One of 52 TN HR&CE temples under the 2026 phone restriction: phones now allowed if switched off (optional Rs 5 deposit), but photography, videography and selfies of idols/pujas remain banned, incl. posting on social media (DT Next, 14 Oct 2026)",
+    "online_donation": "Via official site palanimurugan.hrce.tn.gov.in (online darshan, abhishekam, rope car, golden chariot bookings per secondary sources); e-hundi/80G page not verified",
+    "opportunity_notes": "Strict HR&CE ban on idol/puja filming means any feed must be an HR&CE-sanctioned production; a department-level deal could cover Palani + Tiruchendur. Thaipusam diaspora (Malaysia/Singapore, cf. Astro) is a paid-subscription angle.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.dtnext.in/news/tamilnadu/tamil-nadu-eases-mobile-phone-restrictions-at-52-temples-bans-photography-and-selfies",
+      "https://www.dtnext.in/amp/story/news/tamilnadu/palani-tiruchendur-tiruvannamalai-temples-to-introduce-break-darshan-839634",
+      "https://indiathrills.com/palani-murugan-temple-darshan-timings-and-online-booking"
+    ]
+  },
+  "130": {
+    "official_stream_channels": "No regular official daily stream found; official site tiruchendurmurugan.hrce.tn.gov.in (connection refused during check); blog claims a 'live darshan facility' launched (unverified)",
+    "third_party_streams": "Soorasamharam carried live by DD Tamil, local TV and YouTube channels (event-only)",
+    "aarti_schedule": "Aggregators: Viswaroopa ~5:10, Uchikala ~12:00, Sayaraksha ~17:15, Palliarai ~19:30-21:00. Temple administration (DT Next, Aug 2026): paid queue closes 18:30, general 19:00, doors close 21:00 after night abhishekam and Palliyarai",
+    "schedule_variations": "Margazhi month revised timings; eclipse changes; Kanda Sashti (Oct-Nov) 6-day festival; special darshan cancelled on specific days; Kumbabhishekam held Jul 2025 (Organiser); paid 'break darshan' introduced",
+    "filming_rules": "One of 52 TN HR&CE temples under the 2026 phone restriction: phones allowed if switched off (optional Rs 5 deposit), but photography, videography and selfies of idols/pujas banned, incl. social media posting (DT Next, 14 Oct 2026)",
+    "online_donation": "Via official site tiruchendurmurugan.hrce.tn.gov.in (online ticket booking reported); e-hundi/80G page not verified",
+    "opportunity_notes": "Soorasamharam is a marquee annual live event already on DD/YouTube; with a statewide filming ban, HR&CE is the only licensor. Pitch HR&CE for event rights plus a sanctioned daily aarti feed.",
+    "confidence": "medium",
+    "add_sources": [
+      "https://www.dtnext.in/news/tamilnadu/tamil-nadu-eases-mobile-phone-restrictions-at-52-temples-bans-photography-and-selfies",
+      "https://www.dtnext.in/news/tamilnadu/tiruchendur-temple-introduces-timing-restrictions-for-evening-darshan-check-details-here",
+      "https://www.dtnext.in/amp/story/news/tamilnadu/palani-tiruchendur-tiruvannamalai-temples-to-introduce-break-darshan-839634",
+      "https://organiser.org/2025/07/07/301501/bharat/tamil-nadu-sea-of-devotees-throng-thiruchendur-to-witness-kumbabhishekam-of-bhagwan-murugan/"
+    ]
+  }
+}

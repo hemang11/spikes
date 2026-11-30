@@ -112,9 +112,14 @@ def main():
         summary.append([t, sum(1 for r in rows if r["tier"] == t), meaning[t]])
     summary.append(["Total", len(rows), ""])
     summary.append(["", "", ""])
-    summary.append(["Confidence", "Sites", ""])
+    summary.append(["Confidence", "Sites", "Meaning (the research agent's own rating of how sure it is the row's facts are correct; not a statistical score)"])
+    conf_help = {
+        "high": "Key facts (who runs it, whether it streams, stream link, aarti times) from official sources: temple site or YouTube, government page, tender document.",
+        "medium": "Most key facts found, but some only from news reports.",
+        "low": "Key facts missing, conflicting, or only from travel/aggregator sites. Do not rely on it yet.",
+    }
     for c in ["high", "medium", "low"]:
-        summary.append([c, sum(1 for r in rows if str(r.get("confidence", "")).lower() == c), ""])
+        summary.append([c, sum(1 for r in rows if str(r.get("confidence", "")).lower() == c), conf_help[c]])
     summary.append(["", "", ""])
     summary.append(["Note", "", "Desk research by AI agents on 2026-11-17. Draft only: verify every fact with the temple or primary source before use."])
 

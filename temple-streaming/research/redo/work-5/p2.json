@@ -1,0 +1,36 @@
+{
+  "118": {
+    "managing_body": "Shri Jageshwar Mandir Prabandhan Samiti (Trust), Almora (trust since 16 June 2014; contact points include DM office Almora and SDM Bhanoli per official site); ASI protects the monument",
+    "managing_body_type": "Other (govt-linked trust under Almora district administration; chair not confirmed)",
+    "official_stream_channels": "Official site jageshwar-jyotirlinga.uk.gov.in (has registered login to book puja/path/aarti/bhog and a donation page); no live stream found",
+    "aarti_schedule": "Aarti times not published on official site (bookable aarti exists). Official notice: darshan 6:30-18:00, pujas 7:00-16:30 in fixed slots (notice undated, may be COVID-era). Third party: evening aarti 18:00-19:00",
+    "schedule_variations": "Open 365 days (official site); official notice capped pujas at 100/day (advance booking) and darshan at ~1,000 passes/day, 10-min max (undated, possibly outdated); Shravan festival (Jul-Aug) and Maha Shivaratri; Incredible India gives 5:00-18:00 winter / 4:30-19:30 summer",
+    "online_donation": "Official donation/booking page: https://jageshwar-jyotirlinga.uk.gov.in/common/bookdonation (80G not stated in snippet)",
+    "opportunity_notes": "State-backed trust with its own booking portal and active CM/Governor attention (Rs 76.78 cr projects, Shravan promotion); pitch a Shravan live feed + paid remote puja via Almora DM/trust. Site was unreachable during check.",
+    "confidence": "medium",
+    "add_sources": [
+      "https://jageshwar-jyotirlinga.uk.gov.in/",
+      "https://jageshwar-jyotirlinga.uk.gov.in/common/abouttemple",
+      "https://jageshwar-jyotirlinga.uk.gov.in/common/bookdonation",
+      "https://www.latestly.com/agency-news/india-news-uttarakhand-cm-dhami-offer-prayers-at-jageshwar-dham-lays-foundation-stone-for-six-development-projects-worth-rs-76-78-crore-7181001.html"
+    ]
+  },
+  "119": {
+    "managing_body": "Shri Pashupatinath Temple Prabandh (management) Committee, chaired ex officio by the Mandsaur District Collector (FPJ reports 2022-2025); manager Rahul Runwal",
+    "managing_body_type": "Other (district-administration-led committee)",
+    "official_stream_channels": "not found (no own website/YouTube found); utsav.gov.in lists a 'view-darshan' page for the temple (could not be loaded, certificate error)",
+    "third_party_streams": "not found",
+    "aarti_schedule": "Aggregators only: Mangala/Shringar 7:30, Abhishek 10:00, Rajbhog 11:00, Shringar 16:00, Sandhya 19:00 (Bhakti Bharat); OneIndia differs (Mangala 5:00, Bhog 12:00, Sandhya 18:30)",
+    "schedule_variations": "Open ~5:00/6:00-21:30/22:00 (sources vary); Maha Shivaratri rush; annual Pashupatinath mela (Nov, Incredible India); Rs 25 cr Pashupatinath Lok complex inaugurated Jan 2026; temple dress code for devotees",
+    "existing_aggregator_presence": "Yatradham puja listings (Laghu Rudrabhishek, Bilwarchan; third party); utsav.gov.in darshan listing",
+    "opportunity_notes": "Collector-chaired committee with new Pashupatinath Lok complex and state push (ITCX 2025 showcase); pitch a streaming/production partnership to the Collector's office, anchored on Shivaratri and the Nov mela.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.freepressjournal.in/indore/madhya-pradesh-pashupatinath-temple-gains-global-recognition-in-itcx-2025",
+      "https://www.freepressjournal.in/indore/mp-now-mandsaurs-ashtamukhi-shri-pashupatinath-mahadev-temple-asks-devotees-to-dress-decently-on-premises",
+      "https://www.freepressjournal.in/indore/mp-news-cm-mohan-yadav-inaugurates-25-crore-grand-pashupatinath-lok-complex-in-mandsaur",
+      "https://www.utsav.gov.in/view-darshan/shri-pashupatinath-temple-1",
+      "https://www.incredibleindia.gov.in/en/festivals-and-events/madhya-pradesh/pashupatinath-mela"
+    ]
+  }
+}

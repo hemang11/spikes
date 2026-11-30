@@ -1,0 +1,49 @@
+{
+  "120": {
+    "managing_body": "ASI (Monument of National Importance; handed to ASI in 1951 per Raisen district info); worship led by a hereditary mahant (Patrika names 19th mahant Pawan Giri; single source, page not loadable). No temple committee found",
+    "managing_body_type": "Central govt (ASI monument; worship by mahant)",
+    "official_stream_channels": "not found (no website, YouTube or live page found)",
+    "aarti_schedule": "Not confirmed officially. Travel listings: aarti ~7:00, 12:00, 19:00; Aaj Tak (2014): five aartis on special days such as Sawan; open ~6:00-18:00/19:00",
+    "schedule_variations": "Maha Shivaratri is the main festival, with 3-day Bhojpur Mahotsav (MP Culture Dept); Sawan special aartis; UNESCO tentative list (2024)",
+    "opportunity_notes": "ASI-owned monument with a mahant doing worship; any filming needs ASI permission plus mahant consent. Best as Shivaratri/Bhojpur Mahotsav heritage content with MP Tourism/Culture, not daily aarti.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.aajtak.in/religion/story/story-of-indias-biggest-shivlinga-206406-2014-03-24",
+      "https://www.patrika.com/temples/world-s-largest-shivling-8391517/",
+      "https://worldheritagesite.org/tentative/the-bhojeshwar-mahadev-temple"
+    ]
+  },
+  "127": {
+    "managing_body": "Shree Ganpati Mandir Prabandh Samiti, Khajrana, Indore (organiser name on utsav.gov.in listing; management committee meetings reported by Amar Ujala 2023, Patrika 2026). Collector-chair claim unverified; head priest Ashok Bhatt (FPJ 2025)",
+    "managing_body_type": "Other (temple management committee; legal form not found)",
+    "tier": "Already streaming",
+    "official_stream_channels": "Live darshan page on Govt of India utsav.gov.in with the Samiti as organiser (page not loadable, certificate error); MP govt digital-darshan programme (FPJ). Own website (shriganeshkhajrana.com, from listing email) did not resolve; own YouTube not found",
+    "aarti_schedule": "Aggregators only, conflicting: Shubh Panchang morning 8:30-9:30, Sandhya 20:00-20:40, Shayan 21:00-21:40; Bhakti Bharat 8:00 and 20:00",
+    "schedule_variations": "Ganesh Chaturthi 10-day utsav, New Year (>4 lakh expected), Til Chaturthi fair (gold ornaments ~Rs 7 cr); revamp underway ahead of Simhastha 2028",
+    "online_donation": "Online donation reported only by aggregators (Shubh Panchang); FPJ (Apr 2025) says online booking of new Bhakt Sadan/hall 'to be launched soon'; donation boxes yield ~Rs 1.76 cr per count (FPJ). MP govt planning digital donations in temples (Jul 2026)",
+    "opportunity_notes": "High footfall and rich hundi; committee is digitising (bookings, digital donations). Pitch production upgrade of the utsav.gov.in feed plus split-payment donations, via the Samiti/Indore administration, timed to Simhastha 2028.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.freepressjournal.in/indore/indores-khajrana-ganesh-temple-gets-a-revamp-new-rest-house-ac-hall-open-check-price-as-online-booking-starts-soon",
+      "https://www.amarujala.com/news-archives/city-and-states-archives/khajrana-ganesh-mandir-indore-laddu-sweets-rate-2023-02-18",
+      "https://www.patrika.com/indore-news/khajrana-ganesh-temple-gold-coins-silver-dollars-and-dirhams-came-out-in-donation-box-19225951",
+      "https://www.freepressjournal.in/amp/indore/indore-khajrana-temples-coffers-touch-176-crore",
+      "https://www.freepressjournal.in/amp/indore/khajrana-temple-revamp-to-ease-simhastha-rush",
+      "https://navbharatlive.com/madhya-pradesh/bhopal/madhya-pradesh-plans-digital-donation-facilities-in-temples-1814069.html"
+    ]
+  },
+  "128": {
+    "official_stream_channels": "YouTube channels titled 'Kanipakam Official' (https://www.youtube.com/@Kanipakam, describes itself as the temple's official channel) and 'KANIPAKAM DEVASTHANAM official' (https://www.youtube.com/c/KANIPAKAMDEVASTHANAMofficial); ownership not verified against an official site. Paroksha seva viewed live on YouTube per secondary sources; seva site srikanipakadevasthanam.org (JS app, not verifiable)",
+    "schedule_variations": "21-day Brahmotsavams around Vinayaka Chaturthi (2026: 14 Sep-4 Oct per Incredible India); timings change on festivals without notice",
+    "online_donation": "Paroksha/pratyaksha seva, e-hundi and annadanam trust listed by secondary sources; seva booking at srikanipakadevasthanam.org (unverified as official)",
+    "opportunity_notes": "AP Endowments temple already selling paid paroksha (remote) sevas streamed on YouTube; pitch higher-quality production, replay library and diaspora subscriptions via the EO / Endowments Commissioner.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.youtube.com/@Kanipakam",
+      "https://www.youtube.com/c/KANIPAKAMDEVASTHANAMofficial",
+      "https://srikanipakadevasthanam.org/",
+      "https://www.incredibleindia.gov.in/en/festivals-and-events/andhra-pradesh/kanipakam-vinayaka-brahmotsavam",
+      "https://gokshetra.com/kanipakam-sri-varasiddhi-vinayaka-temple-guide-timings-book"
+    ]
+  }
+}

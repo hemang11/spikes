@@ -1,0 +1,15 @@
+{
+ "id": 102,
+ "managing_body": "Birla family trust (single travel source says 'Birla Trust and associated custodians'); exact trust name not found",
+ "official_stream_channels": "None found (no official website or YouTube channel located)",
+ "third_party_streams": "not found; only news-agency video of festival aartis (e.g. ANI Janmashtami 2024)",
+ "aarti_schedule": "Morning ~5:30-6:00, Sandhya ~18:45-19:00 (aggregators conflict; Delhi Tourism recommends morning and evening aarti but gives no times)",
+ "schedule_variations": "Open 4:30-13:30 and 14:30-21:00 (Delhi Tourism); Janmashtami (Delhi Police security advisory for Birla Mandir, 2024) and Diwali major festivals",
+ "filming_rules": "'Photography, Mobiles and cameras: Not allowed in the Temple' (Delhi Tourism, govt); exteriors and gardens OK per guides",
+ "confidence": "low",
+ "add_sources": [
+  "https://delhitourism.gov.in/tourist_place/birla_mandir.html",
+  "https://www.thestatesman.com/tag/birla-mandir"
+ ],
+ "opportunity_notes": "Strict no-photo/no-mobile rule and no stream: would need a produced, permissioned feed via the Birla trust. Lead (unverified): Hyderabad Birla Mandir is run by Hindusthan Charity Trust, Kolkata - check whether it also runs Delhi. Janmashtami is the strongest event candidate."
+}

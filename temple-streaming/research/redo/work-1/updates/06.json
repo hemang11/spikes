@@ -1,0 +1,23 @@
+{
+  "id": 6,
+  "managing_body": "Shree Kshetra Bhimashankar Trust / Bhimashankar Devasthan Trust (official site; Deputy Executive Trustee Madhukar Shastri Gavande quoted Jun 2026); 2026 access rules imposed by Pune district administration",
+  "managing_body_type": "Private trust",
+  "tier": "Not streaming",
+  "official_stream_channels": "None: official site (home, gallery, temple-schedule pages) has no live/YouTube/social stream link; no trust channel found in news search (Nov 2026)",
+  "third_party_streams": "No licensed feed found; darshya.pages.dev and Shubh Panchang show 'live darshan' pages with no trust attribution (unverified)",
+  "aarti_schedule": "Official schedule: opens 05:00, worship 05:00-05:30, Naivedyam puja 12:00-12:20, worship 14:45-15:20, worship 19:30-20:00, closes 21:30; festival Mahaarti 19:30",
+  "schedule_variations": "Closed 9 Jan-15 Jun 2026 for sabhamandap/stairs work; reopened 15 Jun 2026 with mandatory online registration, 1,000 devotees/day, 07:00-11:00, VIP darshan scrapped (FPJ); official notice still says 07:00-11:00; Shravan 2026 hours reported extended to 05:00-21:30 (search summary of Punekar News, page not fetched); festival Maha Poshak/Mahaarti/palki times on official site",
+  "filming_rules": "Mobile phones/photography/videography barred in sanctum, hall and premises during Shravan (Punekar News, Aug 2023, temple administration); no rule on official site",
+  "online_donation": "https://shreebhimashankar.com/en/donate/ (official); 80G not stated",
+  "opportunity_notes": "Greenfield: no official stream. Offer produce-and-operate (cameras, encoding, replay) at no cost to trust; the capped, registration-only darshan since Jun 2026 and phone bans strengthen the case for an official online darshan. Shravan Mondays are the launch window.",
+  "confidence": "medium",
+  "sources": [
+    "https://shreebhimashankar.com/en/",
+    "https://shreebhimashankar.com/en/temple-schedule/",
+    "https://shreebhimashankar.com/en/gallery/",
+    "https://www.freepressjournal.in/pune/pune-bhimashankar-temple-reopens-with-mandatory-online-registration-vip-darshan-and-recommendations-scrapped",
+    "https://www.punekarnews.in/pune-mobile-phone-usage-banned-amidst-growing-devotee-crowd-at-bhimashankar-temple/",
+    "https://www.punekarnews.in/pune-pune-over-6-lakh-devotees-visit-bhimashankar-temple-in-three-days-3-lakh-visit-on-shravan-monday/",
+    "https://www.freepressjournal.in/amp/pune/pune-bhimashankar-jyotirlinga-temple-to-remain-closed-during-mahashivratri-for-safety-development-works"
+  ]
+}

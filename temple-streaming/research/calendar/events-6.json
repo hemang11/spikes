@@ -1,0 +1,2293 @@
+[
+  {
+    "name": "Magh Mela Prayagraj 2027 (overall)",
+    "alt_names": "Magh Mela, Kalpavas, Mini Kumbh",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-15",
+    "end_date": "2027-03-06",
+    "key_moment": "Six main snans at Triveni Sangam; month-long Kalpavas from Paush Purnima (22 Jan) to Maghi Purnima (20 Feb)",
+    "date_confidence": "estimated",
+    "primary_sites": "Triveni Sangam and mela area, Prayagraj, Uttar Pradesh; Bade Hanuman (Lete Hanuman) temple",
+    "site_ids": [
+      28,
+      142
+    ],
+    "regions": "Uttar Pradesh, Bihar, MP, pan-India",
+    "expected_scale": "Magh Mela 2026: UP CM said 12-15 crore pilgrims expected (Tribune, Dec 2025); 2027 figure not found",
+    "why_people_tune_in": "Kalpavasis' families and elderly devotees who cannot camp at the Sangam want daily Sangam aarti and snan views",
+    "current_broadcast": "DD News/DD National and Hindi news channels carry live snan coverage; UP govt and mela social handles",
+    "home_ritual_tiein": "Daily Magh snan sankalp at home, Sangam aarti, til/khichdi daan, Kalpavas-style daily routine",
+    "marketing_hook": "'Kalpavas from your home': 30 days of live Sangam aarti every dawn",
+    "ripple_score": 5,
+    "ripple_reason": "Crore-scale bathing festival with TV coverage; anchor property for Jan-Mar",
+    "ops_lead_time": "4-6 months: mela authority permissions, camera points on Sangam nose and pontoon bridges, satellite/fibre uplink",
+    "notes": "Span 15 Jan-6 Mar per tourism listings quoted by happyfares; official 2027 mela notification from Prayagraj Mela Pradhikaran not found yet. In 2027 Makar Sankranti (15 Jan) falls before Paush Purnima (22 Jan), so the Kalpavas month starts after the first snan.",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://www.bhaktibharat.com/en/festival/magh-mela",
+      "https://www.tribuneindia.com/news/uttar-pradesh/magh-mela-2026-to-host-12-15-crore-pilgrims-says-up-cm-preparation-in-full-swing/amp"
+    ]
+  },
+  {
+    "name": "Magh Mela snan 1: Makar Sankranti",
+    "alt_names": "Makar Sankranti snan, Khichdi",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-15",
+    "key_moment": "Sun enters Makara 14 Jan ~21:14 IST, so snan and punya kaal on 15 Jan from dawn",
+    "date_confidence": "verified",
+    "primary_sites": "Triveni Sangam, Prayagraj; also Gangasagar (WB) and Gorakhnath temple (Khichdi Mela)",
+    "site_ids": [
+      28,
+      142,
+      141
+    ],
+    "regions": "UP, Bihar, WB, pan-India",
+    "expected_scale": "not found for 2027 (one of the largest bathing days of the mela)",
+    "why_people_tune_in": "First holy dip of the season; families watch the Sangam and akhada processions",
+    "current_broadcast": "DD National and Hindi news channels typically go live from Sangam",
+    "home_ritual_tiein": "Til-gud, khichdi daan, Surya arghya at sunrise",
+    "marketing_hook": "'Pehli Dubki': first dip of Magh Mela live at sunrise",
+    "ripple_score": 5,
+    "ripple_reason": "Pan-India festival day plus mega-crowd at Sangam",
+    "ops_lead_time": "4-6 months (part of Magh Mela package)",
+    "notes": "Haridwar Kumbh administration lists its Makar Sankranti snan on 14 Jan 2027; Drik Panchang puts the sankranti moment at 21:14 IST on 14 Jan with observance 15 Jan, so most Prayagraj/Gangasagar crowds will bathe on 15 Jan.",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://english.dainikjagranmpcg.com/religion/ganga-sagar-snan-2027-holy-dip-date-timings-and-rituals/article-18214"
+    ]
+  },
+  {
+    "name": "Magh Mela snan 2: Paush Purnima (Kalpavas begins)",
+    "alt_names": "Pausha Purnima snan",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-22",
+    "end_date": "2027-01-22",
+    "key_moment": "Dawn snan; Kalpavasis take the month-long vow",
+    "date_confidence": "verified",
+    "primary_sites": "Triveni Sangam, Prayagraj",
+    "site_ids": [
+      28,
+      142
+    ],
+    "regions": "UP, Bihar, MP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Start of Kalpavas; families of kalpavasis follow their relatives",
+    "current_broadcast": "News channels and local UP channels",
+    "home_ritual_tiein": "Satyanarayan katha, Purnima vrat, daan",
+    "marketing_hook": "'Kalpavas Day 1': follow a kalpavasi family for 30 days",
+    "ripple_score": 4,
+    "ripple_reason": "Major mela snan with lakhs to crores at one site",
+    "ops_lead_time": "4-6 months (Magh Mela package)",
+    "notes": "Purnima at sunrise 22 Jan per panchang; listed snan date in mela guides.",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://www.bhaktibharat.com/en/festival/magh-mela"
+    ]
+  },
+  {
+    "name": "Mauni Amavasya snan (Magh Mela + Haridwar Kumbh)",
+    "alt_names": "Mauni Amavasya, Maghi Amavasya; Shani Amavasya in 2027 (Saturday)",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-06",
+    "end_date": "2027-02-06",
+    "key_moment": "Silent dawn snan at Sangam; Haridwar Har Ki Pauri snan same day",
+    "date_confidence": "verified",
+    "primary_sites": "Triveni Sangam, Prayagraj; Har Ki Pauri, Haridwar (Ardh Kumbh snan)",
+    "site_ids": [
+      28,
+      142,
+      20
+    ],
+    "regions": "pan-India",
+    "expected_scale": "not found for 2027; described as the largest bathing day of the Magh Mela",
+    "why_people_tune_in": "Biggest bath of the season, two mega-sites at once; elderly and diaspora watch rather than brave crowds",
+    "current_broadcast": "DD and all major Hindi news channels go live; Uttarakhand/UP govt handles",
+    "home_ritual_tiein": "Mauna vrat (silence), snan with Ganga jal at home, pitru tarpan, daan",
+    "marketing_hook": "'Two Kumbhs, one dawn': split-screen Sangam and Har Ki Pauri live",
+    "ripple_score": 5,
+    "ripple_reason": "Crore-scale bath at Prayagraj plus Haridwar Kumbh snan on same day; already a live-TV moment",
+    "ops_lead_time": "6 months: needs both UP and Uttarakhand mela permissions and redundant uplinks",
+    "notes": "Haridwar Ardh Kumbh schedule (CM Dhami, Nov 2025; reconfirmed Apr 2026) lists Mauni Amavasya snan on 6 Feb 2027. Falls on a Saturday (Shani Amavasya).",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html",
+      "https://www.outlookindia.com/announcements/haridwar-kumbh-2027-cm-dhami-meets-saints-announces-key-bathing-dates"
+    ]
+  },
+  {
+    "name": "Basant Panchami snan (Magh Mela + Haridwar Kumbh)",
+    "alt_names": "Vasant Panchami snan, Saraswati Puja",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-11",
+    "end_date": "2027-02-11",
+    "key_moment": "Dawn snan; Saraswati puja",
+    "date_confidence": "verified",
+    "primary_sites": "Triveni Sangam, Prayagraj; Har Ki Pauri, Haridwar",
+    "site_ids": [
+      28,
+      20
+    ],
+    "regions": "pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Major snan plus Saraswati Puja; students and families",
+    "current_broadcast": "News channels live from Sangam",
+    "home_ritual_tiein": "Saraswati puja vidhi, yellow attire, vidyarambh",
+    "marketing_hook": "'Basant at the Sangam': yellow-themed dawn snan live",
+    "ripple_score": 4,
+    "ripple_reason": "Big mela snan at two sites; pan-India festival day",
+    "ops_lead_time": "4-6 months (Magh Mela / Haridwar packages)",
+    "notes": "Haridwar schedule lists Vasant Panchami snan 11 Feb 2027.",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html"
+    ]
+  },
+  {
+    "name": "Maghi Purnima snan (Kalpavas ends)",
+    "alt_names": "Magh Purnima snan",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-20",
+    "end_date": "2027-02-20",
+    "key_moment": "Dawn snan; kalpavasis complete vow and leave",
+    "date_confidence": "verified",
+    "primary_sites": "Triveni Sangam, Prayagraj; Har Ki Pauri, Haridwar",
+    "site_ids": [
+      28,
+      20
+    ],
+    "regions": "UP, Uttarakhand, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Closing of Kalpavas; emotional farewell bath",
+    "current_broadcast": "News channels",
+    "home_ritual_tiein": "Purnima vrat, Satyanarayan katha, daan",
+    "marketing_hook": "'Kalpavas complete': highlights reel of 30 days + live final dip",
+    "ripple_score": 4,
+    "ripple_reason": "Major snan at two mega-sites",
+    "ops_lead_time": "4-6 months (packages)",
+    "notes": "Purnima tithi runs through 20 Feb and ends before sunrise 21 Feb by my approximate panchang check; Haridwar schedule and mela guides list 20 Feb.",
+    "sources": [
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/",
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html"
+    ]
+  },
+  {
+    "name": "Mahashivratri snan: Magh Mela close + Haridwar Kumbh 1st Amrit Snan",
+    "alt_names": "Maha Shivaratri Amrit Snan",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-03-06",
+    "end_date": "2027-03-06",
+    "key_moment": "Akhara Amrit Snan at Har Ki Pauri (Brahma Kund); last snan of Magh Mela at Sangam",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri, Haridwar; Triveni Sangam, Prayagraj",
+    "site_ids": [
+      20,
+      28
+    ],
+    "regions": "pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Naga sadhu akhara procession and Amrit Snan is the iconic Kumbh visual; Shivratri night follows",
+    "current_broadcast": "DD and news channels carry akhara snans",
+    "home_ritual_tiein": "Shivratri vrat, four-prahar puja, Rudrabhishek",
+    "marketing_hook": "'Akharas live': first Amrit Snan of Haridwar Kumbh 2027",
+    "ripple_score": 5,
+    "ripple_reason": "Kumbh Amrit Snan coinciding with Mahashivratri, national-scale",
+    "ops_lead_time": "6 months: Haridwar Kumbh mela adhikari and akhara parishad consent for close procession shots",
+    "notes": "Haridwar schedule (CM Dhami; PTI Apr 2026) lists Mahashivratri Amrit Snan 6 Mar 2027.",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html",
+      "https://theprint.in/india/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar/2905092/",
+      "https://happyfares.in/blog/magh-mela-2027-prayagraj-flights/"
+    ]
+  },
+  {
+    "name": "Haridwar Ardh Kumbh 2027 (overall)",
+    "alt_names": "Haridwar Kumbh 2027, Ardh Kumbh Mela",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-14",
+    "end_date": "2027-04-20",
+    "key_moment": "10 snans; 3 Amrit Snans on 6 Mar, 8 Mar and 14 Apr; final snan Chaitra Purnima 20 Apr",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri (Brahma Kund) and Ganga ghats, Haridwar; Chandi Devi and Mansa Devi hill temples; Rishikesh ghats see overflow",
+    "site_ids": [
+      20,
+      38,
+      63,
+      21,
+      22
+    ],
+    "regions": "Uttarakhand, North India, pan-India",
+    "expected_scale": "not found for 2027; CM Dhami said it will be held as grandly as a Purna Kumbh (The Week, Nov 2025)",
+    "why_people_tune_in": "Kumbh akhara processions and Har Ki Pauri Ganga aarti over four months; many cannot travel",
+    "current_broadcast": "DD and Hindi news channels covered 2021 Haridwar Kumbh snans; Uttarakhand govt handles",
+    "home_ritual_tiein": "Ganga snan with Ganga jal, Ganga aarti at home, Kumbh sankalp",
+    "marketing_hook": "'Kumbh season pass': every snan and nightly Har Ki Pauri aarti live, Jan-Apr",
+    "ripple_score": 5,
+    "ripple_reason": "A Kumbh with three Amrit Snans inside our window; mega-crowds at one site",
+    "ops_lead_time": "6+ months: Haridwar mela administration, Ganga Sabha (Har Ki Pauri aarti organiser) and akhara consent",
+    "notes": "Mela officer Sonika Singh announced the 10 bathing dates (PTI, 14 Apr 2026): 14 Jan, 6 Feb, 11 Feb, 20 Feb, 6 Mar*, 8 Mar*, 7 Apr, 14 Apr*, 15 Apr, 20 Apr (*Amrit Snan). Haridwar lists Makar Sankranti on 14 Jan, one day before most panchangs' 15 Jan observance. Some sites claim a fourth Amrit Snan on 20 Apr; PTI says three.",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html",
+      "https://www.theweek.in/wire-updates/national/2025/11/28/des89-ukd-ardh-kumbh-dhami.html",
+      "https://www.outlookindia.com/announcements/haridwar-kumbh-2027-cm-dhami-meets-saints-announces-key-bathing-dates"
+    ]
+  },
+  {
+    "name": "Haridwar Kumbh 2nd Amrit Snan: Phalguna Amavasya",
+    "alt_names": "Falgun Amavasya Amrit Snan",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-08",
+    "key_moment": "Akhara Amrit Snan at Har Ki Pauri (Brahma Kund), from early morning",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri, Haridwar",
+    "site_ids": [
+      20
+    ],
+    "regions": "North India, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Second royal bath with naga sadhu processions, two days after Shivratri",
+    "current_broadcast": "News channels likely; not confirmed",
+    "home_ritual_tiein": "Amavasya pitru tarpan, Ganga jal snan",
+    "marketing_hook": "'Amrit Snan 2 of 3' countdown series",
+    "ripple_score": 4,
+    "ripple_reason": "Kumbh royal bath, lakhs at one site",
+    "ops_lead_time": "6 months (Haridwar package)",
+    "notes": "Per PTI schedule (Apr 2026).",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html"
+    ]
+  },
+  {
+    "name": "Haridwar Kumbh 3rd Amrit Snan: Mesha Sankranti / Baisakhi",
+    "alt_names": "Mesh Sankranti Amrit Snan, Baisakhi snan",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-04-14",
+    "end_date": "2027-04-14",
+    "key_moment": "Final akhara Amrit Snan at Har Ki Pauri",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri, Haridwar",
+    "site_ids": [
+      20
+    ],
+    "regions": "North India, Punjab, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Last royal bath of the Kumbh, coinciding with Baisakhi and solar new year",
+    "current_broadcast": "News channels likely; not confirmed",
+    "home_ritual_tiein": "Solar new year puja, Ganga snan, daan",
+    "marketing_hook": "'Last Amrit Snan of Kumbh 2027' plus Baisakhi greetings",
+    "ripple_score": 5,
+    "ripple_reason": "Kumbh climax on a pan-India new-year day (Baisakhi/Vishu/Puthandu/Pohela Boishakh)",
+    "ops_lead_time": "6 months (Haridwar package)",
+    "notes": "Per PTI schedule (Apr 2026). Followed by Ram Navami snan 15 Apr and final Chaitra Purnima snan 20 Apr.",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html",
+      "https://theprint.in/india/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar/2905092/"
+    ]
+  },
+  {
+    "name": "Haridwar Kumbh Chaitra snans: Nav Samvatsar, Ram Navami, Chaitra Purnima (final snan)",
+    "alt_names": "",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-04-07",
+    "end_date": "2027-04-20",
+    "key_moment": "Snans on 7 Apr (Hindu new year), 15 Apr (Ram Navami), 20 Apr (Chaitra Purnima, closing snan)",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri, Haridwar",
+    "site_ids": [
+      20,
+      38,
+      63
+    ],
+    "regions": "North India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Closing chapter of the Kumbh; Navratri and Ram Navami overlap",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Chaitra Navratri ghatasthapana, Ram Navami puja, Hanuman Jayanti (20 Apr)",
+    "marketing_hook": "'Kumbh finale week'",
+    "ripple_score": 3,
+    "ripple_reason": "Non-royal snans but still large crowds at Har Ki Pauri",
+    "ops_lead_time": "6 months (Haridwar package)",
+    "notes": "Per PTI schedule (Apr 2026); article does not name the 15 Apr occasion but the CM's Nov 2025 list calls it Ram Navami.",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2026/04/15/dates-announced-for-bathing-festivals-during-ardh-kumbh-mela-in-haridwar.html",
+      "https://www.outlookindia.com/announcements/haridwar-kumbh-2027-cm-dhami-meets-saints-announces-key-bathing-dates"
+    ]
+  },
+  {
+    "name": "Nashik-Trimbakeshwar Simhastha Kumbh 2027-28: build-up period (no Amrit Snan in window)",
+    "alt_names": "Nashik Kumbh, Simhastha",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2026-11-18",
+    "end_date": "2027-05-31",
+    "key_moment": "Flag hoisting (dhwajarohan) was 31 Oct 2026, before our window; main Amrit Snans fall AFTER May 2027: 2 Aug, 31 Aug, 11 Sep (Nashik) / 12 Sep (Trimbakeshwar) 2027",
+    "date_confidence": "verified",
+    "primary_sites": "Ramkund and Panchavati, Nashik; Kushavarta tirtha, Trimbakeshwar, Maharashtra",
+    "site_ids": [
+      8,
+      27
+    ],
+    "regions": "Maharashtra, pan-India",
+    "expected_scale": "not found for 2027",
+    "why_people_tune_in": "Kumbh year is officially open; Godavari aarti at Ramkund and Trimbakeshwar darshan gain interest ahead of the big snans",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Godavari aarti, Trimbak Rudrabhishek",
+    "marketing_hook": "'Road to Simhastha': weekly Ramkund Godavari aarti as a lead-in to Aug 2027 snans",
+    "ripple_score": 3,
+    "ripple_reason": "In this window it is a build-up story; the mega-moments are Aug-Sep 2027",
+    "ops_lead_time": "Start talks now: rights for Aug-Sep 2027 Amrit Snans should be locked by ~Feb-Mar 2027",
+    "notes": "Simhastha period runs to 24 Jul 2028. One report lists 29 Jul 2027 as a first Amrit Snan; most list it as a Nagar Pradakshina procession. No confirmed parva snans found inside 18 Nov 2026-31 May 2027; Mahashivratri (6 Mar 2027) at Trimbakeshwar will draw large crowds anyway.",
+    "sources": [
+      "https://www.deccanherald.com/india/maharashtra/cm-fadnavis-announces-schedule-of-simhastha-kumbh-mela-3567647",
+      "https://theprint.in/india/simhastha-kumbh-mela-to-begin-in-nashik-trimbakeshwar-on-oct-31-next-year-cm-chairs-meet/2643892",
+      "https://www.lokmattimes.com/nashik/nashik-kumbh-mela-2027-cm-devendra-fadnavis-announces-amrit-snan-dates-preparations-begin-in-full-swing-a519",
+      "https://www.deccanchronicle.com/amp/nation/in-other-news/president-murmu-hoists-flag-to-mark-start-of-nashik-trimbakeshwar-simhastha-kumbh-mela-2000597"
+    ]
+  },
+  {
+    "name": "Gangasagar Mela 2027",
+    "alt_names": "Ganga Sagar Snan, Makar Sankranti at Sagar Island",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-17",
+    "key_moment": "Makar Sankranti punya snan at the Ganga-Bay of Bengal confluence and Kapil Muni ashram darshan, 15 Jan from dawn (sankranti moment 14 Jan ~21:14 IST)",
+    "date_confidence": "estimated",
+    "primary_sites": "Sagar Island (Kapil Muni Ashram), South 24 Parganas, West Bengal",
+    "site_ids": [],
+    "regions": "West Bengal, Bihar, UP, Odisha, Nepal",
+    "expected_scale": "not found (official 2027 figure)",
+    "why_people_tune_in": "'Sab tirth baar baar, Gangasagar ek baar': remote, hard-to-reach site many will never visit",
+    "current_broadcast": "Bengali and national news channels cover the snan",
+    "home_ritual_tiein": "Makar Sankranti snan, til daan, Kapil Muni puja",
+    "marketing_hook": "'Gangasagar ek baar, ab har baar': live sunrise snan from Sagar",
+    "ripple_score": 4,
+    "ripple_reason": "Second-largest mela of the year; lakhs at one site",
+    "ops_lead_time": "3 months: South 24 Parganas district administration permission; ferry-dependent logistics",
+    "notes": "Main snan date (15 Jan) verified via Drik Panchang sankranti timing; the mela span 10-17 Jan comes from a tour operator, not an official notice, so the span is estimated. Not one of our 150 sites.",
+    "sources": [
+      "https://english.dainikjagranmpcg.com/religion/ganga-sagar-snan-2027-holy-dip-date-timings-and-rituals/article-18214",
+      "https://www.bhaktibharat.com/en/festival/gangasagar-mela",
+      "https://happyfares.in/blog/?p=14631"
+    ]
+  },
+  {
+    "name": "Sabarimala Mandala-Makaravilakku season 2026-27",
+    "alt_names": "Mandalakalam, Ayyappa season",
+    "tradition": "Hindu",
+    "category": "Season opening/closing",
+    "start_date": "2026-11-16",
+    "end_date": "2027-01-20",
+    "key_moment": "Season opened 16 Nov 2026 5pm; Mandala Pooja 27 Dec; reopens 30 Dec; Makaravilakku mid-Jan; closes 20 Jan",
+    "date_confidence": "verified",
+    "primary_sites": "Sabarimala Sree Dharma Sastha Temple, Pathanamthitta, Kerala",
+    "site_ids": [
+      83
+    ],
+    "regions": "Kerala, Tamil Nadu, Karnataka, AP, Telangana, diaspora",
+    "expected_scale": "2025-26 season: 78,68,272 devotees per Kerala HC / court records; TDB reported 51 lakh up to 12 Jan 2026",
+    "why_people_tune_in": "Crores of Ayyappa devotees on 41-day vratham; only men of certain ages trek, families watch from home; 2026-27 has a 75,000/day cap",
+    "current_broadcast": "Malayalam channels (Asianet, Manorama News etc.) cover Mandala Pooja and Makaravilakku live; TDB social",
+    "home_ritual_tiein": "41-day vratham guide, Harivarasanam at night, Ayyappa bhajan, irumudi",
+    "marketing_hook": "'Harivarasanam every night': live closing lullaby from Sannidhanam for 41 days",
+    "ripple_score": 5,
+    "ripple_reason": "~78 lakh pilgrims; huge South Indian and diaspora audience; daily cap pushes demand to screens",
+    "ops_lead_time": "Season already underway: TDB permission needed now; aim at Makaravilakku session (opens 30 Dec)",
+    "notes": "Kerala HC upheld a TDB plan capping daily entry at 75,000 for 2026-27 (Verdictum). Dates from aggregator calendars; confirm with TDB/sabarimalaonline.org.",
+    "sources": [
+      "https://thesouthfirst.com/news/sabarimala-set-to-open-on-16-november-for-mandala-makaravilakku-season-tdb-introduces-free-%E2%82%B92-lakh-pilgrim-insurance/",
+      "https://www.hindu-blog.com/2019/04/sabarimala-ayyappa-temple-calendar-opening-closing-dates.html?m=0",
+      "https://www.verdictum.in/court-updates/high-courts/kerala-high-court/suo-motu-v-state-of-kerala-wpc-no-8529-of-2026-caps-daily-devotees-at-75000-sabarimala-pilgrimage-1611632",
+      "https://english.deshabhimani.com/deshabhimani-english-/kerala-news/sabarimala-records-429-crore-revenue-51-lakh-pilgrims-03521"
+    ]
+  },
+  {
+    "name": "Sabarimala Mandala Pooja (Thanka Anki)",
+    "alt_names": "Mandala Puja",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-26",
+    "end_date": "2026-12-27",
+    "key_moment": "Thanka Anki (golden attire) procession arrives 26 Dec evening for deeparadhana; Mandala Pooja 27 Dec noon; temple closes 22:30 on 27 Dec",
+    "date_confidence": "verified",
+    "primary_sites": "Sabarimala, Pathanamthitta, Kerala",
+    "site_ids": [
+      83
+    ],
+    "regions": "South India, diaspora",
+    "expected_scale": "not found (day-level)",
+    "why_people_tune_in": "Culmination of 41-day vratham",
+    "current_broadcast": "Malayalam news channels live",
+    "home_ritual_tiein": "Vratham completion puja, Ayyappa sharanam ghosham",
+    "marketing_hook": "'Day 41': live Thanka Anki deeparadhana",
+    "ripple_score": 4,
+    "ripple_reason": "Peak of Mandala season; lakhs at one site, huge South Indian audience",
+    "ops_lead_time": "1-2 months; TDB",
+    "notes": "Thanka Anki arrival timing based on usual pattern; 26 Dec arrival not separately confirmed for 2026.",
+    "sources": [
+      "https://www.drikpanchang.com/festivals/mandala-pooja/mandala-pooja-date-time.html?year=2026",
+      "https://www.hindu-blog.com/2008/11/sabarimala-ayyappa-temple-mandalam.html?m=0"
+    ]
+  },
+  {
+    "name": "Sabarimala Makaravilakku / Makara Jyothi",
+    "alt_names": "Makaravilakku, Makara Jyothi darshan, Thiruvabharanam arrival",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-15",
+    "key_moment": "Thiruvabharanam arrives, deeparadhana ~18:30 and Makara Jyothi sighting on Ponnambalamedu",
+    "date_confidence": "estimated",
+    "primary_sites": "Sabarimala Sannidhanam; viewpoints at Pulmedu, Neelimala, Pandalam",
+    "site_ids": [
+      83
+    ],
+    "regions": "Kerala, TN, Karnataka, AP, Telangana, diaspora",
+    "expected_scale": "TDB: ~7 lakh attended the 2025-26 Makaravilakku festival period (Deshabhimani)",
+    "why_people_tune_in": "Seeing the Makara Jyothi light is the emotional high point; dangerous crowds keep most at home",
+    "current_broadcast": "Malayalam channels (e.g. Asianet News, Manorama News) carry it live every year",
+    "home_ritual_tiein": "Light a lamp at Jyothi sighting, Ayyappa aarti, Harivarasanam",
+    "marketing_hook": "'Watch the Jyothi rise': countdown clock + multi-angle live",
+    "ripple_score": 5,
+    "ripple_reason": "Single biggest moment of the Ayyappa year, already a live-TV staple",
+    "ops_lead_time": "2-3 months; TDB and Kerala police for camera positions",
+    "notes": "Drik Panchang and hindu-blog give 15 Jan 2027 (Makara sankramam is 14 Jan ~21:14 IST); hindutone/yatradham project 14 Jan. TDB had not published. Use 15 Jan as working date and confirm with TDB.",
+    "sources": [
+      "https://www.drikpanchang.com/malayalam/festivals/makaravilakku/makara-vilakku-date-time.html?year=2027",
+      "https://www.hindu-blog.com/2008/11/sabarimala-ayyappa-temple-mandalam.html?m=0",
+      "https://hindutone.com/festivals/makaravilakku-2027-sabarimala-date-significance/"
+    ]
+  },
+  {
+    "name": "Medaram Mini Jatara (Sammakka-Saralamma)",
+    "alt_names": "Mini Medaram, Sammakka Saralamma Mandamelige",
+    "tradition": "Tribal/regional",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-17",
+    "end_date": "2027-02-20",
+    "key_moment": "Koya tribal rituals at the gaddelu (platforms); offering of bangaram (jaggery)",
+    "date_confidence": "verified",
+    "primary_sites": "Medaram, Tadvai mandal, Mulugu district, Telangana",
+    "site_ids": [],
+    "regions": "Telangana, AP, Chhattisgarh, Maharashtra",
+    "expected_scale": "not found for mini jatara (the biennial main jatara, next in 2028, draws far more)",
+    "why_people_tune_in": "Asia's biggest tribal deity festival family; off-year mini jatara still pulls lakhs",
+    "current_broadcast": "Telugu news channels",
+    "home_ritual_tiein": "Bangaram offering, Sammakka-Saralamma puja",
+    "marketing_hook": "'Medaram from home' for Telugu audiences",
+    "ripple_score": 3,
+    "ripple_reason": "Off-year (mini) edition; strong Telangana pull",
+    "ops_lead_time": "2 months; Telangana Endowments/Tribal Welfare and Koya priests' consent",
+    "notes": "Dates announced by the Sammakka-Saralamma Priests' Association (Deccan Chronicle); single source. Main Maha Jatara was 28-31 Jan 2026, next in 2028.",
+    "sources": [
+      "https://www.deccanchronicle.com/southern-states/telangana/mulugu-medaram-mini-jatara-dates-finalised-for-february-1720-1991109"
+    ]
+  },
+  {
+    "name": "Pushkar Mela and Kartik Purnima snan",
+    "alt_names": "Pushkar Camel Fair, Kartik Mela",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2026-11-17",
+    "end_date": "2026-11-24",
+    "key_moment": "Kartik Purnima deepdan and snan at Pushkar Sarovar ghats, 24 Nov; Brahma temple darshan",
+    "date_confidence": "estimated",
+    "primary_sites": "Pushkar Sarovar and Brahma Temple, Pushkar, Rajasthan",
+    "site_ids": [
+      100
+    ],
+    "regions": "Rajasthan, North India, foreign tourists",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Only major Brahma temple; Kartik Purnima lake aarti plus colourful fair",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Kartik Purnima deepdan, Tulsi puja",
+    "marketing_hook": "'Pushkar lake deepdan live' on Kartik Purnima",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; strong tourism draw",
+    "ops_lead_time": "Already underway; Rajasthan Tourism / Pushkar municipality",
+    "notes": "Span 17-24 Nov per Esquire/Rajasthan tourism social; Bhakti Bharat gives 20-24 Nov. Kartik Purnima 24 Nov is verified.",
+    "sources": [
+      "https://www.esquireindia.co.in/lifestyle/travel/pushkar-camel-fair-2026-dates-how-to-reach-where-to-stay-and-what-to-expect",
+      "https://www.bhaktibharat.com/en/festival/pushkar-mela"
+    ]
+  },
+  {
+    "name": "Dev Deepawali, Varanasi",
+    "alt_names": "Dev Diwali, Kartik Purnima Ganga Mahotsav",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-11-24",
+    "end_date": "2026-11-24",
+    "key_moment": "Evening: lakhs of diyas lit on all 84 ghats; Maha Ganga aarti at Dashashwamedh",
+    "date_confidence": "verified",
+    "primary_sites": "Dashashwamedh, Assi and all ghats, Varanasi; Kashi Vishwanath",
+    "site_ids": [
+      18,
+      19,
+      7
+    ],
+    "regions": "UP, pan-India, diaspora",
+    "expected_scale": "not found for 2026",
+    "why_people_tune_in": "Most photographed Ganga aarti of the year; hotels and boats sell out",
+    "current_broadcast": "DD and news channels typically show highlights/live; UP Tourism",
+    "home_ritual_tiein": "Kartik Purnima deepdan, 365-wick diya, Tulsi puja",
+    "marketing_hook": "'Light a diya with Kashi': users light virtual diyas synced to ghat aarti",
+    "ripple_score": 5,
+    "ripple_reason": "Iconic national visual, mega-crowds, already televised",
+    "ops_lead_time": "Days away: only feasible if Ganga Seva Nidhi rights already in hand; otherwise plan for 2027",
+    "notes": "Kartik Purnima 24 Nov 2026 per multiple calendars and my panchang check. Guru Nanak Jayanti and Karthigai Deepam fall the same day.",
+    "sources": [
+      "https://hindutone.com/festivals/kartik-purnima-melas-2026-pushkar-sonepur-garhmukteshwar/",
+      "https://isharethese.com/?p=35856"
+    ]
+  },
+  {
+    "name": "Vaikuntha Chaturdashi: Hari-Hara Milan at Mahakal, Ujjain",
+    "alt_names": "Hari Har Milan, Baikunth Chaturdashi",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-11-23",
+    "end_date": "2026-11-23",
+    "key_moment": "Midnight procession of Mahakal to Gopal Mandir where Shiva hands the 'srishti bhaar' to Vishnu (tulsi and bilva exchanged); Manikarnika snan in Kashi",
+    "date_confidence": "estimated",
+    "primary_sites": "Mahakaleshwar and Gopal Mandir, Ujjain; Manikarnika ghat, Varanasi",
+    "site_ids": [
+      3,
+      7
+    ],
+    "regions": "MP, UP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Rare midnight ritual where Shaiva and Vaishnava deities meet",
+    "current_broadcast": "Mahakal temple social channels (not verified)",
+    "home_ritual_tiein": "Offer tulsi to Shiva and bilva to Vishnu, deepdan",
+    "marketing_hook": "'When Shiva met Vishnu': midnight live from Ujjain",
+    "ripple_score": 3,
+    "ripple_reason": "Strong regional draw at a top Jyotirlinga",
+    "ops_lead_time": "Days away; Mahakal Temple Management Committee",
+    "notes": "Chaturdashi tithi on 23 Nov 2026 (sources and my panchang check); exact Ujjain procession date/time not confirmed by temple notice.",
+    "sources": [
+      "https://hindutone.com/festivals/kartik-purnima-melas-2026-pushkar-sonepur-garhmukteshwar/"
+    ]
+  },
+  {
+    "name": "Karthigai Deepam, Tiruvannamalai (Maha Deepam)",
+    "alt_names": "Karthigai Deepam Brahmotsavam, Bharani Deepam, Arunachala Deepam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-11-15",
+    "end_date": "2026-11-24",
+    "key_moment": "Bharani Deepam ~04:00 and Maha Deepam lit atop Arunachala hill ~18:00 on 24 Nov",
+    "date_confidence": "verified",
+    "primary_sites": "Arunachaleswarar Temple and Arunachala hill, Tiruvannamalai, Tamil Nadu",
+    "site_ids": [
+      106
+    ],
+    "regions": "Tamil Nadu, South India, diaspora",
+    "expected_scale": "not found for 2026",
+    "why_people_tune_in": "The moment the hilltop flame is lit is watched across Tamil homes, who then light their own lamps",
+    "current_broadcast": "Tamil TV channels (e.g. Sun News, Polimer) usually carry it live; not verified for 2026",
+    "home_ritual_tiein": "Light rows of agal vilakku at the moment of Maha Deepam",
+    "marketing_hook": "'Light your lamp with Arunachala': synced home-lamp moment",
+    "ripple_score": 5,
+    "ripple_reason": "Tamil Nadu's biggest temple-lamp moment; lakhs climb/girivalam; live-TV staple",
+    "ops_lead_time": "Days away; HR&CE and temple joint commissioner",
+    "notes": "10-day Brahmotsavam with flag hoisting 15 Nov (hindutone). Krittika nakshatra + Purnima on 24 Nov matches my panchang check.",
+    "sources": [
+      "https://www.drikpanchang.com/festivals/karthigai-deepam/karthigai-deepam-date-time.html?year=2026",
+      "https://hindutone.com/festivals/karthigai-deepam-brahmotsavam-2026-tiruvannamalai-festival-guide/"
+    ]
+  },
+  {
+    "name": "Vaikuntha Ekadashi and Vaikunta Dwara Darshanam, Tirumala",
+    "alt_names": "Mukkoti Ekadasi, Vaikunta Dwara Darshan",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-20",
+    "end_date": "2026-12-29",
+    "key_moment": "Vaikunta Dwaram (northern gate) opens early morning 20 Dec; 10-day dwara darshan; Swarna Ratham on Ekadashi, Chakra Snanam on Dwadashi (21 Dec)",
+    "date_confidence": "verified",
+    "primary_sites": "Tirumala Venkateswara Temple, Tirupati, AP",
+    "site_ids": [
+      79
+    ],
+    "regions": "AP, Telangana, Karnataka, TN, diaspora",
+    "expected_scale": "not found for 2026",
+    "why_people_tune_in": "Passing through Vaikunta Dwaram is believed to grant moksha; token-only access means most cannot enter",
+    "current_broadcast": "SVBC (TTD's own channel) broadcasts live",
+    "home_ritual_tiein": "Ekadashi vrat, Vishnu Sahasranama, jagaran",
+    "marketing_hook": "'Pass through Vaikunta Dwaram' immersive live walk-through",
+    "ripple_score": 5,
+    "ripple_reason": "Crore-scale observance in Telugu/Tamil homes; Tirumala is the most visited temple",
+    "ops_lead_time": "TTD controls broadcast via SVBC; rights unlikely, consider partnership/simulcast at least 3 months ahead",
+    "notes": "UNI report (5 Nov 2026) says TTD reviewed arrangements for 20-29 Dec; Ekadashi 20 Dec confirmed by panchang. Chakra Snanam date inferred (Dwadashi).",
+    "sources": [
+      "https://www.uniindia.com/south-india/tirumala-vaikunta-dwara-darshan/237228",
+      "https://hindutone.com/tirumala/tirumala-tirupati-calendar-december-2026-vaikuntha-ekadasi/"
+    ]
+  },
+  {
+    "name": "Vaikunta Ekadasi festival, Srirangam (Paramapada Vasal opening)",
+    "alt_names": "Pagal Pathu / Ra Pathu, Swarga Vasal Thirappu",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-10",
+    "end_date": "2026-12-31",
+    "key_moment": "Paramapada Vasal (Sorga Vasal) opens early morning on Vaikunta Ekadasi, 20 Dec 2026, with Namperumal in Ratnangi",
+    "date_confidence": "estimated",
+    "primary_sites": "Sri Ranganathaswamy Temple, Srirangam, Tamil Nadu",
+    "site_ids": [
+      81
+    ],
+    "regions": "Tamil Nadu, South India, diaspora",
+    "expected_scale": "not found for 2026 (ANI reports 'massive' crowds annually)",
+    "why_people_tune_in": "Most important Vaishnava day at the first of the 108 Divya Desams; pre-dawn gate opening is hard to attend",
+    "current_broadcast": "Tamil channels carry the gate opening; temple/HR&CE social",
+    "home_ritual_tiein": "Ekadashi vrat, all-night jagaran, Thiruppavai recitation (Margazhi)",
+    "marketing_hook": "'Sorga Vasal live at dawn' with Thiruppavai lead-in",
+    "ripple_score": 5,
+    "ripple_reason": "Lakhs at one site; huge Tamil Vaishnava audience; live-TV moment",
+    "ops_lead_time": "2-3 months: HR&CE Tamil Nadu and temple joint commissioner",
+    "notes": "Ekadasi day 20 Dec 2026 verified (Drik Panchang lists Mokshada Ekadashi 20 Dec). The 20-21 day Pagal Pathu/Ra Pathu span here (approx. 10 Dec-31 Dec) is estimated from the usual pattern (10 days before, 10 days after); temple schedule not yet found.",
+    "sources": [
+      "https://hindutone.com/festivals/vaikunta-ekadashi-2026-date-vidhi/",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026",
+      "https://www.latestly.com/agency-news/india-news-srirangams-vaikunta-ekadasi-festival-draws-massive-devotee-attendance-as-pagal-pathu-celebrations-begin-7245535.html"
+    ]
+  },
+  {
+    "name": "Attukal Pongala",
+    "alt_names": "Attukal Ponkala Mahotsavam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-14",
+    "end_date": "2027-02-23",
+    "key_moment": "Pongala nivedyam on 22 Feb 2027: hearth lit (aduppu vettu) from the temple's sacred fire, then lakhs of women cook pongala along city roads",
+    "date_confidence": "estimated",
+    "primary_sites": "Attukal Bhagavathy Temple and streets of Thiruvananthapuram, Kerala",
+    "site_ids": [
+      53
+    ],
+    "regions": "Kerala, Tamil Nadu, Gulf and global Malayali diaspora",
+    "expected_scale": "Guinness record of ~2.5 million women in 2009 (per Wikipedia); 2027 not found",
+    "why_people_tune_in": "Women who cannot travel to Thiruvananthapuram cook pongala at home timed to the temple's hearth lighting",
+    "current_broadcast": "Malayalam channels (Asianet, Manorama etc.) carry it live",
+    "home_ritual_tiein": "Cook pongala at home in sync with aduppu vettu; women's vrat",
+    "marketing_hook": "'Light your hearth with Attukal Amma': synced home pongala",
+    "ripple_score": 5,
+    "ripple_reason": "One of the world's largest gatherings of women; strong diaspora pull; live-TV staple",
+    "ops_lead_time": "3 months: Attukal Bhagavathy Temple Trust",
+    "notes": "Onmanorama (Jul 2026): festival 14-23 Feb 2027, pongala 22 Feb. Drik Panchang lists 21 Feb (and says it may be off by a day). Using 22 Feb; confirm with temple trust.",
+    "sources": [
+      "https://www.onmanorama.com/travel/travel-news/2026/07/07/attukal-pongala-2027-to-be-held-from-february-14-onwards.html",
+      "https://www.drikpanchang.com/malayalam/festivals/attukal-pongala/attukal-pongala-date-time.html?year=2027",
+      "https://en.wikipedia.org/wiki/Attukal_Pongala"
+    ]
+  },
+  {
+    "name": "Thrissur Pooram",
+    "alt_names": "Pooram, Kudamattam, Elanjithara Melam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-17",
+    "end_date": "2027-04-18",
+    "key_moment": "Elanjithara Melam and Kudamattam (umbrella exchange on caparisoned elephants) at Vadakkunnathan temple grounds on 17 Apr; pre-dawn fireworks (vedikettu) early 18 Apr",
+    "date_confidence": "verified",
+    "primary_sites": "Vadakkunnathan Temple and Thekkinkadu Maidanam, Thrissur, Kerala",
+    "site_ids": [
+      116
+    ],
+    "regions": "Kerala, Malayali diaspora",
+    "expected_scale": "not found for 2027",
+    "why_people_tune_in": "Kerala's most spectacular festival; crowded and hot, heavy Gulf diaspora interest",
+    "current_broadcast": "Malayalam news channels carry Kudamattam and fireworks live",
+    "home_ritual_tiein": "Limited; family viewing event, Vishu-season sadhya",
+    "marketing_hook": "'Kudamattam in 4K': multi-camera elephant and melam feed",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at one site; huge Malayali diaspora interest",
+    "ops_lead_time": "3-4 months: Paramekkavu and Thiruvambady Devaswoms, Cochin Devaswom Board",
+    "notes": "Date decided jointly by Paramekkavu and Thiruvambady Devaswoms (Onmanorama, Apr 2026); Drik Panchang also lists 17 Apr 2027. Fireworks on following early morning per usual pattern.",
+    "sources": [
+      "https://www.onmanorama.com/travel/kerala/2026/04/27/thrissur-pooram-2026-next-year-date-decided.html",
+      "https://www.drikpanchang.com/malayalam/festivals/thrissur-pooram/thrissur-pooram-date-time.html?year=2027"
+    ]
+  },
+  {
+    "name": "Madurai Chithirai Thiruvizha (Meenakshi Thirukalyanam, Azhagar Vaigai entry)",
+    "alt_names": "Chithirai festival, Meenakshi Kalyanam, Kallazhagar Aatril Irangudhal",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-08",
+    "end_date": "2027-04-24",
+    "key_moment": "Meenakshi-Sundareswarar Thirukalyanam (~10th day, morning) and Kallazhagar entering the Vaigai on Chitra Pournami (expected 20-21 Apr 2027)",
+    "date_confidence": "estimated",
+    "primary_sites": "Meenakshi Amman Temple and Vaigai riverbed, Madurai, Tamil Nadu",
+    "site_ids": [
+      50
+    ],
+    "regions": "Tamil Nadu, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Divine wedding and Azhagar's river entry draw lakhs; families watch the kalyanam to tie new thali threads at home",
+    "current_broadcast": "Tamil TV channels and temple YouTube typically live (not verified for 2027)",
+    "home_ritual_tiein": "Married women change mangalsutra thread during Thirukalyanam; Chitra Pournami puja",
+    "marketing_hook": "'Watch the divine wedding': live Thirukalyanam with home thali ritual guide",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at one site; Tamil Nadu's biggest temple festival",
+    "ops_lead_time": "3 months: HR&CE and Meenakshi temple administration",
+    "notes": "No 2027 schedule published. Estimate: Chitra Pournami is 20 Apr 2027 (Drik Panchang 'Chaitra Purnima' 20 Apr); in 2024-2026 the kalyanam fell 2-4 days before Azhagar's Vaigai entry on Chitra Pournami, so kalyanam ~16-18 Apr. Confirm with temple.",
+    "sources": [
+      "https://www.hindu-blog.com/2019/04/chithirai-thiruvizha-at-madurai.html",
+      "https://theunstumbled.com/?p=40569",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Ram Mandir Pran Pratishtha anniversary (Pratishtha Dwadashi), Ayodhya",
+    "alt_names": "Pratishtha Dwadashi, Ram Lalla consecration anniversary (3rd by tithi)",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-01-19",
+    "end_date": "2027-01-19",
+    "key_moment": "Abhishek and special shringar of Ram Lalla on Paush Shukla Dwadashi; multi-day programme likely around it",
+    "date_confidence": "estimated",
+    "primary_sites": "Shri Ram Janmabhoomi Mandir, Ayodhya; Hanuman Garhi, Kanak Bhawan, Saryu ghat",
+    "site_ids": [
+      66,
+      67,
+      99,
+      24
+    ],
+    "regions": "pan-India, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Anniversary of a nationally watched consecration; Ram Lalla darshan is a top request",
+    "current_broadcast": "DD and news channels covered 2025 and 2026 anniversaries; Trust social handles",
+    "home_ritual_tiein": "Ram raksha stotra, deepak at home, Sunderkand path",
+    "marketing_hook": "'Ram Lalla's 3rd Pratishtha Dwadashi': live abhishek and shringar",
+    "ripple_score": 5,
+    "ripple_reason": "National-scale Ram Mandir moment, televised in 2025 and 2026",
+    "ops_lead_time": "2 months: Shri Ram Janmabhoomi Teerth Kshetra Trust (they announced 2025 schedule ~20 Dec)",
+    "notes": "Trust follows the Hindu calendar (Paush Shukla Dwadashi): 11 Jan 2025, 31 Dec 2025. Bhakti Bharat lists 19 Jan 2027; Drik Panchang shows Pausha Putrada Ekadashi 18 Jan and gauna Ekadashi 19 Jan, consistent with Dwadashi on 19 Jan. Trust schedule not yet out.",
+    "sources": [
+      "https://www.bhaktibharat.com/en/festival/ram-mandir-pran-pratishtha",
+      "https://organiser.org/2025/12/20/331106/bharat/ayodhya-shri-ram-janmabhoomi-teerth-kshetra-trust-releases-pratishtha-dwadashi-celebration-schedule/",
+      "https://www.deccanherald.com/india/uttar-pradesh/ayodhya-temple-to-mark-second-anniversary-of-ram-lalla-idol-consecration-today-as-per-traditional-calendar-3847348"
+    ]
+  },
+  {
+    "name": "Gaura Purnima Festival, ISKCON Mayapur",
+    "alt_names": "Gaur Purnima, Chaitanya Mahaprabhu appearance day, Navadvip Mandal Parikrama",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-19",
+    "end_date": "2027-03-24",
+    "key_moment": "Gaura Purnima 22 Mar 2027: abhishek of Sri Sri Panca-tattva at moonrise; Jagannath Mishra feast 23 Mar; flag lowering 24 Mar",
+    "date_confidence": "verified",
+    "primary_sites": "Sri Mayapur Chandrodaya Mandir (TOVP), Mayapur, West Bengal; ISKCON temples worldwide",
+    "site_ids": [
+      91,
+      92,
+      93,
+      69
+    ],
+    "regions": "West Bengal, pan-India ISKCON, global diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "ISKCON's flagship festival; global devotees follow from abroad",
+    "current_broadcast": "Mayapur TV / ISKCON Mayapur YouTube streams",
+    "home_ritual_tiein": "Fast till moonrise, Hare Krishna kirtan, Chaitanya charitamrita reading",
+    "marketing_hook": "'Mayapur to the world': 24-hour kirtan + moonrise abhishek",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at Mayapur and strong global diaspora interest; same day as Holi",
+    "ops_lead_time": "3 months: ISKCON Mayapur communications (they already stream; likely partnership not exclusive)",
+    "notes": "Festival span from ISKCON Mayapur schedule page (srimayapurdhama.com); Gaura Purnima 22 Mar per Drik Panchang and Bhakti Bharat. Navadvip parikrama dates not found.",
+    "sources": [
+      "https://srimayapurdhama.com/?p=24495",
+      "https://www.drikpanchang.com/iskcon/iskcon-event-calendar.html?year=2027",
+      "https://www.bhaktibharat.com/en/festival/chaitanya-mahaprabhu-jayanti"
+    ]
+  },
+  {
+    "name": "Thaipusam, Palani",
+    "alt_names": "Thai Poosam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-01-22",
+    "end_date": "2027-01-22",
+    "key_moment": "Kavadi and padayatra devotees climb to Dandayudhapani shrine; temple car (ther) procession",
+    "date_confidence": "verified",
+    "primary_sites": "Palani Murugan Temple, Palani; also Tiruchendur and other Murugan temples, Tamil Nadu",
+    "site_ids": [
+      129,
+      130
+    ],
+    "regions": "Tamil Nadu, Malaysia, Singapore, Sri Lanka, global Tamil diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Biggest Murugan festival; huge Tamil diaspora (Malaysia public holiday)",
+    "current_broadcast": "Tamil channels; temple social",
+    "home_ritual_tiein": "Kavadi vrat, Skanda Sashti Kavacham, paal kudam",
+    "marketing_hook": "'Vel Vel Muruga': Palani hilltop live for the diaspora",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs of padayatris; large overseas audience",
+    "ops_lead_time": "2-3 months: HR&CE / Palani Devasthanam",
+    "notes": "Drik Panchang and Malaysian holiday calendars list 22 Jan 2027. Same day as Paush Purnima snan.",
+    "sources": [
+      "https://www.drikpanchang.com/festivals/thaipusam/tamil-thaipusam-date.html?year=2027",
+      "https://publicholidays.com.my/?p=977"
+    ]
+  },
+  {
+    "name": "Arudra Darshan, Chidambaram",
+    "alt_names": "Margazhi Thiruvathirai, Arudra Darisanam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-24",
+    "key_moment": "Nataraja's car festival (ther) on the eve and Arudra darshan (Nataraja's cosmic dance procession) on Thiruvathirai day, expected 24 Dec 2026",
+    "date_confidence": "estimated",
+    "primary_sites": "Thillai Nataraja Temple, Chidambaram, Tamil Nadu",
+    "site_ids": [
+      108
+    ],
+    "regions": "Tamil Nadu, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Rare procession of Nataraja himself out of the sanctum",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Thiruvathirai kali and kootu, Shiva puja",
+    "marketing_hook": "'Nataraja dances out': live Arudra procession",
+    "ripple_score": 3,
+    "ripple_reason": "Significant Tamil Shaiva event at one site",
+    "ops_lead_time": "2 months: Podhu Dikshitars (temple is managed by the Dikshitar community, not HR&CE)",
+    "notes": "Date estimated from my panchang computation: Moon in Ardra (Thiruvathirai) on 24 Dec 2026 in Margazhi (Sun in Dhanu from 16 Dec). 10-day festival span estimated. Not found in a published 2026 schedule.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Kalabhairav Jayanti at Kaal Bhairav temples (Kashi and Ujjain)",
+    "alt_names": "Kalashtami, Bhairav Ashtami",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-01",
+    "key_moment": "Midnight Bhairav janm aarti and special shringar",
+    "date_confidence": "verified",
+    "primary_sites": "Kaal Bhairav Temple, Varanasi; Kal Bhairav Temple, Ujjain",
+    "site_ids": [
+      138,
+      137
+    ],
+    "regions": "UP, MP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Bhairav is Kashi's 'kotwal'; night rituals few can attend",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Bhairav Ashtakam, feed dogs, mustard-oil diya",
+    "marketing_hook": "'Kotwal of Kashi' midnight aarti",
+    "ripple_score": 3,
+    "ripple_reason": "Strong local pull at two well-known temples",
+    "ops_lead_time": "1 month: temple mahants/management",
+    "notes": "Date per Drik Panchang (Margashirsha Krishna Ashtami).",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Vivah Panchami (Ram-Sita Vivah), Ayodhya and Orchha",
+    "alt_names": "Ram Vivah Utsav, Sita-Ram Vivah",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-14",
+    "key_moment": "Ram baraat procession and wedding rituals in the evening at Kanak Bhawan and temples; Ram Raja vivah at Orchha",
+    "date_confidence": "verified",
+    "primary_sites": "Kanak Bhawan and Ram Janmabhoomi, Ayodhya; Ram Raja Temple, Orchha, MP; (Janakpur, Nepal)",
+    "site_ids": [
+      99,
+      66,
+      98
+    ],
+    "regions": "UP, MP, Bihar, Nepal",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Re-enactment of Ram-Sita wedding; strong Mithila/Bihar/Nepal interest",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Ramcharitmanas Balkand path (vivah prasang), Sita-Ram puja",
+    "marketing_hook": "'Shubh vivah of Siya-Ram': live baraat from Ayodhya",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs across Ayodhya/Janakpur/Orchha; regional",
+    "ops_lead_time": "1-2 months: temple trusts",
+    "notes": "Date per Drik Panchang (Margashirsha Shukla Panchami).",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Champa Shashti Mahotsava, Kukke Subramanya",
+    "alt_names": "Skanda Shashti, Brahmarathotsava",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-15",
+    "key_moment": "Brahmarathotsava (big chariot) on Champa Shashti morning; Panchami rathotsava the night before",
+    "date_confidence": "estimated",
+    "primary_sites": "Kukke Subramanya Temple, Dakshina Kannada, Karnataka",
+    "site_ids": [
+      131
+    ],
+    "regions": "Karnataka, Kerala",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Biggest annual festival of a major naga-dosha temple",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Subramanya puja, naga puja, Shashti vrat",
+    "marketing_hook": "'Brahmaratha live' from Kukke",
+    "ripple_score": 3,
+    "ripple_reason": "Strong regional pull at one site",
+    "ops_lead_time": "1-2 months: Karnataka Muzrai dept / temple",
+    "notes": "Margashirsha Shukla Shashthi falls on 15 Dec 2026 by my panchang computation; temple notice not found.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Kartiki Ekadashi Yatra, Pandharpur",
+    "alt_names": "Prabodhini Ekadashi, Devutthana Ekadashi",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2026-11-20",
+    "end_date": "2026-11-21",
+    "key_moment": "Official mahapuja of Vitthal-Rukmini at dawn (traditionally by the Deputy CM); Chandrabhaga snan",
+    "date_confidence": "estimated",
+    "primary_sites": "Vitthal Rukmini Temple and Chandrabhaga ghats, Pandharpur, Maharashtra",
+    "site_ids": [
+      90
+    ],
+    "regions": "Maharashtra, Karnataka",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Second-biggest Warkari yatra after Ashadhi",
+    "current_broadcast": "Marathi news channels",
+    "home_ritual_tiein": "Ekadashi vrat, Vitthal abhang/bhajan, Tulsi Vivah next day",
+    "marketing_hook": "'Vitthal darshan from home' on Kartiki",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs of warkaris at one site",
+    "ops_lead_time": "Days away: Vitthal Rukmini Mandir Samiti; plan Maghi (Feb) and Chaitri (Apr) Ekadashi instead",
+    "notes": "Drik Panchang: Devutthana Ekadashi 20 Nov (smarta), gauna 21 Nov. Which day Pandharpur observes not confirmed.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Tiruchanur Padmavathi Ammavari Karthika Brahmotsavam",
+    "alt_names": "Panchami Theertham, Ammavari Brahmotsavam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-14",
+    "key_moment": "Panchami Theertham (holy dip at Padma Sarovaram with Chakrathalwar) on the last day, expected 14 Dec; Srivari Saare (gifts from Tirumala) arrives that morning",
+    "date_confidence": "verified",
+    "primary_sites": "Sri Padmavathi Ammavari Temple, Tiruchanur, AP",
+    "site_ids": [
+      80,
+      79
+    ],
+    "regions": "AP, Telangana, TN, Karnataka, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Consort of Lord Venkateswara; vahana sevas morning and night for 9 days",
+    "current_broadcast": "SVBC (TTD channel) broadcasts vahana sevas live",
+    "home_ritual_tiein": "Lakshmi puja, Padmavathi ashtottaram, Friday vrat",
+    "marketing_hook": "'9 nights, 9 vahanas': daily highlights for Telugu households",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs over 9 days; strong Telugu audience, already on SVBC",
+    "ops_lead_time": "TTD controls broadcast; partnership/simulcast needs 2-3 months",
+    "notes": "Festival window 5-14 Dec confirmed by TTD JEO review (24 Sep 2026) per hindutone/UNI; Panchami Theertham on 14 Dec is expected, not officially announced.",
+    "sources": [
+      "https://hindutone.com/tirumala/tiruchanur-padmavathi-karthika-brahmotsavam-2026-panchami-theertham/",
+      "https://www.uniindia.com/south-india/religion-ap-tiruchanoor-temple-brahmotsavams-13ms47/244299"
+    ]
+  },
+  {
+    "name": "Khatu Shyam Phalguna Lakhi Mela",
+    "alt_names": "Falgun Mela, Lakkhi Mela, Nishan Yatra",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-19",
+    "key_moment": "Phalguna Shukla Ekadashi (Amalaki Ekadashi) 18 Mar 2027: peak darshan, Nishan (flag) padyatras from Ringas; Dwadashi 19 Mar",
+    "date_confidence": "estimated",
+    "primary_sites": "Khatu Shyam Ji Temple, Sikar, Rajasthan",
+    "site_ids": [
+      76
+    ],
+    "regions": "Rajasthan, Haryana, Delhi NCR, MP, Gujarat, Marwari diaspora",
+    "expected_scale": "not found for 2027 (described as lakhs; 'Lakhi' mela)",
+    "why_people_tune_in": "Fast-growing Shyam bhakti following; 10+ hour queues",
+    "current_broadcast": "Temple committee and devotee YouTube channels stream darshan (not verified)",
+    "home_ritual_tiein": "Ekadashi vrat, Shyam bhajan/jagran, nishan offering",
+    "marketing_hook": "'Hare ka Sahara live': 24x7 Shyam darshan through the Lakhi Mela",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at one site; huge, digitally native devotee base",
+    "ops_lead_time": "3 months: Shri Shyam Mandir Committee and Sikar district administration",
+    "notes": "Amalaki Ekadashi 18 Mar 2027 per Drik Panchang. Bhakti Bharat lists 9 Mar 2027 (likely mela start, Phalguna Shukla Pratipada). Official dates are announced weeks ahead.",
+    "sources": [
+      "https://www.bhaktibharat.com/en/festival/falgun-mela",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027",
+      "https://en.wikipedia.org/wiki/Phalguna_Mela"
+    ]
+  },
+  {
+    "name": "Braj Holi: Laddu Holi and Lathmar Holi (Barsana, Nandgaon)",
+    "alt_names": "Lathmar Holi, Laddoo Maar Holi",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-15",
+    "end_date": "2027-03-17",
+    "key_moment": "Laddu Holi at Shri Radha Rani (Ladli ji) temple, Barsana ~15 Mar; Lathmar Holi in Barsana ~16 Mar; Nandgaon ~17 Mar",
+    "date_confidence": "estimated",
+    "primary_sites": "Shri Radha Rani Temple, Barsana; Nand Bhawan, Nandgaon, Mathura district, UP",
+    "site_ids": [
+      71
+    ],
+    "regions": "UP, pan-India, foreign tourists, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Most famous Holi visuals in India; crushing crowds deter many",
+    "current_broadcast": "News channels show highlights; UP Tourism/Braj Teerth Vikas Parishad social",
+    "home_ritual_tiein": "Holi bhajans, Radha-Krishna puja, gulal offering at home altar",
+    "marketing_hook": "'Front-row Lathmar': safe seat at Barsana's Holi",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at one small town; global interest",
+    "ops_lead_time": "3 months: Mathura district admin / UP Braj Teerth Vikas Parishad; temple sevayats",
+    "notes": "Dates from travel/tourism blogs (vrindavanmathuratourism, happyfares) based on panchang; others say 17-18 Mar. Final programme comes from Mathura district administration.",
+    "sources": [
+      "https://vrindavanmathuratourism.com/blogs/barsana-lathmar-holi-2027",
+      "https://happyfares.in/blog/?p=14780"
+    ]
+  },
+  {
+    "name": "Rangbhari Ekadashi: Kashi Vishwanath gauna and Banke Bihari Holi",
+    "alt_names": "Amalaki Ekadashi, Rangbhari Ekadashi; Masan Holi at Manikarnika next day",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-19",
+    "key_moment": "Baba Vishwanath's palki (gauna of Gauri) with gulal through Kashi on 18 Mar; Banke Bihari ji plays Holi with devotees from Rangbhari Ekadashi; Masan (chita-bhasma) Holi at Manikarnika ghat 19 Mar",
+    "date_confidence": "estimated",
+    "primary_sites": "Kashi Vishwanath and Manikarnika ghat, Varanasi; Banke Bihari Temple, Vrindavan",
+    "site_ids": [
+      7,
+      68
+    ],
+    "regions": "UP, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Unique Holi rituals with Shiva and Krishna; dangerous crowds at Banke Bihari",
+    "current_broadcast": "Shri Kashi Vishwanath Temple Trust social streams (not verified)",
+    "home_ritual_tiein": "Amalaki Ekadashi vrat, offering gulal to Shiva/Krishna",
+    "marketing_hook": "'Holi with Mahadev and Bihari ji'",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at Kashi and Vrindavan; viral visuals each year",
+    "ops_lead_time": "2-3 months: Shri Kashi Vishwanath Temple Trust; Banke Bihari temple is privately run by Goswami sevayats (rights sensitive)",
+    "notes": "Amalaki Ekadashi 18 Mar 2027 per Drik Panchang; Rangbhari Ekadashi is the same tithi. Masan Holi day after is by custom; not confirmed.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Guruvayur Ekadasi",
+    "alt_names": "Vrischika Ekadasi, Gita Day at Guruvayur; Chembai Sangeetholsavam finale",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "key_moment": "Udayasthamana pooja, elephant procession (Kazhcha seeveli) and close of Chembai Sangeetholsavam",
+    "date_confidence": "estimated",
+    "primary_sites": "Guruvayur Sri Krishna Temple, Thrissur district, Kerala",
+    "site_ids": [
+      82
+    ],
+    "regions": "Kerala, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Most important day at Guruvayur; temple open nearly round the clock",
+    "current_broadcast": "Guruvayur Devaswom and Malayalam channels (not verified)",
+    "home_ritual_tiein": "Ekadashi vrat, Narayaneeyam, Gita recitation",
+    "marketing_hook": "'Guruvayurappan's Ekadasi' + Chembai music festival live",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; Kerala-centric",
+    "ops_lead_time": "Days away; Guruvayur Devaswom",
+    "notes": "Hindu-blog, Hindupad and Hindutone give 21 Nov 2026; Drik Panchang's US page shows 20 Nov. Confirm with Guruvayur Devaswom.",
+    "sources": [
+      "https://hindutone.com/festivals/guruvayur-ekadashi-2026-date/",
+      "https://www.drikpanchang.com/malayalam/ekadashis/guruvayur/guruvayur-ekadashi-date-time.html"
+    ]
+  },
+  {
+    "name": "Bhavani Deeksha Viramana, Kanaka Durga (Indrakeeladri)",
+    "alt_names": "Bhavani Deeksha closing, Maha Poornahuti",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-30",
+    "end_date": "2027-01-04",
+    "key_moment": "Lakhs of red-clad Bhavani devotees shed their deeksha (irumudi) at the hill temple; Maha Poornahuti on last day",
+    "date_confidence": "estimated",
+    "primary_sites": "Kanaka Durga Temple, Indrakeeladri, Vijayawada, AP",
+    "site_ids": [
+      55
+    ],
+    "regions": "AP, Telangana",
+    "expected_scale": "2025: over 4.25 lakh Bhavani devotees completed deeksha (Deccan Chronicle)",
+    "why_people_tune_in": "Families of deeksha-takers follow the closing rituals",
+    "current_broadcast": "Telugu news channels",
+    "home_ritual_tiein": "Bhavani deeksha rules, Durga puja, Lalitha Sahasranamam",
+    "marketing_hook": "'Jai Durga Bhavani': live viramana for Telugu households",
+    "ripple_score": 4,
+    "ripple_reason": "~4 lakh devotees at one site; Telugu states",
+    "ops_lead_time": "2 months: Durga Malleswara Swamy Varla Devasthanam / AP Endowments",
+    "notes": "Only a blog lists 2026 dates (30 Dec-3 Jan, poornahuti 4 Jan). Consistent with 2025 (11-15 Dec) shifted by one lunar year plus the 2026 adhik maas; still unconfirmed.",
+    "sources": [
+      "https://hindupad.com/vijayawada-kanakadurga-bhavani-deeksha-2011-in-durga-malleshwara-swamy-temple/",
+      "https://www.deccanchronicle.com/southern-states/andhra-pradesh/over-425-lakh-bhavani-devotees-complete-deeksha-at-kanaka-durga-temple-1923912"
+    ]
+  },
+  {
+    "name": "Laksha Deepotsava, Dharmasthala",
+    "alt_names": "Lakshadeepotsava, Sarva Dharma and Sahitya Sammelana",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-03",
+    "end_date": "2026-12-07",
+    "key_moment": "Lighting of one lakh lamps around Manjunatha temple on the final night",
+    "date_confidence": "estimated",
+    "primary_sites": "Dharmasthala Manjunatha Temple, Dakshina Kannada, Karnataka",
+    "site_ids": [
+      121
+    ],
+    "regions": "Karnataka, Kerala",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Spectacular lamp visuals; inter-faith and literary meet",
+    "current_broadcast": "Kannada channels (not verified)",
+    "home_ritual_tiein": "Kartika deepa at home",
+    "marketing_hook": "'One lakh lamps' live",
+    "ripple_score": 3,
+    "ripple_reason": "Strong regional draw at one site",
+    "ops_lead_time": "1-2 months: Dharmasthala temple administration (private, Heggade family)",
+    "notes": "Held over the last five days of Kartika; 2024 ran 26-30 Nov (Kartika Amavasya 1 Dec). For 2026 Kartika Amavasya is 8 Dec, so ~3-7 Dec is my estimate. Not announced.",
+    "sources": [
+      "https://hindutone.com/temples/karthika-masam-temples-karnataka-deepotsava/",
+      "https://starofmysore.com/?p=434658"
+    ]
+  },
+  {
+    "name": "Ratha Saptami, Tirumala (one-day Brahmotsavam)",
+    "alt_names": "Rathasapthami, Surya Jayanti, Ardha Brahmotsavam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-13",
+    "end_date": "2027-02-13",
+    "key_moment": "Malayappa Swami on 7 vahanas from sunrise (Surya Prabha ~05:30) to night (Chandra Prabha); Chakra Snanam mid-day",
+    "date_confidence": "verified",
+    "primary_sites": "Tirumala Venkateswara Temple, AP; also Arasavalli Sun temple",
+    "site_ids": [
+      79
+    ],
+    "regions": "AP, Telangana, Karnataka, TN, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Seven vahanas in one day: a full Brahmotsavam in miniature",
+    "current_broadcast": "SVBC (TTD channel) live",
+    "home_ritual_tiein": "Surya arghya, arka-leaf snan, Aditya Hrudayam",
+    "marketing_hook": "'Seven vahanas, one day' live tracker",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at Tirumala; big Telugu audience",
+    "ops_lead_time": "TTD partnership 2-3 months",
+    "notes": "Ratha Saptami 13 Feb 2027 per Drik Panchang. Same day as Narmada Jayanti.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Narmada Jayanti",
+    "alt_names": "Narmada Prakatya Utsav",
+    "tradition": "Hindu",
+    "category": "Regional festival",
+    "start_date": "2027-02-13",
+    "end_date": "2027-02-13",
+    "key_moment": "Evening Narmada maha-aarti and deepdan; chunari offering across the river",
+    "date_confidence": "estimated",
+    "primary_sites": "Gwarighat, Jabalpur; Omkareshwar; Amarkantak, MP",
+    "site_ids": [
+      23,
+      4
+    ],
+    "regions": "Madhya Pradesh, Gujarat",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Biggest day for the Narmada aarti ghats",
+    "current_broadcast": "MP regional channels (not verified)",
+    "home_ritual_tiein": "Narmadashtakam, deepdan",
+    "marketing_hook": "'Maa Narmada's birthday' aarti live from Gwarighat",
+    "ripple_score": 3,
+    "ripple_reason": "Strong MP regional pull",
+    "ops_lead_time": "1-2 months: ghat aarti samitis, Omkareshwar trust",
+    "notes": "Magha Shukla Saptami = Ratha Saptami 13 Feb 2027 (Drik Panchang). Narmada Jayanti name not shown on the summary page; date inferred from tithi.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Vihar Panchami (Banke Bihari Prakatya Utsav), Vrindavan",
+    "alt_names": "Bihar Panchami, Banke Bihari appearance day",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-14",
+    "key_moment": "Procession from Nidhivan (where Swami Haridas revealed the deity) to the temple; special darshan and badhai",
+    "date_confidence": "estimated",
+    "primary_sites": "Banke Bihari Temple and Nidhivan, Vrindavan, UP",
+    "site_ids": [
+      68
+    ],
+    "regions": "UP, Braj, pan-India Krishna devotees",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Banke Bihari's birthday; crowds are notoriously dangerous",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Krishna abhishek, Haridas pad-gayan",
+    "marketing_hook": "'Bihari ji's birthday' live",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one temple",
+    "ops_lead_time": "2-3 months: Goswami sevayats (no official streaming arrangement known)",
+    "notes": "Margashirsha Shukla Panchami = 14 Dec 2026 (Drik Panchang lists Vivah Panchami that day). Same day as Vivah Panchami.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026"
+    ]
+  },
+  {
+    "name": "Banke Bihari Charan Darshan on Akshaya Tritiya",
+    "alt_names": "Akha Teej charan darshan, Chandan shringar",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-09",
+    "key_moment": "Only day of the year the deity's feet (charan) are visible; sandalwood (chandan) shringar",
+    "date_confidence": "estimated",
+    "primary_sites": "Banke Bihari Temple, Vrindavan, UP",
+    "site_ids": [
+      68
+    ],
+    "regions": "UP, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Once-a-year darshan most devotees will never get in person",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Akshaya Tritiya puja, chandan offering, daan",
+    "marketing_hook": "'The one day you can see His feet'",
+    "ripple_score": 4,
+    "ripple_reason": "Unique annual darshan; very high demand",
+    "ops_lead_time": "3 months: Goswami sevayats; rights sensitive",
+    "notes": "Akshaya Tritiya 9 May 2027 per Drik Panchang; charan darshan on Akshaya Tritiya is temple tradition, not confirmed for 2027.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Simhachalam Chandanotsavam (Nijaroopa Darshan)",
+    "alt_names": "Chandana Yatra, Nija Roopa Darshanam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-09",
+    "key_moment": "Sandalwood covering removed: only day the deity's true form is visible; fresh chandan applied at night",
+    "date_confidence": "estimated",
+    "primary_sites": "Varaha Lakshmi Narasimha Temple, Simhachalam, Visakhapatnam, AP",
+    "site_ids": [
+      87
+    ],
+    "regions": "AP, Telangana, Odisha",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Once-a-year nijaroopa darshan",
+    "current_broadcast": "Telugu channels (not verified)",
+    "home_ritual_tiein": "Narasimha puja, chandan offering",
+    "marketing_hook": "'Nijaroopa: 12 hours a year'",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at one site; unique annual darshan",
+    "ops_lead_time": "3 months: Simhachalam Devasthanam / AP Endowments",
+    "notes": "Held on Vaishakha Shukla Tritiya (Akshaya Tritiya), 9 May 2027 per Drik Panchang; temple notice not out.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Puri Chandan Yatra and start of Rath construction",
+    "alt_names": "Chandana Yatra, Akshaya Tritiya Rath anukula",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-29",
+    "key_moment": "Akshaya Tritiya: representative deities taken to Narendra Pokhari for boat festival (21 days); ceremonial start of Rath Yatra chariot construction",
+    "date_confidence": "estimated",
+    "primary_sites": "Shri Jagannath Temple and Narendra Tank, Puri, Odisha",
+    "site_ids": [
+      17
+    ],
+    "regions": "Odisha, pan-India, ISKCON diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Countdown to Rath Yatra; evening boat rides of the deities",
+    "current_broadcast": "Odia channels (not verified)",
+    "home_ritual_tiein": "Chandan offering, Jagannath bhajan",
+    "marketing_hook": "'Road to Rath Yatra' series starting Akshaya Tritiya",
+    "ripple_score": 3,
+    "ripple_reason": "Regional; key lead-in to Rath Yatra (outside window)",
+    "ops_lead_time": "3-6 months: Shri Jagannath Temple Administration (strict on filming inside)",
+    "notes": "Bahara Chandan Yatra is 21 days from Akshaya Tritiya (9 May 2027 per Drik Panchang); end date computed. Rath Yatra itself is after May.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Mahashivratri at the Jyotirlingas and major Shiva temples",
+    "alt_names": "Maha Shivaratri",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-06",
+    "end_date": "2027-03-07",
+    "key_moment": "Night-long four-prahar abhishek; Nishita Kaal ~00:07-00:57 on 7 Mar (one calendar source); Mahakal day-time bhasma aarti after Shivratri",
+    "date_confidence": "verified",
+    "primary_sites": "All 12 Jyotirlingas (Somnath, Srisailam, Mahakal, Omkareshwar, Bhimashankar, Kashi Vishwanath, Trimbakeshwar, Baidyanath, Nageshwar, Rameswaram, Grishneshwar; Kedarnath closed); Lingaraj Bhubaneswar (Mahadipa), Srikalahasti, Dharmasthala (padayatra), Gokarna and Murudeshwar, Vadakkunnathan, Baijnath (state fair), Jageshwar, Bhojpur, Neelkanth, Babulnath, Chidambaram (Natyanjali)",
+    "site_ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      110,
+      115,
+      121,
+      104,
+      105,
+      116,
+      117,
+      118,
+      120,
+      113,
+      114,
+      108,
+      107,
+      109,
+      106
+    ],
+    "regions": "pan-India, Nepal, diaspora",
+    "expected_scale": "not found for 2027 (crore-scale national observance)",
+    "why_people_tune_in": "Night-long rituals at temples with hours-long queues; many fast and stay up at home",
+    "current_broadcast": "DD and all news channels; temple trust YouTube channels (Somnath, Mahakal, Kashi Vishwanath stream aartis)",
+    "home_ritual_tiein": "Shivratri vrat, four-prahar puja vidhi, Rudrabhishek, jagran, Shiv chalisa",
+    "marketing_hook": "'12 Jyotirlingas, one night': multi-temple live relay, prahar by prahar",
+    "ripple_score": 5,
+    "ripple_reason": "National-scale observance with mega-crowds and existing live TV; also Haridwar Kumbh Amrit Snan and Magh Mela close",
+    "ops_lead_time": "4-6 months: separate permissions per temple trust; this is the single biggest multi-site night",
+    "notes": "Date 6 Mar 2027 per Drik Panchang; Nishita window from astrosight (verify with Drik for Ujjain/Varanasi). Kedarnath is closed for winter; its 2027 opening date is announced this day at Ukhimath.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027",
+      "https://astrosight.ai/festivals/maha-shivratri-2027",
+      "https://www.officeholidays.com/countries/india/maha_shivarati.php"
+    ]
+  },
+  {
+    "name": "Shiv Navratri and Mahashivratri at Mahakaleshwar, Ujjain",
+    "alt_names": "Shiv Navratri, Mahakal Shivratri, Sehra darshan",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-25",
+    "end_date": "2027-03-07",
+    "key_moment": "Nine days of daily shringar of Mahakal; 44-hour continuous darshan over Shivratri; Sehra (flower crown) darshan and the once-a-year noon bhasma aarti on 7 Mar",
+    "date_confidence": "estimated",
+    "primary_sites": "Mahakaleshwar Jyotirlinga, Ujjain, MP; Ramghat Kshipra aarti",
+    "site_ids": [
+      3,
+      26,
+      145,
+      137
+    ],
+    "regions": "MP, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Bhasma aarti and Shivratri darshan are near-impossible to book in person",
+    "current_broadcast": "Mahakal temple runs live darshan on its website/YouTube (verify terms)",
+    "home_ritual_tiein": "Daily Shiv Navratri path, Mahamrityunjaya jaap",
+    "marketing_hook": "'9 shringars of Mahakal': one look per day, finale with Sehra",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at a top Jyotirlinga; strong online following",
+    "ops_lead_time": "3-4 months: Shri Mahakaleshwar Temple Management Committee",
+    "notes": "Shiv Navratri runs from Phalguna Krishna Panchami to Shivratri (in 2026 it was 6-15 Feb). 2027 span estimated from tithis; Sehra darshan detail from temple tradition, not a 2027 notice.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Srisailam Mahashivratri Brahmotsavam",
+    "alt_names": "Maha Shivaratri Brahmotsavams, Pagalankarana, Kalyanotsavam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-28",
+    "end_date": "2027-03-10",
+    "key_moment": "Shivratri night: Lingodbhava kala abhishek, Pagalankarana (crowning) and Bhramaramba-Mallikarjuna Kalyanam; Rathotsavam next day",
+    "date_confidence": "estimated",
+    "primary_sites": "Mallikarjuna Jyotirlinga, Srisailam, AP",
+    "site_ids": [
+      2
+    ],
+    "regions": "AP, Telangana, Karnataka, Maharashtra",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Jyotirlinga + Shakti peeth; lakhs trek through Nallamala forest",
+    "current_broadcast": "Telugu channels; Srisailam Devasthanam social (not verified)",
+    "home_ritual_tiein": "Shivratri vrat, Rudrabhishekam",
+    "marketing_hook": "'Kalyanam at Srisailam' live from the Nallamala hills",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs over 11 days; Telugu-Kannada audience",
+    "ops_lead_time": "3 months: Srisailam Devasthanam / AP Endowments",
+    "notes": "In 2025 it ran 19 Feb-1 Mar (Shivratri 26 Feb), i.e. ~7 days before to ~3 days after. 2027 span estimated around 6 Mar Shivratri; not announced.",
+    "sources": [
+      "https://www.deccanchronicle.com/southern-states/andhra-pradesh/srisailam-gears-up-for-mahasivaratri-brahmotsavam-from-feb-19-1849934",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Char Dham opening dates announced (Badrinath on Basant Panchami, Kedarnath on Mahashivratri)",
+    "alt_names": "Kapat kholne ki tithi ghoshna",
+    "tradition": "Hindu",
+    "category": "Season opening/closing",
+    "start_date": "2027-02-11",
+    "end_date": "2027-03-06",
+    "key_moment": "Badrinath date fixed at Narendra Nagar Raj Darbar on Basant Panchami (11 Feb); Kedarnath date fixed at Omkareshwar temple, Ukhimath on Mahashivratri (6 Mar)",
+    "date_confidence": "verified",
+    "primary_sites": "Narendra Nagar (Tehri) and Ukhimath, Uttarakhand",
+    "site_ids": [
+      13,
+      5
+    ],
+    "regions": "Uttarakhand, North India, diaspora",
+    "expected_scale": "not applicable (announcement)",
+    "why_people_tune_in": "Pilgrims plan the season the moment dates are announced",
+    "current_broadcast": "Uttarakhand news channels",
+    "home_ritual_tiein": "none",
+    "marketing_hook": "'Char Dham 2027 countdown starts now' with reminders",
+    "ripple_score": 2,
+    "ripple_reason": "News moment, not a crowd event; useful for pre-season marketing",
+    "ops_lead_time": "None for coverage; use to time Char Dham opening production planning",
+    "notes": "Announcement customs per 2026 coverage (newsonair/telanganatoday); the 2027 days follow Drik Panchang dates for Basant Panchami and Mahashivratri.",
+    "sources": [
+      "https://newsonair.gov.in/char-dham-yatra-begins-in-uttarakhand-with-opening-of-portals-of-gangotri-and-yamunotri-shrines/",
+      "https://telanganatoday.com/char-dham-yatra-2026-kedarnath-portals-to-open-on-april-22"
+    ]
+  },
+  {
+    "name": "Char Dham Yatra 2027 opening: Gangotri, Yamunotri, Kedarnath, Badrinath",
+    "alt_names": "Kapat Udghatan, Char Dham Yatra start; Tungnath opening follows",
+    "tradition": "Hindu",
+    "category": "Season opening/closing",
+    "start_date": "2027-05-09",
+    "end_date": "2027-05-15",
+    "key_moment": "Gangotri and Yamunotri portals open on Akshaya Tritiya (9 May 2027); Kedarnath and Badrinath typically a few days later at brahma muhurta",
+    "date_confidence": "estimated",
+    "primary_sites": "Gangotri, Yamunotri, Kedarnath, Badrinath, Uttarakhand; Tungnath",
+    "site_ids": [
+      14,
+      15,
+      5,
+      13,
+      112
+    ],
+    "regions": "Uttarakhand, North India, Gujarat, Maharashtra, diaspora",
+    "expected_scale": "not found for 2027",
+    "why_people_tune_in": "First darshan after six months of winter closure; Army band and flower decoration",
+    "current_broadcast": "DD and news channels cover Kedarnath/Badrinath openings live; PM often posts",
+    "home_ritual_tiein": "Akshaya Tritiya puja; Kedarnath/Badri aarti",
+    "marketing_hook": "'Kapat khul gaye': live first darshan from all four dhams",
+    "ripple_score": 5,
+    "ripple_reason": "Nationally televised season opening with lakhs registering in the first weeks",
+    "ops_lead_time": "4-6 months: Badrinath-Kedarnath Temple Committee, Gangotri/Yamunotri temple committees; high-altitude uplink",
+    "notes": "In 2026 Gangotri/Yamunotri opened on Akshaya Tritiya (19 Apr), Kedarnath 22 Apr, Badrinath 23 Apr. 2027 Akshaya Tritiya is 9 May (Drik Panchang); Kedarnath/Badrinath dates will be announced on 6 Mar / 11 Feb 2027. Span here is an estimate.",
+    "sources": [
+      "https://newsonair.gov.in/char-dham-yatra-begins-in-uttarakhand-with-opening-of-portals-of-gangotri-and-yamunotri-shrines/",
+      "https://ianslive.in/pm-modi-celebrates-opening-of-lord-kedarnath-temple-portals--20260422223818",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Ram Navami Surya Tilak, Ram Janmabhoomi Mandir, Ayodhya",
+    "alt_names": "Ram Janmotsav, Surya Abhishek",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-15",
+    "end_date": "2027-04-15",
+    "key_moment": "Sun rays directed onto Ram Lalla's forehead at 12:00 noon for about 4 minutes; Saryu snan from dawn",
+    "date_confidence": "verified",
+    "primary_sites": "Shri Ram Janmabhoomi Mandir, Hanuman Garhi, Kanak Bhawan, Saryu ghats, Ayodhya",
+    "site_ids": [
+      66,
+      67,
+      99,
+      24
+    ],
+    "regions": "pan-India, diaspora",
+    "expected_scale": "Ram Navami 2026: media reported ~10 lakh devotees in Ayodhya (News Arena; not official)",
+    "why_people_tune_in": "The noon Surya Tilak is a four-minute moment best seen on screen",
+    "current_broadcast": "Doordarshan telecast the full Ram Navami programme live in 2026",
+    "home_ritual_tiein": "Ram Navami vrat, madhyahna puja at noon, Ramcharitmanas path, kanya pujan",
+    "marketing_hook": "'4 minutes of light': synced home aarti at the Surya Tilak moment",
+    "ripple_score": 5,
+    "ripple_reason": "National moment, already on DD, lakhs at one site",
+    "ops_lead_time": "4 months: Shri Ram Janmabhoomi Teerth Kshetra Trust (DD has existing access)",
+    "notes": "Ram Navami 15 Apr 2027 per Drik Panchang and Haridwar Kumbh schedule. Surya Tilak repeated in 2024, 2025, 2026; 2027 continuation assumed.",
+    "sources": [
+      "https://organiser.org/2026/03/27/345954/bharat/ram-navami-2026-grand-surya-tilak-illuminates-ram-lalla-in-ayodhya-world-sees-blend-of-faith-and-technology/",
+      "https://www.freepressjournal.in/lifestyle/ram-navami-2026-when-will-the-miraculous-surya-tilak-happen-in-ayodhyas-shri-ram-janmabhoomi-temple-check-out-darshan-timings-where-devotees-can-watch-it-online",
+      "https://newsarenaindia.com/nation/lakhs-throng-ayodhya-as-surya-tilak-marks-ram-navami/73290",
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Sita Rama Kalyanam and Pattabhishekam, Bhadrachalam",
+    "alt_names": "Sri Rama Navami Kalyanam, Mahapattabhishekam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-15",
+    "end_date": "2027-04-16",
+    "key_moment": "Kalyanam at Mithila Stadium at Abhijit muhurtam (~noon) on Navami with state-presented silk robes and talambralu; Pattabhishekam next day",
+    "date_confidence": "estimated",
+    "primary_sites": "Bhadrachalam Sita Ramachandra Swamy Temple, Telangana; also Vontimitta (AP)",
+    "site_ids": [
+      89
+    ],
+    "regions": "Telangana, AP, Telugu diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Telugu households watch the celestial wedding as a family ritual",
+    "current_broadcast": "Telugu channels and DD Yadagiri typically live (not verified for 2027)",
+    "home_ritual_tiein": "Panakam and vadapappu, Sita Rama Kalyanam at home, talambralu",
+    "marketing_hook": "'Kalyanam live with talambralu home kit'",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs on site; very large Telugu TV audience",
+    "ops_lead_time": "3 months: Bhadrachalam Devasthanam / Telangana Endowments",
+    "notes": "Ram Navami 15 Apr 2027 per Drik Panchang; Kalyanam is held on Navami at midday by tradition (2026: 27 Mar). Pattabhishekam on Dashami. Temple schedule not out.",
+    "sources": [
+      "https://hindutone.com/festivals/rama-navami-2027/",
+      "https://www.deccanchronicle.com/amp/southern-states/telangana/bhadrachalam-gears-up-for-sri-rama-kalyanam-1946522"
+    ]
+  },
+  {
+    "name": "Shirdi Ram Navami Utsav",
+    "alt_names": "Sri Ram Navami Utsav, Shirdi",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-14",
+    "end_date": "2027-04-16",
+    "key_moment": "Three-day utsav: Ram janma kirtan at noon on Navami, palkhi and rath procession, temple open all night on main day",
+    "date_confidence": "estimated",
+    "primary_sites": "Shri Saibaba Samadhi Mandir, Shirdi, Maharashtra",
+    "site_ids": [
+      134
+    ],
+    "regions": "Maharashtra, AP, Telangana, Karnataka, Gujarat, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "One of three major Shirdi utsavs; padyatris arrive from across Maharashtra",
+    "current_broadcast": "Shri Saibaba Sansthan Trust runs live darshan online",
+    "home_ritual_tiein": "Sai satcharitra parayan, Ram Navami puja",
+    "marketing_hook": "'Sai's Ram Navami' all-night darshan",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; Sansthan already streams",
+    "ops_lead_time": "2-3 months: Shri Saibaba Sansthan Trust (partnership rather than exclusive)",
+    "notes": "3-day span (Ashtami-Dashami) around Ram Navami 15 Apr 2027 by usual pattern; Sansthan programme not found.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Hanuman Jayanti at major Hanuman temples",
+    "alt_names": "Hanuman Janmotsav (Chaitra Purnima)",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-20",
+    "end_date": "2027-04-20",
+    "key_moment": "Sunrise janm aarti, chola/sindoor shringar, Sunderkand; Salasar Chaitra Purnima mela",
+    "date_confidence": "verified",
+    "primary_sites": "Salasar Balaji (Churu), Mehandipur Balaji (Dausa), Hanuman Garhi (Ayodhya), Sankat Mochan (Varanasi), Hanuman Mandir CP (Delhi), Bade Hanuman (Prayagraj)",
+    "site_ids": [
+      77,
+      78,
+      67,
+      132,
+      136,
+      142
+    ],
+    "regions": "North and West India, pan-India",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Tuesday Hanuman Jayanti in 2027 adds extra weight; long queues",
+    "current_broadcast": "News channels; temple social",
+    "home_ritual_tiein": "Hanuman Chalisa 108 times, Sunderkand path, sindoor chola",
+    "marketing_hook": "'Mangalwar ki Hanuman Jayanti': live Chalisa from 6 temples",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs across several temples, pan-North India",
+    "ops_lead_time": "2-3 months: individual temple trusts",
+    "notes": "Hanuman Jayanti and Chaitra Purnima 20 Apr 2027 (Tuesday) per Drik Panchang. Same day as final Haridwar Kumbh snan and likely Chitra Pournami in Madurai. Sankat Mochan Sangeet Samaroh usually runs around this period (2027 dates not found).",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Chaitra Navratri melas at Shakti peeths and Devi temples",
+    "alt_names": "Vasant Navratri, Chaitra Navratri mela, Saptashrungi Chaitrotsav",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-04-07",
+    "end_date": "2027-04-15",
+    "key_moment": "Ghatasthapana 7 Apr; Ashtami/Navami kanya pujan and havan; ends Ram Navami 15 Apr",
+    "date_confidence": "verified",
+    "primary_sites": "Vaishno Devi (Katra), Vindhyavasini (Mirzapur), Maa Sharda (Maihar), Jwalamukhi, Chintpurni, Naina Devi, Chamunda, Brajeshwari (HP), Mata Mansa Devi (Panchkula), Mansa Devi and Chandi Devi (Haridwar), Kalkaji and Jhandewalan (Delhi), Karni Mata (Deshnoke), Maa Bamleshwari (Dongargarh), Saptashrungi (Vani), Tulja Bhavani, Ambaji, Kamakhya, Kalighat, Tarapith",
+    "site_ids": [
+      29,
+      47,
+      48,
+      34,
+      35,
+      36,
+      39,
+      40,
+      37,
+      38,
+      63,
+      59,
+      58,
+      60,
+      150,
+      45,
+      44,
+      41,
+      30,
+      31,
+      33,
+      147
+    ],
+    "regions": "North, Central and West India, pan-India",
+    "expected_scale": "not found for 2027 (lakhs at several individual shrines)",
+    "why_people_tune_in": "Nine days of daily Devi aarti; many temples have hill climbs and long queues",
+    "current_broadcast": "Shri Mata Vaishno Devi Shrine Board streams the Atka aarti; DD/news channels cover",
+    "home_ritual_tiein": "Ghatasthapana vidhi, Durga Saptashati, daily aarti, kanya pujan",
+    "marketing_hook": "'9 nights, 9 Shakti peeths': a different temple's aarti each night",
+    "ripple_score": 5,
+    "ripple_reason": "Pan-India observance with lakhs at many sites; Navratri is a proven live-aarti draw",
+    "ops_lead_time": "4-6 months: many separate trusts; prioritise Vaishno Devi, Vindhyachal, Maihar, Jwalamukhi",
+    "notes": "Navratri 7-15 Apr 2027 per Drik Panchang. Kamakhya, Tarapith and Kalighat listed as Devi sites; no Kamakhya-specific Chaitra event confirmed (its biggest event, Ambubachi, is ~22-26 Jun 2027, outside window).",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027",
+      "https://www.bhaktibharat.com/en/festival/ambubachi-mela"
+    ]
+  },
+  {
+    "name": "Gorakhnath Khichdi Mela (Makar Sankranti)",
+    "alt_names": "Khichdi Mela",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-15",
+    "key_moment": "Offering of khichdi to Guru Gorakhnath from pre-dawn; UP CM (Gorakshpeethadhishwar) usually makes first offering",
+    "date_confidence": "estimated",
+    "primary_sites": "Gorakhnath Temple, Gorakhpur, UP",
+    "site_ids": [
+      141
+    ],
+    "regions": "Eastern UP, Bihar, Nepal",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Month-long mela; strong Purvanchal and Nepal following",
+    "current_broadcast": "UP news channels",
+    "home_ritual_tiein": "Khichdi daan, Surya puja",
+    "marketing_hook": "'Khichdi at Gorakhnath' live first offering",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; regional",
+    "ops_lead_time": "2 months: Gorakhnath Math",
+    "notes": "Makar Sankranti observance 15 Jan 2027 per Drik Panchang (sankranti moment 14 Jan night); exact temple day not confirmed.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Sonepur Mela (Harihar Kshetra)",
+    "alt_names": "Harihar Kshetra Mela, Sonepur cattle fair",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2026-11-24",
+    "end_date": "2026-12-24",
+    "key_moment": "Kartik Purnima snan at the Gandak-Ganga confluence and Harihar Nath temple darshan on 24 Nov",
+    "date_confidence": "estimated",
+    "primary_sites": "Harihar Nath temple and Gandak-Ganga confluence, Sonepur, Saran, Bihar",
+    "site_ids": [],
+    "regions": "Bihar, eastern UP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Kartik Purnima snan where Shiva and Vishnu share one temple",
+    "current_broadcast": "Bihar news channels",
+    "home_ritual_tiein": "Kartik Purnima snan and deepdan",
+    "marketing_hook": "'Harihar Kshetra snan' on Kartik Purnima",
+    "ripple_score": 3,
+    "ripple_reason": "Large regional fair; lakhs on Kartik Purnima",
+    "ops_lead_time": "Days away; Bihar tourism / Saran district",
+    "notes": "Start on Kartik Purnima (24 Nov) per hindutone/Drik; one local report says 22 Nov. Roughly a month long; end date estimated. Not one of our 150 sites.",
+    "sources": [
+      "https://hindutone.com/festivals/sonepur-mela-2026-kartik-purnima-bihar/",
+      "https://patnapress.com/sonepur-fair-returns-month-long-celebration-of-tradition-from-tomorrow/"
+    ]
+  },
+  {
+    "name": "Sri Ramakrishna Jayanti and public celebration, Belur Math",
+    "alt_names": "Ramakrishna tithi puja, Ramakrishna Janmotsav",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-14",
+    "key_moment": "Tithi puja with mangalarati on 9 Mar; public celebration with lakhs of visitors on the following Sunday (14 Mar)",
+    "date_confidence": "estimated",
+    "primary_sites": "Belur Math, Howrah; Dakshineswar Kali Temple; Kamarpukur, West Bengal",
+    "site_ids": [
+      149,
+      32
+    ],
+    "regions": "West Bengal, Ramakrishna Mission centres worldwide",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Biggest annual day at Belur Math; global Mission following",
+    "current_broadcast": "Belur Math YouTube streams aratrikam (not verified for this day)",
+    "home_ritual_tiein": "Khandana bhava bandhana aarti, Kathamrita reading",
+    "marketing_hook": "'Belur Math evening aarti' special",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site on public day; regional + global Mission",
+    "ops_lead_time": "2 months: Ramakrishna Math and Mission HQ",
+    "notes": "Kamarpukur tourism blog gives tithi puja 9 Mar 2027 (Phalguna Shukla Dwitiya) and public celebrations ending Sunday 14 Mar; official Belur Math dates not found.",
+    "sources": [
+      "https://kamarpukurjayrambati.com/blog/ramakrishna-janmotsav-2027-celebration-guide"
+    ]
+  },
+  {
+    "name": "New Year's Eve and Day temple rush (31 Dec-1 Jan)",
+    "alt_names": "Naye saal ki pehli darshan",
+    "tradition": "Multi",
+    "category": "Recurring observance",
+    "start_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "key_moment": "Midnight and first-morning aartis on 1 Jan; Shirdi stays open overnight on 31 Dec",
+    "date_confidence": "verified",
+    "primary_sites": "Vaishno Devi (Katra), Shirdi, Tirumala, Ayodhya Ram Mandir, Kashi Vishwanath, Mahakal Ujjain, Siddhivinayak Mumbai, Khatu Shyam",
+    "site_ids": [
+      29,
+      134,
+      79,
+      66,
+      7,
+      3,
+      122,
+      76
+    ],
+    "regions": "pan-India",
+    "expected_scale": "Pre-event estimate ~10 lakh across Shirdi, Ayodhya, Vaishno Devi, Tirupati on 1 Jan 2026 (Lokshahi); Vaishno Devi halted registration due to rush (LatestLY/ANI)",
+    "why_people_tune_in": "Starting the year with darshan is a growing urban habit; queues and registration caps lock many out",
+    "current_broadcast": "News channels run multi-temple coverage; Vaishno Devi Shrine Board and Shirdi Sansthan stream aarti",
+    "home_ritual_tiein": "New-year sankalp puja, first aarti of the year at home",
+    "marketing_hook": "'Pehli aarti 2027': start the year with a live darshan from your favourite temple",
+    "ripple_score": 4,
+    "ripple_reason": "Lakhs at several sites; urban, digital-first audience: ideal app-download moment",
+    "ops_lead_time": "2-3 months: per-temple permissions; can reuse existing daily-aarti feeds",
+    "notes": "Secular calendar date (fixed). Not a religious festival but a proven crowd peak.",
+    "sources": [
+      "https://english.lokshahi.com/latest-news/start-with-temple-visits-shirdi-ayodhya-vaishnodevi-tirupati-ready",
+      "https://www.latestly.com/agency-news/india-news-vaishno-devi-shrine-board-halts-registration-amid-massive-new-year-rush-7258910.html",
+      "https://www.indiatvnews.com/news/india/devotees-throng-kashi-ayodhya-and-other-religious-sites-to-mark-the-beginning-of-new-year-2026-2026-01-01-1024029"
+    ]
+  },
+  {
+    "name": "Nagoba Jatara, Keslapur",
+    "alt_names": "Nagoba Jathara (Mesram Gond clan)",
+    "tradition": "Tribal/regional",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-05",
+    "end_date": "2027-02-10",
+    "key_moment": "Mesram clan's Maha puja to serpent deity Nagoba on Pushya Amavasya night with Godavari water brought on foot",
+    "date_confidence": "estimated",
+    "primary_sites": "Nagoba temple, Keslapur, Indravelli mandal, Adilabad, Telangana",
+    "site_ids": [],
+    "regions": "Telangana, Maharashtra, Chhattisgarh, MP (Gond communities)",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Second-largest tribal jatara in Telangana; Gond diaspora across states",
+    "current_broadcast": "Telugu news channels",
+    "home_ritual_tiein": "limited (clan-specific rituals)",
+    "marketing_hook": "'Voices of the Gonds' cultural feature",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs of tribal devotees; regional",
+    "ops_lead_time": "2 months; must go through Mesram elders (sensitive, consent-led)",
+    "notes": "Held from Pushya Amavasya; Drik Panchang (Kannada) gives 5 Feb 2027, PanchangBodh 6 Feb. Five-day span estimated from 2026 pattern.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nagoba_Jatara",
+      "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?year=2027",
+      "https://telanganatoday.com/nagoba-jatara-concludes-with-rituals-in-adilabads-keslapur"
+    ]
+  },
+  {
+    "name": "Kirnotsav at Mahalakshmi (Ambabai) Temple, Kolhapur",
+    "alt_names": "Kiranotsav, sun-ray festival",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-01-31",
+    "end_date": "2027-02-02",
+    "key_moment": "Setting sun's rays fall on the goddess around 17:30-18:00: feet (31 Jan), chest (1 Feb), full idol (2 Feb)",
+    "date_confidence": "estimated",
+    "primary_sites": "Mahalakshmi Temple, Kolhapur, Maharashtra",
+    "site_ids": [
+      43
+    ],
+    "regions": "Maharashtra, Karnataka",
+    "expected_scale": "not found",
+    "why_people_tune_in": "A natural phenomenon lasting minutes that only a few can see inside the sanctum",
+    "current_broadcast": "Temple runs a live darshan feed (gokshetra lists it); not verified for Kirnotsav",
+    "home_ritual_tiein": "Shri Suktam, Lakshmi aarti at sunset",
+    "marketing_hook": "'When the sun bows to Ambabai': live sunset cam",
+    "ripple_score": 2,
+    "ripple_reason": "Unique, highly shareable visual but local crowd",
+    "ops_lead_time": "1-2 months: Paschim Maharashtra Devasthan Management Committee",
+    "notes": "Traditional dates 31 Jan-2 Feb (also 9-11 Nov). One study observed rays from 29 Jan; ray reach is weather-dependent.",
+    "sources": [
+      "https://www.lokmattimes.com/maharashtra/kolhapur-ambabais-kirnotsav-begins-suns-rays-reach-goddesss-shoulders-on-first-day-a510",
+      "https://www.hindu-blog.com/2015/09/sun-rays-directly-falls-on-murti-idol.html"
+    ]
+  },
+  {
+    "name": "Holi / Dol Purnima at Krishna temples (Dakor, Dwarka, Puri, Nathdwara, Jaipur, Mathura-Vrindavan)",
+    "alt_names": "Phuldol, Dola Yatra, Dhuleti, Phalguni Purnima",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-21",
+    "end_date": "2027-03-22",
+    "key_moment": "Holika Dahan 21 Mar night; Holi/Phuldol 22 Mar: Ranchhodraiji plays Holi with padyatris at Dakor, Phuldol utsav at Dwarkadhish, Dola Yatra in Puri, Phag at Shrinathji and Govind Dev Ji",
+    "date_confidence": "verified",
+    "primary_sites": "Ranchhodraiji Dakor; Dwarkadhish Dwarka; Jagannath Puri; Shrinathji Nathdwara; Govind Dev Ji Jaipur; Banke Bihari, Krishna Janmasthan, Prem Mandir, ISKCON Vrindavan; Mayapur (Gaura Purnima same day)",
+    "site_ids": [
+      96,
+      16,
+      17,
+      74,
+      75,
+      68,
+      72,
+      70,
+      69,
+      91
+    ],
+    "regions": "Gujarat, Rajasthan, Odisha, UP, WB, pan-India",
+    "expected_scale": "not found for 2027 (Dakor and Dwarka draw lakhs of Phagun Poonam padyatris)",
+    "why_people_tune_in": "Holi with Krishna is the emotional core of the festival; crowds are extreme",
+    "current_broadcast": "Regional news channels; Dwarkadhish and Nathdwara temple social (not verified)",
+    "home_ritual_tiein": "Holika puja vidhi, gulal offering to home Thakurji, phag bhajans",
+    "marketing_hook": "'Holi with Thakurji': multi-temple live gulal moment",
+    "ripple_score": 5,
+    "ripple_reason": "Pan-India festival with mega-crowds at several Krishna temples",
+    "ops_lead_time": "3-4 months: separate trusts (Dakor temple committee, Dwarkadhish devasthan, SJTA Puri, Nathdwara Temple Board)",
+    "notes": "Holika Dahan 21 Mar, Holi and Phalguna Purnima 22 Mar per Drik Panchang (New Delhi). Some regions play colours on 22 Mar, others 23 Mar depending on purnima timing.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027",
+      "https://hindutone.com/festivals/holi-2027/"
+    ]
+  },
+  {
+    "name": "Ashokashtami Rukuna Rath Yatra, Lingaraj",
+    "alt_names": "Rukuna Rath, Ashokashtami",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-14",
+    "end_date": "2027-04-14",
+    "key_moment": "Chariot of Lingaraj (Chandrasekhar) pulled to Rameshwar temple; returns after 4 days",
+    "date_confidence": "estimated",
+    "primary_sites": "Lingaraj Temple, Bhubaneswar, Odisha",
+    "site_ids": [
+      110
+    ],
+    "regions": "Odisha",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Bhubaneswar's own rath yatra",
+    "current_broadcast": "Odia channels (not verified)",
+    "home_ritual_tiein": "Ashoka-bud water offering, Shiva puja",
+    "marketing_hook": "'Bhubaneswar's Rath' live",
+    "ripple_score": 3,
+    "ripple_reason": "Regional; lakhs in Bhubaneswar",
+    "ops_lead_time": "2 months: Lingaraj temple administration (Odisha govt)",
+    "notes": "Chaitra Shukla Ashtami falls on 14 Apr 2027 by my panchang computation (Navami 15 Apr per Drik); temple date not confirmed.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Panguni Uthiram (divine weddings at Tamil temples)",
+    "alt_names": "Panguni Uthiram Thirukalyanam, Serthi Sevai",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-22",
+    "end_date": "2027-03-22",
+    "key_moment": "Ekambareswarar-Kamakshi Thirukalyanam (Kanchipuram), Serthi Sevai of Ranganatha and Ranganayaki (Srirangam), kavadis at Palani and Tiruchendur",
+    "date_confidence": "estimated",
+    "primary_sites": "Ekambareswarar and Kamakshi Amman (Kanchipuram), Srirangam, Palani, Tiruchendur, Tamil Nadu",
+    "site_ids": [
+      109,
+      49,
+      81,
+      129,
+      130
+    ],
+    "regions": "Tamil Nadu, diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Day of divine weddings; Murugan devotees' second big kavadi day after Thaipusam",
+    "current_broadcast": "Tamil channels (not verified)",
+    "home_ritual_tiein": "Kalyana vratham, Murugan puja",
+    "marketing_hook": "'Wedding day of the gods'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs across several Tamil temples",
+    "ops_lead_time": "2-3 months: HR&CE",
+    "notes": "Uttara Phalguni nakshatra in Panguni (Sun in Meena) with full moon on 22 Mar 2027 by my panchang computation; not confirmed by a published Tamil calendar.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Makam Thozhal, Chottanikkara",
+    "alt_names": "Kumbha Makam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-21",
+    "end_date": "2027-02-21",
+    "key_moment": "Afternoon Makam darshan of the goddess in full ornaments, ~14:00 onward",
+    "date_confidence": "estimated",
+    "primary_sites": "Chottanikkara Bhagavathy Temple, Ernakulam, Kerala",
+    "site_ids": [
+      54
+    ],
+    "regions": "Kerala",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Women's pilgrimage for marriage and family wishes; very crowded",
+    "current_broadcast": "Malayalam channels (not verified)",
+    "home_ritual_tiein": "Devi stotram, lamp at darshan time",
+    "marketing_hook": "'Makam darshan live'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; Kerala",
+    "ops_lead_time": "2 months: Cochin Devaswom Board",
+    "notes": "Makam (Magha) nakshatra in Kumbham month falls ~21 Feb 2027 by my panchang computation; date not confirmed. Day before Attukal Pongala (22 Feb).",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Poshi Poonam (Ambaji pragatya din)",
+    "alt_names": "Paush Purnima at Ambaji, Shakambhari Purnima",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-01-22",
+    "end_date": "2027-01-22",
+    "key_moment": "Maa Ambe's appearance-day celebrations with shobha yatra and mahaarti",
+    "date_confidence": "estimated",
+    "primary_sites": "Ambaji Temple, Banaskantha, Gujarat; Tulja Bhavani (Shakambhari Navratri ends)",
+    "site_ids": [
+      41,
+      44
+    ],
+    "regions": "Gujarat, Rajasthan, Maharashtra",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Ambaji's birthday; strong Gujarati diaspora",
+    "current_broadcast": "Ambaji temple trust live darshan (not verified)",
+    "home_ritual_tiein": "Shakambhari puja, Ambe aarti",
+    "marketing_hook": "'Ambe Maa's birthday aarti'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at Ambaji; Gujarati audience",
+    "ops_lead_time": "2 months: Shri Arasuri Ambaji Mata Devasthan Trust",
+    "notes": "Paush Purnima 22 Jan 2027 per Drik Panchang; Ambaji custom per temple tradition, 2027 programme not found.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Somnath Kartik Purnima Mela",
+    "alt_names": "Kartiki Purnima Mela, Somnath",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2026-11-20",
+    "end_date": "2026-11-24",
+    "key_moment": "Kartik Purnima mahapuja and Triveni Sangam snan at Prabhas Patan",
+    "date_confidence": "estimated",
+    "primary_sites": "Somnath Jyotirlinga, Prabhas Patan, Gujarat",
+    "site_ids": [
+      1
+    ],
+    "regions": "Gujarat, Saurashtra",
+    "expected_scale": "not found",
+    "why_people_tune_in": "First Jyotirlinga; Kartik Purnima darshan",
+    "current_broadcast": "Somnath Trust streams aarti on YouTube (not verified for this event)",
+    "home_ritual_tiein": "Kartik Purnima deepdan",
+    "marketing_hook": "'Somnath on Kartik Purnima'",
+    "ripple_score": 3,
+    "ripple_reason": "Regional fair at a top Jyotirlinga",
+    "ops_lead_time": "Days away: Shree Somnath Trust",
+    "notes": "Hindutone lists Somnath among Kartik Purnima melas; 5-day span ending on Purnima (24 Nov) is my estimate.",
+    "sources": [
+      "https://hindutone.com/festivals/kartik-purnima-melas-2026-pushkar-sonepur-garhmukteshwar/"
+    ]
+  },
+  {
+    "name": "Thai Amavasai tarpanam, Rameswaram",
+    "alt_names": "Thai Amavasya",
+    "tradition": "Hindu",
+    "category": "Recurring observance",
+    "start_date": "2027-02-06",
+    "end_date": "2027-02-06",
+    "key_moment": "Ancestral rites (tarpanam) at Agni Theertham sea-front from dawn",
+    "date_confidence": "estimated",
+    "primary_sites": "Ramanathaswamy Temple and Agni Theertham, Rameswaram, Tamil Nadu",
+    "site_ids": [
+      11
+    ],
+    "regions": "Tamil Nadu, Sri Lankan Tamil diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Families performing pitru rites far from home",
+    "current_broadcast": "Tamil channels (not verified)",
+    "home_ritual_tiein": "Tarpanam vidhi at home",
+    "marketing_hook": "'Tarpanam from Rameswaram' guided live",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at Rameswaram; Tamil audience",
+    "ops_lead_time": "1-2 months: HR&CE",
+    "notes": "Amavasya in Thai month (Sun in Makara) = 6 Feb 2027 (same as Mauni Amavasya per Drik Panchang). Tamil calendars may differ slightly.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Basant Panchami Tilakotsav, Baba Baidyanath Dham",
+    "alt_names": "Tilak chadhana (Mithila devotees)",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-11",
+    "end_date": "2027-02-11",
+    "key_moment": "Lakhs of Mithila devotees perform 'tilak' of Baba (pre-wedding ritual before Shivratri) with Ganga jal",
+    "date_confidence": "estimated",
+    "primary_sites": "Baba Baidyanath Dham, Deoghar, Jharkhand",
+    "site_ids": [
+      9
+    ],
+    "regions": "Bihar (Mithila), Jharkhand, Nepal",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Distinctive Mithila tradition; Shivratri wedding season kicks off",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Saraswati puja, Shiv jalabhishek",
+    "marketing_hook": "'Baba ka tilak' live",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at one site; regional",
+    "ops_lead_time": "2 months: Baidyanath temple management (Jharkhand govt)",
+    "notes": "Vasant Panchami 11 Feb 2027 per Drik Panchang; tilakotsav custom not confirmed for 2027.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Maghi Ganesh Jayanti and Angarki Sankashti at Ganesh temples",
+    "alt_names": "Magha Shukla Chaturthi (Ganesh Jayanti); Angarki Chaturthi",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-10",
+    "end_date": "2027-02-23",
+    "key_moment": "Ganesh Jayanti ~10 Feb with janmotsav at noon; Angarki (Tuesday) Sankashti ~23 Feb with all-night queues at Siddhivinayak",
+    "date_confidence": "estimated",
+    "primary_sites": "Siddhivinayak Mumbai, Dagdusheth Pune, Mayureshwar Morgaon, Ganpatipule, Khajrana Indore",
+    "site_ids": [
+      122,
+      123,
+      124,
+      125,
+      127
+    ],
+    "regions": "Maharashtra, MP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Angarki at Siddhivinayak routinely draws lakhs overnight in Mumbai",
+    "current_broadcast": "Siddhivinayak and Dagdusheth stream live darshan (not verified)",
+    "home_ritual_tiein": "Sankashti vrat with moonrise arghya, Ganapati Atharvashirsha",
+    "marketing_hook": "'Angarki at Siddhivinayak without the 10-hour queue'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs at Siddhivinayak; Maharashtra-centric",
+    "ops_lead_time": "2 months: Shree Siddhivinayak Temple Trust, Dagdusheth trust",
+    "notes": "Dates from my panchang computation: Magha Shukla Chaturthi 10 Feb; Phalguna Krishna Chaturthi begins on Tuesday 23 Feb (moonrise-based Sankashti likely 23 Feb). Both need confirming against a Marathi panchang.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Yadagirigutta Annual Brahmotsavam",
+    "alt_names": "Yadadri Brahmotsavam, Lakshmi Narasimha Kalyanam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-03-10",
+    "end_date": "2027-03-20",
+    "key_moment": "Tirukalyanam and Divya Vimana Rathotsavam mid-festival",
+    "date_confidence": "estimated",
+    "primary_sites": "Yadagirigutta Lakshmi Narasimha Temple, Yadadri, Telangana",
+    "site_ids": [
+      86
+    ],
+    "regions": "Telangana, AP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Telangana's flagship temple festival after the temple's reconstruction",
+    "current_broadcast": "Telugu channels (not verified)",
+    "home_ritual_tiein": "Narasimha puja, Kalyanam viewing",
+    "marketing_hook": "'Yadadri Kalyanam live'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs over 11 days; Telangana",
+    "ops_lead_time": "2-3 months: Yadagirigutta Devasthanam",
+    "notes": "Assumption: 11-day festival from Phalguna Shukla Dwitiya to Dwadashi (usual pattern); mapped to ~10-20 Mar 2027 with my panchang computation. No 2027 notice found.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Guruvayur Utsavam and Aanayottam (elephant race)",
+    "alt_names": "Guruvayur temple festival, Kodiyettam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-02-19",
+    "end_date": "2027-02-28",
+    "key_moment": "Aanayottam elephant race on Kodiyettam (flag-hoisting) day; Arattu at Rudratheertham on the 10th day",
+    "date_confidence": "estimated",
+    "primary_sites": "Guruvayur Sri Krishna Temple, Thrissur district, Kerala",
+    "site_ids": [
+      82
+    ],
+    "regions": "Kerala, Malayali diaspora",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Elephant race is a viral visual; 10-day festival at Kerala's top Krishna temple",
+    "current_broadcast": "Malayalam news channels cover Aanayottam",
+    "home_ritual_tiein": "Narayaneeyam, Krishna puja",
+    "marketing_hook": "'Aanayottam live': the elephant race from Guruvayur",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs over 10 days; Kerala-centric",
+    "ops_lead_time": "2-3 months: Guruvayur Devaswom",
+    "notes": "Festival starts on Pooyam (Pushya) star in Kumbham (2026: 28 Feb-9 Mar). Pushya in Kumbham 2027 falls ~19 Feb by my panchang computation; not announced.",
+    "sources": [
+      "https://guruvayur-info.pages.dev/blog/guruvayur-utsavam-2026-complete-guide",
+      "https://onmanorama.com/news/kerala/2025/03/10/guruvayur-balu-triumphs-elephant-race-kicks-off-temple-festival.html"
+    ]
+  },
+  {
+    "name": "Maghi and Chaitri Ekadashi, Pandharpur",
+    "alt_names": "Jaya Ekadashi (Maghi), Kamada Ekadashi (Chaitri)",
+    "tradition": "Hindu",
+    "category": "Mela / pilgrimage",
+    "start_date": "2027-02-17",
+    "end_date": "2027-04-17",
+    "key_moment": "Two one-day yatras: Maghi Ekadashi 17 Feb and Chaitri Ekadashi 17 Apr; Vitthal mahapuja at dawn",
+    "date_confidence": "verified",
+    "primary_sites": "Vitthal Rukmini Temple, Pandharpur, Maharashtra",
+    "site_ids": [
+      90
+    ],
+    "regions": "Maharashtra, Karnataka",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Warkaris who cannot travel follow the dawn mahapuja",
+    "current_broadcast": "Marathi news channels; temple samiti live darshan (not verified)",
+    "home_ritual_tiein": "Ekadashi vrat, Haripath, abhang",
+    "marketing_hook": "'Vitthal at dawn' on each Ekadashi",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs on each day at one site",
+    "ops_lead_time": "2 months: Shri Vitthal Rukmini Mandir Samiti",
+    "notes": "Two separate one-day events (17 Feb and 17 Apr 2027, per Drik Panchang); start/end span is not continuous.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Ganga Saptami at the Ganga aarti ghats",
+    "alt_names": "Ganga Jayanti",
+    "tradition": "Hindu",
+    "category": "Recurring observance",
+    "start_date": "2027-05-12",
+    "end_date": "2027-05-12",
+    "key_moment": "Special Ganga puja and evening maha-aarti",
+    "date_confidence": "verified",
+    "primary_sites": "Har Ki Pauri Haridwar, Dashashwamedh and Assi Varanasi, Parmarth Niketan and Triveni Ghat Rishikesh, Gangotri (just opened)",
+    "site_ids": [
+      20,
+      18,
+      19,
+      21,
+      22,
+      14
+    ],
+    "regions": "UP, Uttarakhand, Bihar",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Birthday of Ganga; enhanced aartis",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Ganga jal puja, Ganga stotram",
+    "marketing_hook": "'Ganga's birthday': simultaneous aarti from Gangotri to Varanasi",
+    "ripple_score": 2,
+    "ripple_reason": "Moderate crowds; strong fit with our aarti format",
+    "ops_lead_time": "1 month (reuse daily aarti feeds)",
+    "notes": "Date per Drik Panchang.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Narasimha Jayanti at Narasimha temples",
+    "alt_names": "Nrusimha Jayanti",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-05-18",
+    "end_date": "2027-05-18",
+    "key_moment": "Evening (sandhya) Narasimha avatar puja and abhishek",
+    "date_confidence": "verified",
+    "primary_sites": "Yadagirigutta (Telangana), Simhachalam (AP)",
+    "site_ids": [
+      86,
+      87
+    ],
+    "regions": "Telangana, AP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Main day for two big Narasimha shrines",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Narasimha kavacham, evening fast break",
+    "marketing_hook": "'Pradosh with Narasimha'",
+    "ripple_score": 2,
+    "ripple_reason": "Single-temple scale crowds",
+    "ops_lead_time": "1-2 months: temple devasthanams",
+    "notes": "Date per Drik Panchang.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  },
+  {
+    "name": "Ugadi Mahotsavam, Srisailam",
+    "alt_names": "Ugadi festival at Srisailam",
+    "tradition": "Hindu",
+    "category": "Temple festival",
+    "start_date": "2027-04-03",
+    "end_date": "2027-04-07",
+    "key_moment": "Kannada pilgrims' padayatra arrives; Bhramaramba alankarams; Ugadi day 7 Apr",
+    "date_confidence": "estimated",
+    "primary_sites": "Mallikarjuna Jyotirlinga, Srisailam, AP",
+    "site_ids": [
+      2
+    ],
+    "regions": "Karnataka, Maharashtra, AP",
+    "expected_scale": "not found",
+    "why_people_tune_in": "Large Kannadiga pilgrimage to Srisailam at the Telugu-Kannada new year",
+    "current_broadcast": "not found",
+    "home_ritual_tiein": "Ugadi pachadi, panchanga shravanam",
+    "marketing_hook": "'Ugadi at Srisailam'",
+    "ripple_score": 3,
+    "ripple_reason": "Lakhs of Karnataka pilgrims; regional",
+    "ops_lead_time": "2 months: Srisailam Devasthanam",
+    "notes": "Ugadi 7 Apr 2027 per Drik Panchang; 5-day festival ending on Ugadi is my estimate from the usual pattern.",
+    "sources": [
+      "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    ]
+  }
+]

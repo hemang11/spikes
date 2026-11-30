@@ -1,0 +1,56 @@
+{
+  "53": {
+    "managing_body": "Attukal Bhagavathy Temple Trust (ABTT); trust board members listed on attukal.org",
+    "managing_body_type": "Private trust",
+    "tier": "Already streaming",
+    "official_stream_channels": "YouTube @Attukal_Temple (channel titled 'Attukal Bhagavathy Temple Trust'; streams tab https://www.youtube.com/@Attukal_Temple/streams); Facebook facebook.com/attukal.temple; attukal.org has 'Watch on Facebook' / YouTube live buttons",
+    "third_party_streams": "Kerala news channels cover Pongala live (news coverage, not a rights deal); 2014 blog reported a Pongala webcast powered by Asianet News; no current licensed carrier found",
+    "rights_holder_and_term": "not found (no evidence of a licensed third-party rights deal)",
+    "tender_links": "attukal.org/tenders page exists (contents not checked; no streaming tender seen)",
+    "aarti_schedule": "Official site: Palliyunarthu 4:30, Nirmalya Darshan 5:00, Deeparadhana 6:00 & 6:40, Usha Pooja (listed as '6:30 PM', likely 6:30 AM typo), Ucha Pooja 12:00, nada closes 12:30, Deeparadhana 18:45, Athazha Pooja 19:30, Deeparadhana 20:00, nada closes 20:30",
+    "schedule_variations": "10-day Pongala festival (Kumbham month, Feb-Mar); Mandala season; opening times can shift on festival/procession days",
+    "filming_rules": "not found (no trust rule located)",
+    "online_donation": "Online vazhipadu booking at https://booking.attukal.in/Default.aspx; site privacy policy covers online donations via bank payment gateway (no refunds); 80G/FCRA not stated",
+    "opportunity_notes": "Trust already streams on YouTube/Facebook; pitch a produced multi-camera Pongala feed and daily deeparadhana replay/distribution partnership rather than exclusive rights.",
+    "confidence": "high",
+    "sources": [
+      "https://attukal.org/",
+      "https://attukal.org/locales/en/poojatimings.json",
+      "https://www.youtube.com/@Attukal_Temple/streams",
+      "https://www.guinnessworldrecords.com/world-records/largest-annual-gathering-of-women",
+      "https://godsowncountry-info.blogspot.com/2014/02"
+    ]
+  },
+  "59": {
+    "managing_body": "Delhi High Court-appointed Administrator (Justice (retd) J R Midha, named in Dec 2021 reports) supervising hereditary baridars/pujaris who perform sewa in baari turns; current administrator status in 2026 not confirmed",
+    "managing_body_type": "Other",
+    "official_stream_channels": "None found; no official website verified (skmpsc.org, listed by aggregators as official, redirects to an unrelated site)",
+    "third_party_streams": "not found; Yatradham and PujaSthan state live darshan is not available",
+    "aarti_schedule": "Morning aarti ~5:00-6:30 (summer)/6:00-7:30 (winter); evening ~19:00-20:30 (summer)/18:30-20:00 (winter); aggregator sources only, and they conflict",
+    "online_donation": "not found; offerings are divided among baridar shares under Delhi HC orders (Sept 2026 order directs a 4/6 share to be deposited with the Registrar General)",
+    "opportunity_notes": "Governance in active litigation (Delhi HC redevelopment pleas, Sept 2026 orders on baari/offerings); any deal needs the court-supervised administrator and likely court approval. Defer.",
+    "confidence": "low",
+    "sources": [
+      "https://delhihighcourt.nic.in/app/showFileJudgment/PMS19092025FAO362021_181705.pdf",
+      "https://www.livelaw.in/pdf_upload/2026/09/23/1-701946.pdf",
+      "https://www.livelaw.in/high-court/delhi-high-court/kalkaji-temple-female-heirs-perform-pooja-sewa-through-male-representatives-551371",
+      "https://livelaw.in/news-updates/delhi-high-court-maintenance-of-kalkaji-temple-meeting-of-administrators-and-baridaars-188198",
+      "https://blog.yatradham.org/kalkaji-mandir-timings/",
+      "https://www.triphippies.com/kalkaji-mandir-delhi"
+    ]
+  },
+  "60": {
+    "third_party_streams": "utsav.gov.in (Ministry of Tourism) Karni Mata Fair page (3-12 Oct 2024) shows 'Watch Live Streaming'; Yatradham listing shows a 'Live Darshan' video entry dated 18-10-2025 (not official); no current feed found",
+    "aarti_schedule": "Mangal 5:00, Bhog 8:00, Shringar 15:45, Sandhya 19:00; darshan 4:00-22:00 (Yatradham listing; third-party, other aggregators differ)",
+    "filming_rules": "Conflicting third-party reports: camera fee ~Rs 20-30 still / Rs 50-100 video per travel blogs; Yatradham says 'Photography not allowed'; no official rule found",
+    "opportunity_notes": "Highly visual, globally known site with no official stream; produce-and-license pitch to Shri Karni Mandir Nij Pranyas, Navratri fairs first. Confirm trust contacts and camera rules first.",
+    "confidence": "low",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Karni_Mata_Temple",
+      "https://utsav.gov.in/view-event/karni-mata-fair-deshnok-1",
+      "https://temple.yatradham.org/temple/karni-mata-mandir",
+      "https://ffo.gov.in/locations/locationInformation/199",
+      "https://www.tourism-of-india.com/karni-mata-temple-deshnok-bikaner.html"
+    ]
+  }
+}

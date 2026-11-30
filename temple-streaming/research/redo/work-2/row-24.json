@@ -1,0 +1,22 @@
+{
+  "id": 24,
+  "why_reputed": "Daily Saryu aarti at Naya Ghat near Ram ki Paidi, held 365 evenings a year for about a decade (OneIndia, Dec 2023); Deepotsav mass aartis (1,100+ women); aarti footfall not found",
+  "managing_body": "Namami Sarayu Seva Trust (daily evening aarti led by disciples of Rakesh Ji Raja Maharaj, per OneIndia Dec 2023; single news source, no trust website found)",
+  "managing_body_type": "Private trust (inferred from name; registration not verified)",
+  "tier": "Not streaming",
+  "official_stream_channels": "not found (no trust website or YouTube channel found; DD airs the Ram Mandir morning aarti, not the Saryu aarti)",
+  "third_party_streams": "Ad hoc news coverage only (ANI, NDTV live clips of evening aarti; festival coverage); no regular licensed feed found",
+  "aarti_schedule": "Sandhya aarti daily at sunset: ~18:00 in winter (OneIndia); ~19:00 in summer per travel guides only",
+  "schedule_variations": "Venue moved to upper steps when Saryu floods (priests' decision, Amar Ujala 27 Jul 2026); Deepotsav (Diwali) mega aarti; Ram Navami",
+  "online_donation": "not found (entry free; donations optional per travel guide)",
+  "opportunity_notes": "Small private trust runs a daily aarti with no own stream: a produce-and-stream partnership is plausible. Pair with Ram Mandir content (DD airs its daily aarti) for an Ayodhya bundle; check district/Ayodhya Development Authority permissions for ghat filming.",
+  "confidence": "medium",
+  "sources": [
+    "https://www.oneindia.com/india/oi-special-report-the-iconic-sarayu-ghat-of-ayodhya-glimpses-of-the-evening-aarti-3705631.html",
+    "https://www.amarujala.com/uttar-pradesh/ayodhya/saryu-water-level-rises-aarti-venue-shifted-as-steps-get-submerged-ayodhya-news-c-13-1-jam1008-1848255-2026-07-27",
+    "https://aniweb.voxturr.us/news/national/general-news/uttar-pradesh-evening-aarti-performed-at-saryu-ghat-in-ayodhya20250108201413",
+    "https://navbharatlive.com/india/1100-women-performed-aarti-before-deepotsav-at-saryu-ghat-in-ayodhya-1022782.html",
+    "https://www.newslaundry.com/2024/03/12/modi-eras-dd-national-what-screams-public-broadcasting-more-than-ram-temples-daily-aarti",
+    "https://rishikeshdaytour.com/blog/saryu-aarti-in-ayodhya-a-spiritual-journey"
+  ]
+}

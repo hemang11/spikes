@@ -1,0 +1,13 @@
+{"id": 77,
+ "managing_body": "Shri Hanuman Seva Samiti, Salasar (listed as organiser on Bhakti Bharat; address cites 'Ishardas ji ka Trust', the hereditary pujari line) - aggregator only, not confirmed on an official page",
+ "managing_body_type": "Private trust",
+ "tier": "Unknown",
+ "official_stream_channels": "Likely: YouTube @salasarofficial (page title 'Shree Salasar Balaji Mandir'; ownership and live status not verifiable by fetch) and shreesalasarbalajimandir.com (linked by Bhakti Bharat; returned HTTP 500). salasarbalaji.org has expired SSL; salasar.co.in is an unrelated bag company (Salasar Balaji Industries) - not a temple source",
+ "aarti_schedule": "Mangla 5:00, Rajbhog 10:30 (Tue Rajbhog aarti 11:00), Dhoop & Mohandas ji aarti 18:00, Balaji aarti 19:30, Shayan 22:00; darshan 6:00-21:00 (Bhakti Bharat aggregator; other guides vary by 30 min and by season)",
+ "online_donation": "not found (claimed official site shreesalasarbalajimandir.com returned HTTP 500); beware fake donation links",
+ "existing_aggregator_presence": "Listed on Bhakti Bharat and Yatradham (info/'live darshan' video sections); no Sri Mandir / Shemaroo deal found",
+ "opportunity_notes": "Single private counterparty (Hanuman Seva Samiti / pujari trust) and an apparent own YouTube channel; confirm channel ownership by phone/visit, then pitch produced HD feed plus Chaitra/Ashwin Purnima mela coverage.",
+ "confidence": "low",
+ "add_sources": ["https://www.bhaktibharat.com/en/mandir/salasar-balaji-mandir", "https://www.youtube.com/@salasarofficial", "https://shreesalasarbalajimandir.com/", "https://www.salasar.co.in/"],
+ "drop_sources": ["https://baputalk.com/public/salasar-balaji-dham-a-divine-destination-for-hanuman-devotees"]
+}

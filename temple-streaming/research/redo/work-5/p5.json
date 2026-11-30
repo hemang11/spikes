@@ -1,0 +1,37 @@
+{
+  "132": {
+    "managing_body": "Hereditary Mahant family (Mahant Prof. Vishwambhar Nath Mishra, per news and the Sankat Mochan Foundation site); legal name of any temple trust not found",
+    "managing_body_type": "Other (hereditary mahant; legal form not found)",
+    "official_stream_channels": "No official live aarti stream or verified temple website found (sankatmochan.org, cited by a travel site, does not resolve). Sangeet Samaroh streamed on Facebook (2019) and held digitally (2020)",
+    "aarti_schedule": "Aggregators only, conflicting: morning 4:00 / 5:00 / 5:30; evening 19:00-21:00 (Sandhya ~20:30, Shayan 21:00-22:30 across sources); darshan ~5:00-22:00",
+    "schedule_variations": "Open till midnight on Tuesdays and Saturdays (Wikipedia); Hanuman Jayanti Sangeet Samaroh (April, ~6 nights; 2026 edition held, Amar Ujala)",
+    "filming_rules": "Cameras and mobile phones not allowed inside the temple complex for security (Hindustan Times, 2013); travel sites report free lockers at entrance",
+    "online_donation": "Temple donation channel not found. The Sankat Mochan Foundation (separate registered NGO founded 1982 by the late Mahant Veer Bhadra Mishra, based at the temple; Ganga work) takes UPI/bank donations and lists 80G and FCRA, but this is not the temple",
+    "opportunity_notes": "Mahant family is the single decision-maker, and the phone/camera ban means only a sanctioned production is possible. Lead with the Sangeet Samaroh (classical-music live property, past Facebook streams) and add aarti later.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.sankatmochanfoundationonline.org/",
+      "https://www.pressreader.com/india/hindustan-times-lucknow/20130714/282170763750095",
+      "https://www.amarujala.com/video/uttar-pradesh/varanasi/video-pandit-mahesh-kale-enthralled-devotees-at-the-sankat-mochan-music-festival-2026-04-09",
+      "https://shubhpanchang.com/temples/sankat-mochan-hanuman-temple"
+    ]
+  },
+  "133": {
+    "managing_body": "Shree Kainchi Mandir Trust (official site shreekainchimandirtrust.org per Neem Karoli Baba Ashram Taos; also reported as 'Shri Kainchi Hanuman Mandir and Ashram Trust'); Nainital DM/SSP and Kumaon Commissioner run crowd management",
+    "managing_body_type": "Private trust",
+    "official_stream_channels": "None found. Official site shreekainchimandirtrust.org (JS app, content not readable during check); no YouTube/live page found",
+    "aarti_schedule": "Aggregators only: morning ~7:00, evening ~18:45-19:00; Tuesday kirtan 19:00-21:00 (secondary). Ashram residents must attend morning and evening arati (Taos ashram page)",
+    "schedule_variations": "Summer 6:45-19:00, winter 7:00-18:00 hours (aggregators); 15 June foundation-day mela with private vehicle ban; Oct 2026: DM and SSP to recommend mandatory advance registration, tentative cap 20,000-25,000/day (Business Today); state decision pending",
+    "filming_rules": "Photography and videography (incl. reels for social media) banned by temple management ahead of the 15 June 2024 festival, announced by Nainital DM (ETV Bharat); 2023 reports say photography inside temple fully prohibited (India TV); dress code enforced",
+    "online_donation": "not found (travel sites say entry free, donations voluntary, no paid/VIP darshan); Kainchi has no public phone/email per Taos ashram, which warns of scams",
+    "existing_aggregator_presence": "utsav.gov.in event page for Kainchi Dham fair; Yatradham listing",
+    "opportunity_notes": "Huge global demand but the trust actively bans filming and has no public contact; low near-term odds. A proposed daily cap could make a trust-sanctioned virtual-darshan offer attractive; route via the trust website and Nainital district administration.",
+    "confidence": "low",
+    "add_sources": [
+      "https://nkbashram.org/maharaj-ji-indian-ashrams/kainchi-dham",
+      "https://shreekainchimandirtrust.org/",
+      "https://etvbharat.com/en/!state/photography-videography-banned-during-kainchi-festival-at-uttarakhand-baba-neeb-karori-maharaj-kainchi-dham-enn24061004067",
+      "https://indiatvnews.com/news/india/uttarakhand-kainchi-dham-neem-karoli-baba-ashram-bans-devotees-entry-revealing-clothes-hanuman-temple-dress-code-latest-updates-2023-08-09-885693"
+    ]
+  }
+}

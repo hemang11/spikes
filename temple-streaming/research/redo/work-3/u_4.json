@@ -1,0 +1,62 @@
+{
+  "72": {
+    "managing_body": "Shri Krishna Janmasthan Seva Sansthan (SKJSS), Katra Keshavdev, Mathura (trust formed 1951; Joint Managing Trustee Anurag Dalmia per Wikipedia)",
+    "managing_body_type": "Private trust",
+    "tier": "Already streaming",
+    "official_stream_channels": "Official site shrikrishnajanmasthan.com (shrikrishnajanmasthan.net redirects) links 'live darshan from the garbha griha' on YouTube: https://youtube.com/live/ihrJtErlZ28 (channel name not captured)",
+    "third_party_streams": "not found (no DD/OTT carriage found for Janmashtami)",
+    "rights_holder_and_term": "not found (no evidence of a licensed third-party rights deal)",
+    "aarti_schedule": "Official (winter / summer, seasons dated 2024-25 on site): Mangla 6:30/6:30, Rajbhog Aarti 11:10/11:10, Uthapan 15:00/16:00, Evening Aarti 19:00/20:00, Sayan Aarti 20:25/20:55; garbh griha darshan 5:00-21:30",
+    "schedule_variations": "Winter (~29 Nov-10 Apr) vs summer (~11 Apr-28 Nov) timings; Janmashtami midnight abhishek; Lathmar Holi in precincts (Ekadashi); Mahashivratri procession; heavy security zone adjoining Shahi Idgah",
+    "filming_rules": "Mobile phones, smartwatches, cameras and other electronics banned inside the Janmasthan complex (PTI Janmashtami 2025 reports; 2024 temple advisory); photography prohibited",
+    "online_donation": "Official donation page https://www.shrikrishnajanmasthan.com/donation.php (Razorpay; UPI/cards/net banking; ID such as PAN required); 80G/FCRA not stated on page",
+    "opportunity_notes": "Trust already streams the garbhagriha on YouTube and bans visitor devices, so it controls all footage; pitch a produced Janmashtami midnight/Lathmar Holi feed and replay/distribution deal. Sensitive site (Idgah litigation).",
+    "confidence": "high",
+    "sources": [
+      "https://www.shrikrishnajanmasthan.com/index-e.php",
+      "https://www.shrikrishnajanmasthan.com/aartitiming-e.php",
+      "https://www.shrikrishnajanmasthan.com/mandirtiming-e.php",
+      "https://www.shrikrishnajanmasthan.com/donation.php",
+      "https://www.shrikrishnajanmasthan.com/latest-e.php",
+      "https://www.indiatvnews.com/uttar-pradesh/mathura-turns-into-fortress-for-janmashtami-over-5000-police-deployed-for-devotee-safety-vehicles-entry-banned-in-city-people-reactions-2025-08-15-1003701",
+      "https://en.wikipedia.org/wiki/Krishna_Janmasthan_Temple_Complex"
+    ]
+  },
+  "73": {
+    "managing_body": "Court-appointed receiver Deep Chandra Kaushik (named as Danghati temple receiver, Mar 2026); appointing court and underlying trust not found",
+    "managing_body_type": "Other",
+    "tier": "Not streaming",
+    "official_stream_channels": "None found (no official website, YouTube or app located)",
+    "third_party_streams": "not found",
+    "aarti_schedule": "not found (travel guide only says open daily morning to evening)",
+    "schedule_variations": "Guru Purnima/Mudiya Purnima mela; Govardhan Puja/Annakut (day after Diwali); heavy parikrama traffic on weekends and Ekadashi",
+    "opportunity_notes": "Receiver-run, no streaming presence; Giriraj mahabhishek and Annakut are natural live anchors. Identify the receiver's appointing court before any approach. Data still thin.",
+    "confidence": "low",
+    "sources": [
+      "https://www.devdiscourse.com/article/entertainment/3845559-president-murmus-spiritual-sojourn-a-divine-connection-in-uttar-pradesh",
+      "https://theprint.in/india/droupadi-murmu-prays-at-danghati-temple-in-mathura/2885355",
+      "https://en.wikipedia.org/wiki/Daan-Ghati",
+      "https://tourmyindia.com/states/uttarpradesh/daan-ghati-mandir-govardhan.html",
+      "https://en.wikipedia.org/wiki/Govardhan"
+    ]
+  },
+  "74": {
+    "official_stream_channels": "Official site nathdwaratemple.org (JS-rendered; contents not retrievable; search snippets mention a live darshan section). Official 'Shrinathji Temple Official App' (iOS, (c) Nathdwara Temple Board, dev. Prompt Equipments; v5.0.12 May 2025) offers darshan times, Shringar updates, kirtan, bookings; no live video listed. Official YouTube not confirmed",
+    "third_party_streams": "not found (Yatradham blog claims live darshan on official site/YouTube without links)",
+    "aarti_schedule": "Eight jhankis; aggregator (Yatradham, Jul 2026): Mangla 5:45-6:30, Shringar 7:30-8:00, Gwal 9:15-9:30, Rajbhog 11:15-11:55, Utthapan 15:45-16:00, Bhog 17:10-18:15, Shayan 19:30-19:45; official times vary daily per Pushtimarg calendar (not captured)",
+    "filming_rules": "Photography/videography of the deity reported prohibited inside the sanctum; some guides say phones also barred (secondary sources; Nathdwara Temple Rules 1973 PDF not checked for a clause)",
+    "online_donation": "Shreeji Seva donations, Manorath, Samagri seva and darshan ('Shriji card') bookings via official app; donation section on nathdwaratemple.org (80G/FCRA not confirmed)",
+    "existing_aggregator_presence": "Yatradham listing/blog (not official)",
+    "opportunity_notes": "Statutory board with its own app and a strict Pushtimarg seva tradition; live video of the swaroop is unconfirmed and may be restricted. Explore kirtan/audio, festival (Annakut) and app-integration partnership with the Board.",
+    "confidence": "low",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shrinathji_Temple",
+      "https://www.nathdwaratemple.org/",
+      "https://apps.apple.com/us/app/id787318940",
+      "https://www.nathdwaratemple.org/newsletter/janmashtami_2015.html",
+      "https://nathdwaratemple.org/Upload/ContentImages/NathdwaraTempleRules1973.pdf",
+      "https://blog.yatradham.org/nathdwara-temple-darshan-timings/",
+      "https://shubhpanchang.com/temples/shrinathji-temple"
+    ]
+  }
+}

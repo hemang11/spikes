@@ -1,0 +1,943 @@
+{
+ "amavasyadates": [
+  {
+   "date": "2026-12-08",
+   "weekday": "Tuesday",
+   "names": [
+    "Darsha Amavasya",
+    "Margashirsha Amavasya"
+   ],
+   "tithi": [
+    "Margashirsha, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 04:12 AM, Dec 08",
+    "Ends - 06:21 AM, Dec 09"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": "Thursday",
+   "names": [
+    "Darsha Amavasya",
+    "Pausha Amavasya"
+   ],
+   "tithi": [
+    "Pausha, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 11:13 PM, Jan 06",
+    "Ends - 01:53 AM, Jan 08"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "weekday": "Saturday",
+   "names": [
+    "Darsha Amavasya",
+    "Magha Amavasya"
+   ],
+   "tithi": [
+    "Magha, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 07:05 PM, Feb 05",
+    "Ends - 09:25 PM, Feb 06"
+   ]
+  },
+  {
+   "date": "2027-03-07",
+   "weekday": "Sunday",
+   "names": [
+    "Darsha Amavasya"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 01:46 PM, Mar 07",
+    "Ends - 02:58 PM, Mar 08"
+   ]
+  },
+  {
+   "date": "2027-03-08",
+   "weekday": "Monday",
+   "names": [
+    "Phalguna Amavasya"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 01:46 PM, Mar 07",
+    "Ends - 02:58 PM, Mar 08"
+   ]
+  },
+  {
+   "date": "2027-04-06",
+   "weekday": "Tuesday",
+   "names": [
+    "Chaitra Amavasya",
+    "Darsha Amavasya"
+   ],
+   "tithi": [
+    "Chaitra, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 05:40 AM, Apr 06",
+    "Ends - 05:20 AM, Apr 07"
+   ]
+  },
+  {
+   "date": "2027-05-06",
+   "weekday": "Thursday",
+   "names": [
+    "Darsha Amavasya",
+    "Vaishakha Amavasya"
+   ],
+   "tithi": [
+    "Vaishakha, Krishna Amavasya"
+   ],
+   "times": [
+    "Begins - 06:16 PM, May 05",
+    "Ends - 04:27 PM, May 06"
+   ]
+  }
+ ],
+ "ekadashidates": [
+  {
+   "date": "2026-11-20",
+   "weekday": "Friday",
+   "names": [
+    "Devutthana Ekadashi"
+   ],
+   "tithi": [],
+   "times": []
+  },
+  {
+   "date": "2026-11-21",
+   "weekday": "Saturday",
+   "names": [
+    "Gauna Devutthana Ekadashi",
+    "Vaishnava Devutthana Ekadashi",
+    "Guruvayur Ekadashi"
+   ],
+   "tithi": [
+    "Kartika, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 07:15 AM, Nov 20",
+    "Ends - 06:31 AM, Nov 21"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": "Friday",
+   "names": [
+    "Utpanna Ekadashi"
+   ],
+   "tithi": [
+    "Margashirsha, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 11:03 PM, Dec 03",
+    "Ends - 11:44 PM, Dec 04"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "Sunday",
+   "names": [
+    "Mokshada Ekadashi",
+    "Vaikuntha Ekadashi"
+   ],
+   "tithi": [
+    "Margashirsha, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 10:09 PM, Dec 19",
+    "Ends - 08:14 PM, Dec 20"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "weekday": "Sunday",
+   "names": [
+    "Saphala Ekadashi"
+   ],
+   "tithi": [
+    "Pausha, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 02:24 PM, Jan 02",
+    "Ends - 04:08 PM, Jan 03"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "weekday": "Monday",
+   "names": [
+    "Pausha Putrada Ekadashi"
+   ],
+   "tithi": [],
+   "times": []
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": "Tuesday",
+   "names": [
+    "Trisparsha Mahadwadashi",
+    "Gauna Pausha Putrada Ekadashi",
+    "Vaishnava Pausha Putrada Ekadashi"
+   ],
+   "tithi": [
+    "Pausha, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 10:26 AM, Jan 18",
+    "Ends - 07:49 AM, Jan 19"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": "Tuesday",
+   "names": [
+    "Shattila Ekadashi"
+   ],
+   "tithi": [
+    "Magha, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 08:41 AM, Feb 01",
+    "Ends - 11:10 AM, Feb 02"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "weekday": "Wednesday",
+   "names": [
+    "Jaya Ekadashi"
+   ],
+   "tithi": [
+    "Magha, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 08:19 PM, Feb 16",
+    "Ends - 05:31 PM, Feb 17"
+   ]
+  },
+  {
+   "date": "2027-03-04",
+   "weekday": "Thursday",
+   "names": [
+    "Vijaya Ekadashi"
+   ],
+   "tithi": [],
+   "times": []
+  },
+  {
+   "date": "2027-03-05",
+   "weekday": "Friday",
+   "names": [
+    "Unmilini Mahadwadashi",
+    "Shravana Yoga Dwadashi"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 04:44 AM, Mar 03",
+    "Ends - 07:24 AM, Mar 04"
+   ]
+  },
+  {
+   "date": "2027-03-18",
+   "weekday": "Thursday",
+   "names": [
+    "Amalaki Ekadashi"
+   ],
+   "tithi": [
+    "Phalguna, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 04:21 AM, Mar 18",
+    "Ends - 01:51 AM, Mar 19"
+   ]
+  },
+  {
+   "date": "2027-04-02",
+   "weekday": "Friday",
+   "names": [
+    "Ekadashi Shravana Yoga Dwadashi",
+    "Papamochani Ekadashi"
+   ],
+   "tithi": [
+    "Chaitra, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 12:45 AM, Apr 02",
+    "Ends - 02:51 AM, Apr 03"
+   ]
+  },
+  {
+   "date": "2027-04-17",
+   "weekday": "Saturday",
+   "names": [
+    "Kamada Ekadashi"
+   ],
+   "tithi": [
+    "Chaitra, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 11:21 AM, Apr 16",
+    "Ends - 09:27 AM, Apr 17"
+   ]
+  },
+  {
+   "date": "2027-05-02",
+   "weekday": "Sunday",
+   "names": [
+    "Varuthini Ekadashi"
+   ],
+   "tithi": [
+    "Vaishakha, Krishna Ekadashi"
+   ],
+   "times": [
+    "Begins - 06:53 PM, May 01",
+    "Ends - 07:51 PM, May 02"
+   ]
+  },
+  {
+   "date": "2027-05-16",
+   "weekday": "Sunday",
+   "names": [
+    "Mohini Ekadashi"
+   ],
+   "tithi": [
+    "Vaishakha, Shukla Ekadashi"
+   ],
+   "times": [
+    "Begins - 06:17 PM, May 15",
+    "Ends - 05:13 PM, May 16"
+   ]
+  }
+ ],
+ "masik-shivaratri-dates": [
+  {
+   "date": "2026-12-07",
+   "weekday": "Monday",
+   "names": [
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Margashirsha, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 02:22 AM, Dec 07",
+    "Ends - 04:12 AM, Dec 08"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "Tuesday",
+   "names": [
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Pausha, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 08:39 PM, Jan 05",
+    "Ends - 11:13 PM, Jan 06"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "weekday": "Thursday",
+   "names": [
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Magha, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 04:31 PM, Feb 04",
+    "Ends - 07:05 PM, Feb 05"
+   ]
+  },
+  {
+   "date": "2027-03-06",
+   "weekday": "Saturday",
+   "names": [
+    "Maha Shivaratri",
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 12:03 PM, Mar 06",
+    "Ends - 01:46 PM, Mar 07"
+   ]
+  },
+  {
+   "date": "2027-04-05",
+   "weekday": "Monday",
+   "names": [
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Chaitra, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 05:23 AM, Apr 05",
+    "Ends - 05:40 AM, Apr 06"
+   ]
+  },
+  {
+   "date": "2027-05-04",
+   "weekday": "Tuesday",
+   "names": [
+    "Masik Shivaratri"
+   ],
+   "tithi": [
+    "Vaishakha, Krishna Chaturdashi"
+   ],
+   "times": [
+    "Begins - 07:30 PM, May 04",
+    "Ends - 06:16 PM, May 05"
+   ]
+  }
+ ],
+ "pradoshdates": [
+  {
+   "date": "2026-11-22",
+   "weekday": "Sunday",
+   "names": [
+    "Ravi Pradosh Vrat"
+   ],
+   "tithi": [
+    "Kartika, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 04:56 AM, Nov 22",
+    "Ends - 02:36 AM, Nov 23"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "names": [
+    "Ravi Pradosh Vrat"
+   ],
+   "tithi": [
+    "Margashirsha, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 12:51 AM, Dec 06",
+    "Ends - 02:22 AM, Dec 07"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "Monday",
+   "names": [
+    "Soma Pradosh Vrat"
+   ],
+   "tithi": [
+    "Margashirsha, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 05:36 PM, Dec 21",
+    "Ends - 02:23 PM, Dec 22"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "Tuesday",
+   "names": [
+    "Bhauma Pradosh Vrat"
+   ],
+   "tithi": [
+    "Pausha, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 06:15 PM, Jan 04",
+    "Ends - 08:39 PM, Jan 05"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "weekday": "Wednesday",
+   "names": [
+    "Budha Pradosh Vrat"
+   ],
+   "tithi": [
+    "Pausha, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 04:41 AM, Jan 20",
+    "Ends - 01:11 AM, Jan 21"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "weekday": "Wednesday",
+   "names": [
+    "Budha Pradosh Vrat"
+   ],
+   "tithi": [
+    "Magha, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 01:50 PM, Feb 03",
+    "Ends - 04:31 PM, Feb 04"
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "weekday": "Thursday",
+   "names": [
+    "Guru Pradosh Vrat"
+   ],
+   "tithi": [
+    "Magha, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 02:27 PM, Feb 18",
+    "Ends - 11:14 AM, Feb 19"
+   ]
+  },
+  {
+   "date": "2027-03-05",
+   "weekday": "Friday",
+   "names": [
+    "Shukra Pradosh Vrat"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 09:53 AM, Mar 05",
+    "Ends - 12:03 PM, Mar 06"
+   ]
+  },
+  {
+   "date": "2027-03-20",
+   "weekday": "Saturday",
+   "names": [
+    "Shani Pradosh Vrat"
+   ],
+   "tithi": [
+    "Phalguna, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 11:17 PM, Mar 19",
+    "Ends - 08:45 PM, Mar 20"
+   ]
+  },
+  {
+   "date": "2027-04-04",
+   "weekday": "Sunday",
+   "names": [
+    "Ravi Pradosh Vrat"
+   ],
+   "tithi": [
+    "Chaitra, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 04:26 AM, Apr 04",
+    "Ends - 05:23 AM, Apr 05"
+   ]
+  },
+  {
+   "date": "2027-04-18",
+   "weekday": "Sunday",
+   "names": [
+    "Ravi Pradosh Vrat"
+   ],
+   "tithi": [
+    "Chaitra, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 07:42 AM, Apr 18",
+    "Ends - 06:08 AM, Apr 19"
+   ]
+  },
+  {
+   "date": "2027-05-03",
+   "weekday": "Monday",
+   "names": [
+    "Soma Pradosh Vrat"
+   ],
+   "tithi": [
+    "Vaishakha, Krishna Trayodashi"
+   ],
+   "times": [
+    "Begins - 08:03 PM, May 03",
+    "Ends - 07:30 PM, May 04"
+   ]
+  },
+  {
+   "date": "2027-05-17",
+   "weekday": "Monday",
+   "names": [
+    "Soma Pradosh Vrat"
+   ],
+   "tithi": [
+    "Vaishakha, Shukla Trayodashi"
+   ],
+   "times": [
+    "Begins - 04:28 PM, May 17",
+    "Ends - 04:03 PM, May 18"
+   ]
+  }
+ ],
+ "purnimasidates": [
+  {
+   "date": "2026-11-24",
+   "weekday": "Tuesday",
+   "names": [
+    "Kartika Purnima Vrat",
+    "Kartika Purnima"
+   ],
+   "tithi": [
+    "Kartika, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 11:42 PM, Nov 23",
+    "Ends - 08:23 PM, Nov 24"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "Wednesday",
+   "names": [
+    "Margashirsha Purnima Vrat",
+    "Margashirsha Purnima"
+   ],
+   "tithi": [
+    "Margashirsha, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 10:47 AM, Dec 23",
+    "Ends - 06:57 AM, Dec 24"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": "Friday",
+   "names": [
+    "Pausha Purnima Vrat",
+    "Pausha Purnima"
+   ],
+   "tithi": [
+    "Pausha, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 09:29 PM, Jan 21",
+    "Ends - 05:46 PM, Jan 22"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "weekday": "Saturday",
+   "names": [
+    "Magha Purnima Vrat",
+    "Magha Purnima"
+   ],
+   "tithi": [
+    "Magha, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 07:59 AM, Feb 20",
+    "Ends - 04:52 AM, Feb 21"
+   ]
+  },
+  {
+   "date": "2027-03-22",
+   "weekday": "Monday",
+   "names": [
+    "Phalguna Purnima Vrat",
+    "Phalguna Purnima"
+   ],
+   "tithi": [
+    "Phalguna, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 06:21 PM, Mar 21",
+    "Ends - 04:13 PM, Mar 22"
+   ]
+  },
+  {
+   "date": "2027-04-20",
+   "weekday": "Tuesday",
+   "names": [
+    "Chaitra Purnima Vrat",
+    "Chaitra Purnima"
+   ],
+   "tithi": [
+    "Chaitra, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 04:51 AM, Apr 20",
+    "Ends - 03:56 AM, Apr 21"
+   ]
+  },
+  {
+   "date": "2027-05-20",
+   "weekday": "Thursday",
+   "names": [
+    "Vaishakha Purnima Vrat",
+    "Vaishakha Purnima"
+   ],
+   "tithi": [
+    "Vaishakha, Shukla Purnima"
+   ],
+   "times": [
+    "Begins - 04:02 PM, May 19",
+    "Ends - 04:28 PM, May 20"
+   ]
+  }
+ ],
+ "sankashti-chaturthi-dates": [
+  {
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "names": [
+    "Ganadhipa Sankashti"
+   ],
+   "tithi": [
+    "Margashirsha, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 09:48 AM, Nov 27",
+    "Ends - 06:39 AM, Nov 28"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "weekday": "Saturday",
+   "names": [
+    "Akhuratha Sankashti"
+   ],
+   "tithi": [
+    "Pausha, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 08:04 PM, Dec 26",
+    "Ends - 05:12 PM, Dec 27"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "weekday": "Monday",
+   "names": [
+    "Sakat Chauth",
+    "Lambodara Sankashti"
+   ],
+   "tithi": [
+    "Magha, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 08:10 AM, Jan 25",
+    "Ends - 06:00 AM, Jan 26"
+   ]
+  },
+  {
+   "date": "2027-02-24",
+   "weekday": "Wednesday",
+   "names": [
+    "Dwijapriya Sankashti"
+   ],
+   "tithi": [
+    "Phalguna, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 09:48 PM, Feb 23",
+    "Ends - 08:39 PM, Feb 24"
+   ]
+  },
+  {
+   "date": "2027-03-25",
+   "weekday": "Thursday",
+   "names": [
+    "Bhalachandra Sankashti"
+   ],
+   "tithi": [
+    "Chaitra, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 12:37 PM, Mar 25",
+    "Ends - 12:43 PM, Mar 26"
+   ]
+  },
+  {
+   "date": "2027-04-24",
+   "weekday": "Saturday",
+   "names": [
+    "Vikata Sankashti"
+   ],
+   "tithi": [
+    "Vaishakha, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 04:20 AM, Apr 24",
+    "Ends - 05:41 AM, Apr 25"
+   ]
+  },
+  {
+   "date": "2027-05-23",
+   "weekday": "Sunday",
+   "names": [
+    "Ekadanta Sankashti"
+   ],
+   "tithi": [
+    "Jyeshtha, Krishna Chaturthi"
+   ],
+   "times": [
+    "Begins - 08:41 PM, May 23",
+    "Ends - 10:58 PM, May 24"
+   ]
+  }
+ ],
+ "vinayaka-chaturthi-dates": [
+  {
+   "date": "2026-12-13",
+   "weekday": "Sunday",
+   "names": [
+    "Krichchhra Chaturthi"
+   ],
+   "tithi": [
+    "Margashirsha, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 02:06 PM, Dec 12",
+    "Ends - 04:47 PM, Dec 13"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": "Monday",
+   "names": [
+    "Vighneshvara Chaturthi"
+   ],
+   "tithi": [
+    "Pausha, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 09:28 AM, Jan 11",
+    "Ends - 11:29 AM, Jan 12"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "weekday": "Wednesday",
+   "names": [
+    "Ganesha Jayanti",
+    "Gauriganesha Chaturthi"
+   ],
+   "tithi": [
+    "Magha, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 02:19 AM, Feb 10",
+    "Ends - 03:04 AM, Feb 11"
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "weekday": "Friday",
+   "names": [
+    "Dhundhiraja Chaturthi"
+   ],
+   "tithi": [
+    "Phalguna, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 03:37 PM, Mar 11",
+    "Ends - 02:57 PM, Mar 12"
+   ]
+  },
+  {
+   "date": "2027-04-10",
+   "weekday": "Saturday",
+   "names": [
+    "Vasudeva Chaturthi"
+   ],
+   "tithi": [
+    "Chaitra, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 01:31 AM, Apr 10",
+    "Ends - 11:39 PM, Apr 10"
+   ]
+  },
+  {
+   "date": "2027-05-09",
+   "weekday": "Sunday",
+   "names": [
+    "Sankarshana Chaturthi"
+   ],
+   "tithi": [
+    "Vaishakha, Shukla Chaturthi"
+   ],
+   "times": [
+    "Begins - 09:03 AM, May 09",
+    "Ends - 06:22 AM, May 10"
+   ]
+  }
+ ],
+ "sankrantidates": [
+  {
+   "date": "2026-12-16",
+   "weekday": "Wednesday",
+   "names": [
+    "Dhanu Sankranti"
+   ],
+   "moment": "10:29 AM"
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": "Friday",
+   "names": [
+    "Makara Sankranti",
+    "Pongal"
+   ],
+   "moment": "09:14 PM, Jan 14"
+  },
+  {
+   "date": "2027-02-13",
+   "weekday": "Saturday",
+   "names": [
+    "Kumbha Sankranti"
+   ],
+   "moment": "10:13 AM"
+  },
+  {
+   "date": "2027-03-15",
+   "weekday": "Monday",
+   "names": [
+    "Meena Sankranti"
+   ],
+   "moment": "07:04 AM"
+  },
+  {
+   "date": "2027-04-14",
+   "weekday": "Wednesday",
+   "names": [
+    "Mesha Sankranti",
+    "Solar New Year"
+   ],
+   "moment": "03:33 PM"
+  },
+  {
+   "date": "2027-05-15",
+   "weekday": "Saturday",
+   "names": [
+    "Vrishabha Sankranti"
+   ],
+   "moment": "12:24 PM"
+  }
+ ]
+}

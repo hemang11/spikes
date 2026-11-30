@@ -1,0 +1,52 @@
+{
+  "113": {
+    "managing_body": "Mahant-led (Mahant Subhash Puri named in a 2020 Daily Pioneer report); no registered trust/committee or govt board found",
+    "managing_body_type": "Other (mahant-controlled; legal form not found)",
+    "official_stream_channels": "not found (no official website, YouTube or live page found; Pauri district page has no stream)",
+    "third_party_streams": "not found (only news video clips, e.g. Amar Ujala, Feb 2026)",
+    "aarti_schedule": "Not confirmed by any official source. Travel/aggregator sites conflict: Mangla 5:00-6:00, Bhog 12:00-13:00, Sandhya 18:30-19:30 (one listing) vs other variants",
+    "schedule_variations": "Two annual fairs: Maha Shivaratri (Feb-Mar) and Shravan Shivaratri (Jul-Aug, Kanwar) (Pauri district site); temple stayed shut in 2020 COVID reopening at mahant's call; Rs 450 cr Rishikesh-Neelkanth ropeway planned (May 2026)",
+    "filming_rules": "not confirmed; travel sites say no photography in inner sanctum, phones on silent",
+    "online_donation": "not found (third-party guide says no official online booking exists)",
+    "opportunity_notes": "No official digital presence; the Mahant is the likely decision-maker. Pitch a produced Shravan/Shivratri feed directly to the Mahant, with Pauri district administration for crowd-season access. Ropeway may raise footfall.",
+    "confidence": "low",
+    "add_sources": [
+      "https://pauri.nic.in/tourist-place/neelkanth-mahadev-temple/",
+      "https://www.dailypioneer.com/2020/india/devotees-prefer-to-stay-away-from-temples--in-rishikesh.html",
+      "https://swarajyamag.com/amp/story/news-brief/uttarakhand-government-to-build-wildlife-sensitive-ropeway-between-rishikesh-and-neelkanth-mahadev-temple"
+    ]
+  },
+  "115": {
+    "managing_body": "Srikalahasteeswara Swamy Vari Devasthanam under AP Endowments Department (per utsav.gov.in organiser listing; endowments dept directs digital rollout per Deccan Chronicle, Jun 2026)",
+    "official_stream_channels": "not found (no official YouTube/live page found; srikalahastitemple.org.in is unofficial by its own disclaimer; tms.ap.gov.in/SRIKHT cited by a listing but did not resolve)",
+    "third_party_streams": "not found; utsav.gov.in 'view-darshan' listing (page not loadable); DevDham claims 'daily darshan and live pujas' (unverified third party)",
+    "aarti_schedule": "Abhishekams ~7:30, 9:30, 10:30 and 17:30 (Fri evening 16:30) per secondary sources only; no official timetable found",
+    "filming_rules": "Recording devices restricted in premises; Nov 2026 a devotee with camera spectacles was detained by SPF in the sanctum area and footage deleted (Deccan Chronicle). Phone ban reported only by aggregators",
+    "online_donation": "not found. Temple moving to fully digital booking (darshan, sevas, rooms, prasadam via QR/online/WhatsApp 'Mana Mitra'), per Deccan Chronicle 1 Jun 2026; e-hundi not mentioned",
+    "existing_aggregator_presence": "DevDham offerings page (third party); utsav.gov.in darshan listing",
+    "opportunity_notes": "Rahu-Ketu pooja is a high-demand paid ritual; the June 2026 digital push makes a ticketed remote-pooja + replay pitch timely. Approach AP Endowments; strict anti-recording security means any feed needs formal permission.",
+    "confidence": "low",
+    "add_sources": [
+      "https://www.deccanchronicle.com/southern-states/andhra-pradesh/srikalahasti-temple-plans-fully-digital-pilgrim-services-1960636",
+      "https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/camera-spectacles-expose-security-lapse-at-srikalahasti-temple-2004509",
+      "https://devdham.com/en/puja/srikalhasti-shivji-offerings"
+    ]
+  },
+  "117": {
+    "managing_body": "Shiv Mandir Trust, Baijnath, headed by the Baijnath SDM (Sankalp Gautam in 2025-26 Tribune reports); state-run under HP Hindu Public Religious Institutions & Charitable Endowments Act (inferred from SDM/Commissioner-Temples structure; notification not found); ASI controls repairs/maintenance",
+    "managing_body_type": "Statutory trust (state act)",
+    "official_stream_channels": "not found (trust site bababaijnath.in did not resolve during check; no YouTube/live page found)",
+    "aarti_schedule": "Trust site 'About us' (per search snippet, page carries old COVID notice): Morning 5:15, Afternoon 12:15, Evening 19:30. Aggregators differ (e.g. Mangala 5:00, Sandhya 18:30)",
+    "schedule_variations": "State-level 5-day Shivratri fair (dates vary yearly, e.g. Feb 17-21 or Mar 8-12; SDM chairs festival committee); Makar and Vaisakha Sankranti; Dussehra not celebrated (Wikipedia); monsoon damage repairs by ASI (2025)",
+    "filming_rules": "not found; ASI monument rules likely apply (inferred)",
+    "online_donation": "not found officially; bank details for 'Shiv Mandir Trust Baijnath' appear only on a third-party site (unverified). Trust email: shivmandirtrustbaijnath@gmail.com (trust site)",
+    "opportunity_notes": "SDM-headed state-act trust, so approach via SDM Baijnath / Commissioner (Temples), Kangra. Shivratri state fair is the anchor content; low daily-aarti demand.",
+    "confidence": "medium",
+    "add_sources": [
+      "https://www.tribuneindia.com/news/himachal/ancient-baijnath-temple-shows-cracks-leaks-due-to-heavy-rains",
+      "https://www.tribuneindia.com/news/himachal/mahakal-temple-trust-reviews-development-plans-for-2026/",
+      "https://bababaijnath.in/about-us",
+      "https://www.tribuneindia.com/news/himachal/five-day-shivratri-fair-begins-at-baijnath-with-cultural-festivities"
+    ]
+  }
+}

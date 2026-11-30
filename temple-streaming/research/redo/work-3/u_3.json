@@ -1,0 +1,59 @@
+{
+  "67": {
+    "managing_body": "Mahant (Gaddi Nashin) of Hanuman Garhi under oversight of the Nirvani Akhara and its Panch (Ramanandi); per Hanuman Garhi constitution formalised 1925 (PTI, Apr 2025). Mahant Prem Das named presiding seer in Apr 2025; Akhara chief Mahant Ramkumar Das",
+    "managing_body_type": "Math or sampradaya",
+    "official_stream_channels": "None found (no official website, YouTube channel or app located)",
+    "third_party_streams": "Yatradham temple page has a 'Live Darshan' section / daily shringar video (not official); note DD National's daily Ayodhya aarti telecast is of Ram Lalla temple, not Hanuman Garhi",
+    "aarti_schedule": "Morning aarti ~5:00-6:00, afternoon ~13:30, night/Shayan ~20:30-21:00 (third-party aggregators only; Yatradham gives morning 6:00, afternoon 13:30)",
+    "opportunity_notes": "Natural bundle with Ram Mandir content (Ram Lalla aarti already on DD). Akhara-run with strict tradition; approach via the Mahant and Nirvani Akhara Panch, relationship-led.",
+    "confidence": "low",
+    "sources": [
+      "https://www.theweek.in/wire-updates/national/2025/04/30/del34-up-ayodhya-tradition.html",
+      "https://www.indiatvnews.com/uttar-pradesh/why-hanumangarhi-temple-mahant-broke-a-centuries-old-tradition-to-visit-ram-mandir-in-ayodhya-today-2025-04-30-987966",
+      "https://ayodhya.nic.in/tourist-place/hanuman-garhi/",
+      "https://temple.yatradham.org/index.php/temple/shri-hanuman-garhi-mandir",
+      "https://www.newsonair.gov.in/doordarshan-national-to-telecast-daily-aarti-from-shri-ramlala-temple-in-ayodhya-every-day-at-630-am/"
+    ]
+  },
+  "70": {
+    "managing_body": "Jagadguru Kripalu Parishat (JKP; formerly Sadhana Bhawan Trust, est. 1972), non-profit charitable organisation; presidents Sushri Dr. Shyama Tripathi and Sushri Dr. Krishna Tripathi (per premmandir.org.in)",
+    "managing_body_type": "Math or sampradaya",
+    "tier": "Not streaming",
+    "official_stream_channels": "No regular live aarti stream found. JKP's Prem Mandir page links YouTube @PremMandirIndia ('Prem Mandir Vrindavan, India'); premmandir.org.in links @JagadguruKripaluJiMaharaj; JKP also runs @JKPIndia and JKP apps (live content not confirmed)",
+    "aarti_schedule": "Official (premmandir.org.in): open 8:30-12:00 & 16:30-20:30; Darshan & Aarti 8:30, Bhog 11:30, Shayan Aarti & close 12:00; Aarti & Darshan 16:30, Bhog 17:30, Parikrama 19:00, Shayan Aarti 20:10, close 20:30",
+    "schedule_variations": "Musical & digital fountain 19:30-20:00 (summer, 1 Apr-30 Sep) / 19:00-19:30 (winter, 1 Oct-31 Mar); Janmashtami, Holi, Prem Mandir anniversary (Feb)",
+    "filming_rules": "Photography/video prohibited inside temple, allowed outside (travel sources only; not found on official site)",
+    "online_donation": "JKP donation portal https://donation.jkp.org.in (Prem Mandir-specific option and 80G/FCRA not confirmed)",
+    "opportunity_notes": "JKP has its own YouTube/app/TV media arm, so a licence is unlikely to be exclusive; pitch distribution partnership for its aarti/fountain content. Inside-camera rule (unverified) may limit garbhagriha shots.",
+    "confidence": "medium",
+    "sources": [
+      "https://premmandir.org.in/timings/",
+      "https://www.premmandir.org.in/",
+      "https://www.jkp.org.in/premmandir/",
+      "https://www.jkp.org.in/",
+      "https://www.youtube.com/@PremMandirIndia",
+      "https://www.srimandir.com/temples/prem-mandir?lang=en",
+      "https://www.tusktravel.com/blog/?p=43414"
+    ]
+  },
+  "71": {
+    "managing_body": "Court-supervised receivership (Mathura civil court) with hereditary Goswami sevayats; temple committee dissolved by ADJ court on 10 Mar 2023 and arrangements given to acting receiver Ras Bihari Goswami; earlier receivers Dr. Krishna Murari Goswami (2015-21) and advocate Nand Kishore Upadhyay (2021). Current receiver not confirmed",
+    "managing_body_type": "Other",
+    "tier": "Not streaming",
+    "official_stream_channels": "None found; radharanimandir.com (listed on Wikipedia) could not be fetched; YouTube channels seen are private Braj media, not the temple",
+    "third_party_streams": "Radhashtami 2022: first-ever live darshan of Janmabhishek shown on LED screens in Barsana (one-off event, ThePrint); no regular carrier found",
+    "aarti_schedule": "Mangala 5:00-6:00, Shringar 7:30-8:15, Rajbhog 13:00, Utthapan 17:00, Sandhya 19:30, Shayan ~20:00 (reported committee notice via Bhakti Bharat, year unclear; notice page no longer retrievable). Aggregators give darshan 8:00-13:00 & 16:00-20:30",
+    "online_donation": "not found (donation-box disputes between receiver and sevayats reported in 2023)",
+    "opportunity_notes": "Lathmar Holi and Radhashtami are strong event-rights anchors, but governance is under court receivership with sevayat disputes; any deal likely needs receiver plus court approval. Map current receiver first.",
+    "confidence": "low",
+    "sources": [
+      "https://vrindavantoday.in/?p=5822",
+      "https://vrindavantoday.in/?p=2001",
+      "https://swarajyamag.com/legal/receiver-raj-how-court-appointed-officials-are-mismanaging-hindu-temples",
+      "https://theprint.in/feature/live-darshan-arranged-for-the-first-time-in-barsana-for-radhashtami-2022/1112770",
+      "https://bhaktibharat.com/en/news/barsana-radha-rani-mandir-darshan-timing-changed",
+      "https://en.wikipedia.org/wiki/Radha_Rani_Temple",
+      "https://temple.yatradham.org/temple/shri-radha-rani-temple"
+    ]
+  }
+}

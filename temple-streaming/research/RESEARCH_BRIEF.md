@@ -19,6 +19,8 @@ and ads before and after the aarti (never during), and (d) pass donations
 - Cite a source URL for every non-obvious fact in `sources`.
 - Keep each field short (one or two lines).
 - Time-box: about 3-6 searches per site. Breadth over depth.
+- Never bypass TLS/certificate checks (no `curl -k`, no `--insecure`). A broken
+  certificate on an "official" site is itself a finding: record it and move on.
 
 ## Tier definitions (`tier`)
 

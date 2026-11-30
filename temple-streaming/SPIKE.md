@@ -346,9 +346,51 @@ Key findings:
   Vindhyachal); srirangam.org hosts a betting site; Siddhivinayak homepage
   showed unrelated gambling links. Verify contacts and donation links before
   use.
+- **Second pass (same day):** six agents re-researched all 68 low-confidence
+  rows. 18 moved up to medium/high, 16 changed tier. Now: 16 Tender /
+  licensed, 47 Already streaming, 65 Not streaming, 22 Unknown; confidence
+  17 high, 83 medium, 50 low. The remaining low rows mostly lack any working
+  official website, so they need a phone call or site visit. Originals are
+  backed up in `research/redo/original/`. New findings: Triveni Ghat aarti in
+  High Court litigation (no fee or charge allowed for viewing or taking part);
+  Barsana and Daan Ghati under court receivers; dakshineswarkalitemple.org
+  hijacked; Kolhapur Devasthan committee is a multi-temple lead; Sanwaliya Seth
+  is a statutory board (~Rs 41.7 crore offerings in one month).
 - **Easiest early targets (agent opinion):** temples that already stream and
   control their own feed, e.g. Maharashtra Ganesh temples (Dagdusheth,
   Ganpatipule), ISKCON temples, Khatu Shyam, Mehandipur, Ambaji, Saptashrungi.
+
+## Direction v4 (2026-11-18): ship v1, grow on big events
+
+Founder's position:
+
+- Stop researching and **ship a v1**, then test public response. Fundraising
+  comes after there is evidence that people care. Self-funded runway is short.
+- **About 50 temples**, not ordinary ones: the most revered and the ones tied to
+  big occasions.
+- **Events are the growth engine**, like IPL and India matches for Hotstar.
+  Daily morning and evening aartis and weekly days (Tuesday Hanuman, etc.)
+  are the base supply, but big occasions (Navratri, Shivratri, Chhath, Ram
+  Navami, melas) are what bring users in and "make ripples".
+- **Watch the aarti live and perform it at home at the same time**: the app
+  guides the home aarti in sync. Later: every aarti text and the stories
+  behind them.
+- Multi-faith: India's calendar is diverse; include Sikh, Jain, Buddhist,
+  Christian, Sufi, Parsi and regional events.
+- Next 6 months are the test: plan and execute well so there is evidence of
+  what worked by about May 2027.
+
+Event calendar (done 2026-11-18): `research/temple_event_calendar.xlsx`.
+251 events after merging duplicates (287 raw), 25 at ripple score 5, 58 at 4.
+Anchors: Vaikuntha Ekadashi (20 Dec), Haridwar Ardh Kumbh (14 Jan to 20 Apr),
+Makar Sankranti (15 Jan), Mauni Amavasya (6 Feb), **Maha Shivratri (6-7 Mar,
+flagship)**, Holi (21-22 Mar), Chaitra Navratri (7-15 Apr), Ram Navami
+(15 Apr), Char Dham openings (from 9 May). Many dates are estimated
+(moon-dependent or not yet announced): re-check before committing. Nashik
+Simhastha main baths are Aug-Sep 2027, after the window.
+
+Draft 6-month plan and a 50-temple shortlist (ranked by event pull plus
+streaming readiness) are in the report and the sheet's "Shortlist" tab.
 
 ## Recommendation v3 (draft)
 

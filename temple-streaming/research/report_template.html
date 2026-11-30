@@ -107,6 +107,37 @@ dl.kv dt { font-family: var(--font-data); font-size: 12px; text-transform: upper
 dl.kv dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 @media (max-width: 640px) { dl.kv { grid-template-columns: 1fr; gap: 2px; } dl.kv dd { margin-bottom: 10px; } .step { grid-template-columns: 1fr; gap: 2px; } }
 .srcs { font-size: 14px; overflow-wrap: anywhere; }
+.conflegend { display: grid; gap: 4px; font-size: 14px; color: var(--muted); margin: 0 0 10px; max-width: 110ch; }
+.conflegend .conf { display: inline-block; min-width: 60px; font-weight: 500; }
+.dots { font-family: var(--font-data); color: var(--accent); letter-spacing: 1px; white-space: nowrap; }
+.conflegend .dots { display: inline-block; min-width: 80px; }
+.pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0; }
+.pager:empty { display: none; }
+.pager button { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.pager button[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager button .n { font-family: var(--font-data); font-size: 12px; color: var(--muted); margin-left: 6px; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); }
+.controls #ev-q { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 15px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.anchors { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.anchor { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+.anchor .d { font-family: var(--font-data); font-size: 12px; color: var(--muted); }
+.anchor .n { font-weight: 700; line-height: 1.25; margin: 2px 0; }
+.anchor .s { font-size: 13px; color: var(--muted); }
+.months { display: grid; gap: 22px; margin-top: 8px; }
+.month h3 { margin: 0 0 6px; font-size: 20px; display: flex; gap: 10px; align-items: baseline; }
+.month h3 .c { font-family: var(--font-data); font-size: 12px; color: var(--muted); font-weight: 400; }
+.ev { border-bottom: 1px solid var(--rule); }
+.ev > button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 118px 84px 1fr auto; gap: 12px; align-items: baseline; width: 100%; padding: 9px 6px; cursor: pointer; }
+.ev > button:hover { background: var(--accent-soft); }
+.ev > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ev .date { font-family: var(--font-data); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ev .title { font-weight: 700; min-width: 0; }
+.ev .where { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.tag { font-family: var(--font-data); font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.est { color: var(--notstreaming); font-size: 11px; font-family: var(--font-data); }
+.ev .body { padding: 6px 6px 16px; }
+@media (max-width: 640px) { .ev > button { grid-template-columns: 1fr auto; } .ev .date { grid-column: 1 / -1; } .ev .dots { grid-row: 1; grid-column: 2; } }
 footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) { table.map tr.row td { transition: background .12s; } }
 </style>
@@ -132,6 +163,7 @@ footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
       <div class="step"><div class="v">v1</div><p><strong>For Mom.</strong> A simple page of official YouTube aarti streams with outbound donation links. Weekend-sized. Market check found Sri Mandir, i2i Live, Shemaroo Bhakti, Tata Play Darshan and many temple-run channels.</p></div>
       <div class="step"><div class="v">v2</div><p><strong>Real platform.</strong> Own streaming instead of YouTube embeds, past aartis stored for replay, donations through the platform with split payments to temples, and broad temple coverage.</p></div>
       <div class="step"><div class="v">v3</div><p><strong>Top 100, product first.</strong> Focus on the most revered temples and ghat aartis. The real work is broadcast-rights fees, schedule operations, and identical quality everywhere. Revenue: subscriptions (platform-wide or per temple) plus ads before and after the aarti, never during.</p></div>
+      <div class="step"><div class="v">v4</div><p><strong>Ship v1, grow on events.</strong> About 50 revered temples, launched now and grown through big occasions, the way IPL grows Hotstar. Watch the aarti live and perform it at home in sync. Six months to gather evidence for fundraising.</p></div>
     </div>
   </section>
 
@@ -212,10 +244,12 @@ footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
         <li><strong>Filming is restricted at many top sites.</strong> Tamil Nadu banned camera phones in 52 temples from 1 Sep 2026; Kerala courts limit filming at Sabarimala and Guruvayur; Char Dham sanctums are closed to cameras; Puri, Lingaraj and both Akshardhams ban phones and cameras.</li>
         <li><strong>One deal can cover several temples.</strong> The Kangra district administration (3 temples), Tamil Nadu HR&amp;CE, Chinchwad Devasthan Trust (4 Ashtavinayak temples), TTD.</li>
         <li><strong>Governance risk.</strong> Court-run or disputed management at Banke Bihari, Kalkaji, Chandi Devi, Gokarna and Shani Shingnapur; management rotates every 2 years at Udupi; the ghat aartis at Ujjain Ram Ghat and Nashik Ramkund are contested.</li>
-        <li><strong>Fake and compromised sites.</strong> Fake "official" sites for Dakshineswar and Vindhyachal; srirangam.org hosts a betting site; Siddhivinayak's homepage showed unrelated gambling links. Verify every contact and donation link.</li>
+        <li><strong>Fake and compromised sites.</strong> dakshineswarkalitemple.org (listed as official in many directories) now serves gambling spam; srirangam.org hosts a betting site; Siddhivinayak's homepage showed gambling links; srisanwaliyaji.org belongs to a different Sanwaliya temple; Kalkaji's listed domain redirects to a trampoline shop. Verify every contact and donation link.</li>
+        <li><strong>Court control at more sites.</strong> Radha Rani Barsana and Daan Ghati are under court receivers; Triveni Ghat's aarti organiser is in a High Court case with the Rishikesh corporation, and the court barred any fee or charge to watch or take part. Deals there need the receiver or court.</li>
+        <li><strong>Multi-temple leads.</strong> Kolhapur's Devasthan Management Committee runs its own live feed, app and YouTube channel, and manages Jyotiba and many other temples. Sanwaliya Seth is a statutory board whose offering boxes collected about Rs 41.7 crore in one month (May 2026).</li>
         <li><strong>Easiest first partners.</strong> Temples that stream and own their feed: Dagdusheth, Ganpatipule, ISKCON temples, Khatu Shyam, Mehandipur, Ambaji, Saptashrungi.</li>
       </ul>
-      <div class="alert"><strong>Read with care:</strong> <span id="lowcount"></span> of 150 rows are low confidence. The agents' shared web-search limit ran out midway, so later sites in each batch were researched from official sites and Wikipedia only. Every row is a draft to verify before outreach.</div>
+      <div class="alert"><strong>Read with care:</strong> <span id="lowcount"></span> of 150 rows are still low confidence after a second research pass (down from 68). Most of these temples have no working official website, a dead or hijacked domain, or aarti times published only on aggregator sites. Every row is a draft to verify before outreach.</div>
     </div>
 
     <div class="controls" role="group" aria-label="Filter sites">
@@ -233,12 +267,110 @@ footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
       <input id="q" type="search" placeholder="Search name, state, deity, body…" aria-label="Search sites">
       <span class="count" id="count"></span>
     </div>
+    <p class="conflegend" id="conf-key"><strong>Confidence</strong> is the research agent's own rating of how sure it is that a row's facts are correct. It is not a statistical score.
+      <span><span class="conf high">high</span> Key facts (who runs it, whether it streams, the stream link, aarti times) come from official sources: the temple's own website or YouTube channel, a government page, or a tender document.</span>
+      <span><span class="conf medium">medium</span> Most key facts found, but some only from news reports.</span>
+      <span><span class="conf low">low</span> Key facts missing, conflicting (for example three different aarti times), or only from travel or aggregator sites. Do not rely on it yet.</span>
+    </p>
     <div class="tablewrap" style="max-height: 78vh; overflow: auto;">
       <table class="map">
-        <thead><tr><th>#</th><th>Site</th><th>Tier</th><th>Managed by</th><th>How it streams today</th><th>Aarti schedule</th><th>Conf.</th></tr></thead>
+        <thead><tr><th>#</th><th>Site</th><th>Tier</th><th>Managed by</th><th>How it streams today</th><th>Aarti schedule</th><th><a href="#conf-key" title="Confidence: the research agent's rating of how sure it is that the row's facts are correct. See the key above the table.">Conf.</a></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
+  </section>
+</div>
+
+<div class="wide">
+  <section>
+    <div class="col">
+      <h2 id="calendar">Event calendar: Nov 2026 to May 2027</h2>
+      <p>Every occasion in the next six months that sends large numbers of people to a temple, shrine, ghat or holy site, across traditions. Big events are the launch moments; daily aartis and weekly days are the base. Select an event for details, home-ritual tie-in and sources.</p>
+      <p class="conflegend"><strong>Ripple score</strong> is the research agent's judgement of how much attention an event can bring, from 1 to 5.
+        <span><span class="dots">●●●●●</span> 5: national mega-moment, crores observe it, already on live TV.</span>
+        <span><span class="dots">●●●●○</span> 4: major event at one site or region, lakhs of devotees or big diaspora interest.</span>
+        <span><span class="dots">●●●○○</span> 3: significant regional or community event.</span>
+        <span><span class="dots">●●○○○</span> 2 and below: smaller community, single-temple or routine observance.</span>
+      </p>
+      <div id="anchors" class="anchors"></div>
+    </div>
+    <div class="controls" role="group" aria-label="Filter events by tradition" id="ev-chips">
+      <button class="chip" type="button" data-trad="all" aria-pressed="true">All</button>
+    </div>
+    <div class="controls" role="group" aria-label="Filter events">
+      <select id="ev-conf" aria-label="Date confidence">
+        <option value="all">Any date confidence</option>
+        <option value="verified">Verified dates</option>
+        <option value="estimated">Estimated dates</option>
+      </select>
+      <select id="ev-min" aria-label="Minimum ripple score">
+        <option value="0">Any ripple score</option>
+        <option value="3" selected>Ripple 3 and up</option>
+        <option value="4">Ripple 4 and up</option>
+        <option value="5">Ripple 5 only</option>
+      </select>
+      <label class="check"><input type="checkbox" id="ev-rec"> Show recurring (Ekadashi, Purnima, weekly days)</label>
+      <input id="ev-q" type="search" placeholder="Search event, temple, city…" aria-label="Search events">
+      <span class="count" id="ev-count"></span>
+    </div>
+    <p class="conflegend" id="ev-conf-key"><strong>Date confidence</strong> says whether the date was checked, not how big the event is.
+      <span><span class="conf high">verified</span> Date confirmed on a panchang (usually Drik Panchang) or by the organising body, ideally cross-checked with a second source.</span>
+      <span><span class="conf low">estimated</span> Not announced yet, inferred from the tithi or last year's pattern, or sources disagree. Marked <span class="est">est.</span> in the list. Re-check before planning.</span>
+    </p>
+    <nav class="pager" id="ev-pager-top" aria-label="Calendar months"></nav>
+    <div id="months" class="months"></div>
+    <nav class="pager" id="ev-pager-bottom" aria-label="Calendar months"></nav>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2 id="plan">Six-month plan: Dec 2026 to May 2027 (draft)</h2>
+    <p>The plan treats big occasions the way Hotstar treats IPL: daily aartis from about 50 temples are the base, and a few anchor events bring the crowds. The biggest events are already free on TV (DD at Ayodhya, Tata Play Darshan, temple YouTube), so the reason to choose us is the experience: several temples on one screen, a guided home aarti in sync with the live one, reminders, and replay.</p>
+    <div class="tablewrap"><table class="simple">
+      <thead><tr><th>Window</th><th>Anchor events</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td class="num">Now – mid Dec</td><td>Watch 24 Nov (Dev Deepawali, Karthigai Deepam, Guru Nanak Jayanti) as a benchmark only</td><td>Build v1. Sign the first 10–15 temples, starting with those that already stream. Bid or prepare for Tulja Bhavani tender (due 2 Dec) if worth it for Navratri.</td></tr>
+        <tr><td class="num">20 Dec – 1 Jan</td><td>Vaikuntha Ekadashi (20 Dec, Tirumala, Srirangam), Sabarimala Mandala Pooja (26–27 Dec), New Year temple rush</td><td>Soft launch to family and friends. Use official embeds where we have no own feed. Test reminders and home-aarti flow.</td></tr>
+        <tr><td class="num">Jan – Feb</td><td>Haridwar Kumbh opens and Makar Sankranti (14–15 Jan), Ram Mandir anniversary (19–22 Jan), <strong>Mauni Amavasya (6 Feb)</strong>, Basant Panchami (11 Feb)</td><td>First own-produced feeds at 5–10 temples. Ghat aartis at Har Ki Pauri and Prayagraj during Kumbh and Magh Mela. First paid campaigns.</td></tr>
+        <tr><td class="num">6–7 Mar</td><td><strong>Maha Shivratri</strong>: Jyotirlinga night plus the first Haridwar Kumbh Amrit Snan</td><td>The flagship. "Jyotirlinga night" with as many Jyotirlingas as we can sign on one screen. Start these conversations now; this is the date that proves the model.</td></tr>
+        <tr><td class="num">Mar</td><td>Braj and Kashi Holi (15–22 Mar), Khatu Shyam Lakhi Mela, Eid al-Fitr (about 10 Mar)</td><td>Keep momentum; test a non-Hindu partnership if one is ready.</td></tr>
+        <tr><td class="num">7–20 Apr</td><td><strong>Chaitra Navratri</strong> (7–15 Apr), Kumbh Amrit Snan (14 Apr), <strong>Ram Navami</strong> (15 Apr), Thrissur Pooram (17 Apr), Hanuman Jayanti (20 Apr)</td><td>Second peak. Shakti Peeths for Navratri; Bhadrachalam, Shirdi, Orchha and Kanak Bhawan for Ram Navami (Ayodhya is on DD); Hanuman temples for Hanuman Jayanti.</td></tr>
+        <tr><td class="num">May</td><td>Akshaya Tritiya and Char Dham openings (from 9 May), Buddha Purnima (20 May)</td><td>Door-opening ceremonies (sanctums have no cameras). Then review the evidence and build the fundraising case.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Evidence to collect for fundraising</h3>
+    <ul>
+      <li>Sign-ups and weekly active users, before and after each anchor event.</li>
+      <li>Peak live viewers on event days, and how many came back 7 and 30 days later.</li>
+      <li>Reminders set, home-aarti sessions started, and replays watched.</li>
+      <li>Donations passed to temples, and number of temples paid.</li>
+      <li>Temples signed, time and cost to sign each, and share of scheduled aartis delivered on time.</li>
+      <li>Cost per sign-up by channel (ads, influencers, word of mouth, temple promotion).</li>
+    </ul>
+
+    <h2 id="shortlist">Draft 50-temple shortlist</h2>
+    <p>Ranked by event pull: the sum of ripple scores (3 and up) of the calendar events at each site, plus a readiness adjustment (+4 already streaming, 0 tender or licensed, −1 unknown, −2 not streaming). It is a starting point for the 50, not a decision: Jyotirlingas and Shakti Peeths may be under-tagged, and rights status still decides what is possible.</p>
+    <div class="controls" role="group" aria-label="Filter shortlist">
+      <button class="chip" type="button" data-sltier="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-sltier="Tender / licensed" aria-pressed="false">Tender / licensed</button>
+      <button class="chip" type="button" data-sltier="Already streaming" aria-pressed="false">Already streaming</button>
+      <button class="chip" type="button" data-sltier="Not streaming" aria-pressed="false">Not streaming</button>
+      <button class="chip" type="button" data-sltier="Unknown" aria-pressed="false">Unknown</button>
+      <select id="sl-conf" aria-label="Confidence">
+        <option value="all">Any confidence</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <input id="sl-q" type="search" placeholder="Search site, state, event…" aria-label="Search shortlist">
+      <span class="count" id="sl-count"></span>
+    </div>
+    <div class="tablewrap"><table class="simple" id="shortlist-table">
+      <thead><tr><th>#</th><th>Site</th><th>Tier</th><th>Event pull</th><th>Big events</th><th><a href="#conf-key" title="Confidence in the site's rights-map facts. See the key in the rights map section.">Conf.</a></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <nav class="pager" id="sl-pager" aria-label="Shortlist pages"></nav>
   </section>
 </div>
 
@@ -247,7 +379,7 @@ footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
     <h2 id="next">Open questions and next steps</h2>
     <ul>
       <li>Verify the Tulja Bhavani tender and decide whether to read it in full before 2 Dec 2026.</li>
-      <li>Fill in the 100 low-confidence and Unknown rows with a fresh search allowance.</li>
+      <li>Verify the 50 rows still at low confidence by phone or site visit. Most have no working official website, so more web research is unlikely to help.</li>
       <li>Rank the 150 into a top 100 and choose a 5-temple pilot: one tender temple, one self-streaming temple, one non-streaming temple, plus two more.</li>
       <li>Write the one-page broadcast standard and use it in every temple conversation.</li>
       <li>Price the subscription against Tata Play Darshan (about Rs 60/month) and free feeds.</li>
@@ -257,7 +389,7 @@ footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
 
   <section>
     <h2 id="method">Method and sources</h2>
-    <p>Desk research on 17 Nov 2026: web search and official pages, plus six parallel AI research agents each covering 25 sites against a fixed brief (no facts invented; "not found" where unknown; source URLs per row). Two rows were corrected by hand (Siddhivinayak and Pandharpur moved to Tender / licensed based on tender documents). Nothing here has been confirmed with any temple. The full data is in <span class="num">research/temple_rights_map.xlsx</span> in the spike folder.</p>
+    <p>Desk research on 17 Nov 2026: web search and official pages, plus six parallel AI research agents each covering 25 sites against a fixed brief (no facts invented; "not found" where unknown; source URLs per row). Each row carries a confidence rating set by the agent that researched it: high means key facts come from official sources, medium means some come only from news reports, and low means key facts are missing, conflicting or only from travel or aggregator sites (see the key above the rights map). A second pass by six more agents re-researched all 68 low-confidence rows (at most 4 searches per site): 18 moved up to medium or high, and 16 changed tier. Two rows were corrected by hand (Siddhivinayak and Pandharpur moved to Tender / licensed based on tender documents). Nothing here has been confirmed with any temple. The full data is in <span class="num">research/temple_rights_map.xlsx</span> in the spike folder.</p>
     <p class="srcs">Key sources:
       <a href="https://techcrunch.com/2025/06/30/sri-mandir-keeps-investors-hooked-as-digital-devotion-grows" target="_blank" rel="noopener">Sri Mandir funding (TechCrunch)</a> ·
       <a href="https://www.tataplay.com/dth/services/devotion/darshan" target="_blank" rel="noopener">Tata Play Darshan</a> ·
@@ -283,6 +415,11 @@ const TIERS = [
   ["Unknown", "t-unknown"],
 ];
 const cls = Object.fromEntries(TIERS);
+const CONF_HELP = {
+  high: "High: key facts confirmed from official sources (temple site or YouTube, government page, tender document).",
+  medium: "Medium: most key facts found, some only from news reports.",
+  low: "Low: key facts missing, conflicting, or only from travel/aggregator sites. Do not rely on it yet.",
+};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 
@@ -327,7 +464,7 @@ function render() {
       <td><div class="clip">${esc(r.managing_body)}</div></td>
       <td><div class="clip">${esc(r.official_stream_channels)}</div></td>
       <td><div class="clip">${esc(r.aarti_schedule)}</div></td>
-      <td><span class="conf ${c}">${esc(c)}</span></td></tr>`;
+      <td><span class="conf ${c}" title="${esc(CONF_HELP[c] || "")}">${esc(c)}</span></td></tr>`;
     if (open.has(r.id)) {
       h += `<tr class="detail"><td colspan="7"><dl class="kv">${FIELDS.map(([k, label]) =>
         `<dt>${label}</dt><dd>${linkify(r[k] || "not found")}</dd>`).join("")}</dl></td></tr>`;
@@ -348,12 +485,148 @@ tbody.addEventListener("keydown", e => {
   const tr = e.target.closest("tr.row");
   if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); }
 });
-document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll(".chip[data-tier]").forEach(b => b.addEventListener("click", () => {
   tier = b.dataset.tier;
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".chip[data-tier]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   render();
 }));
 document.getElementById("conf").addEventListener("change", e => { conf = e.target.value; render(); });
 document.getElementById("q").addEventListener("input", e => { q = e.target.value; render(); });
 render();
+
+// ---------- Event calendar ----------
+const EVENTS = __EVENTS__;
+const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt = d => { if (!d) return "?"; const [y, m, dd] = d.split("-"); return `${Number(dd)} ${MONTH_NAMES[Number(m) - 1]}`; };
+const range = e => (e.end_date && e.end_date !== e.start_date) ? `${fmt(e.start_date)} – ${fmt(e.end_date)}` : fmt(e.start_date);
+const dots = n => "●".repeat(Math.max(0, Math.min(5, n))) + "○".repeat(5 - Math.max(0, Math.min(5, n)));
+const isRec = e => e.category === "Recurring observance";
+const EV_FIELDS = [
+  ["key_moment", "Key moment"], ["category", "Category"], ["tradition", "Tradition"],
+  ["primary_sites", "Where"], ["regions", "Regions"], ["expected_scale", "Scale"],
+  ["why_people_tune_in", "Why people tune in"], ["current_broadcast", "Broadcast today"],
+  ["home_ritual_tiein", "Home ritual tie-in"], ["marketing_hook", "Marketing hook"],
+  ["ripple_reason", "Ripple reason"], ["ops_lead_time", "Lead time needed"],
+  ["date_confidence", "Date confidence"], ["notes", "Notes"], ["sources", "Sources"],
+];
+const anchorsEl = document.getElementById("anchors");
+const evChips = document.getElementById("ev-chips");
+const MONTH_KEYS = [...new Set(EVENTS.map(e => String(e.start_date || "").slice(0, 7)).filter(Boolean))].sort();
+const monthLabel = k => { const [y, m] = k.split("-"); return `${MONTH_NAMES[Number(m) - 1] || "?"} ${y || ""}`; };
+let trad = "all", evMonth = MONTH_KEYS[0] || "";
+if (!EVENTS.length) {
+  anchorsEl.innerHTML = `<p>Calendar research is still running.</p>`;
+} else {
+  anchorsEl.innerHTML = EVENTS.filter(e => e.ripple_score >= 5 && !isRec(e)).map(e =>
+    `<div class="anchor"><div class="d">${esc(range(e))}</div><div class="n">${esc(e.name)}</div><div class="s">${esc(String(e.primary_sites || "").split(/[;,]/).slice(0, 2).join(", "))}</div></div>`).join("");
+  const tcount = {};
+  EVENTS.forEach(e => { if (e.tradition) tcount[e.tradition] = (tcount[e.tradition] || 0) + 1; });
+  Object.keys(tcount).sort((a, b) => tcount[b] - tcount[a] || a.localeCompare(b)).forEach(t => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.dataset.trad = t; b.setAttribute("aria-pressed", "false");
+    b.textContent = t; evChips.appendChild(b);
+  });
+}
+evChips.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip[data-trad]"); if (!b) return;
+  trad = b.dataset.trad;
+  evChips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderEvents(false);
+});
+let evOpen = new Set();
+function renderEvents(keepMonth) {
+  const min = Number(document.getElementById("ev-min").value);
+  const dconf = document.getElementById("ev-conf").value;
+  const rec = document.getElementById("ev-rec").checked;
+  const words = document.getElementById("ev-q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = EVENTS.filter(e =>
+    (trad === "all" || e.tradition === trad) &&
+    (dconf === "all" || e.date_confidence === dconf) &&
+    (rec || !isRec(e)) &&
+    (isRec(e) ? true : e.ripple_score >= min) &&
+    words.every(w => [e.name, e.alt_names, e.primary_sites, e.regions, e.tradition].join(" ").toLowerCase().includes(w)));
+  const groups = {};
+  list.forEach(e => { const k = String(e.start_date || "").slice(0, 7); (groups[k] = groups[k] || []).push(e); });
+  // A filter change that empties the current month jumps to the first month that still has events.
+  if (!keepMonth && !(groups[evMonth] || []).length) evMonth = MONTH_KEYS.find(k => (groups[k] || []).length) || evMonth;
+  const mi = MONTH_KEYS.indexOf(evMonth);
+  const shown = groups[evMonth] || [];
+  document.getElementById("ev-count").textContent = `${shown.length} in ${monthLabel(evMonth)} · ${list.length} of ${EVENTS.length} events`;
+  const pager = MONTH_KEYS.length ? `<button type="button" data-month="${MONTH_KEYS[mi - 1] || ""}" ${mi <= 0 ? "disabled" : ""} aria-label="Previous month">‹ Prev</button>` +
+    MONTH_KEYS.map(k => `<button type="button" data-month="${k}" ${k === evMonth ? 'aria-current="page"' : ""}>${monthLabel(k)}<span class="n">${(groups[k] || []).length}</span></button>`).join("") +
+    `<button type="button" data-month="${MONTH_KEYS[mi + 1] || ""}" ${mi >= MONTH_KEYS.length - 1 ? "disabled" : ""} aria-label="Next month">Next ›</button>` : "";
+  document.getElementById("ev-pager-top").innerHTML = pager;
+  document.getElementById("ev-pager-bottom").innerHTML = shown.length > 8 ? pager : "";
+  document.getElementById("months").innerHTML = [evMonth].filter(k => shown.length).map(k => {
+    return `<div class="month"><h3>${monthLabel(k)}<span class="c">${groups[k].length} events</span></h3>` +
+      groups[k].map(e => {
+        const o = evOpen.has(e.event_id);
+        return `<div class="ev"><button type="button" data-ev="${e.event_id}" aria-expanded="${o}">
+          <span class="date">${esc(range(e))}${e.date_confidence !== "verified" ? ` <span class="est" title="Date estimated: re-check before planning">est.</span>` : ""}</span>
+          <span class="dots" title="Ripple score ${e.ripple_score} of 5">${dots(e.ripple_score)}</span>
+          <span class="title">${esc(e.name)}<span class="where">${esc(e.primary_sites)}</span></span>
+          <span class="tag">${esc(e.tradition)}</span></button>` +
+          (o ? `<div class="body"><dl class="kv">${EV_FIELDS.map(([k2, l]) => `<dt>${l}</dt><dd>${linkify(e[k2] || "not found")}</dd>`).join("")}</dl></div>` : "") +
+          `</div>`;
+      }).join("") + `</div>`;
+  }).join("") || `<p>No events match${list.length ? ` in ${esc(monthLabel(evMonth))}. Pick another month above` : `. Choose All, lower the ripple filter or clear the search`}.</p>`;
+}
+document.getElementById("months").addEventListener("click", ev => {
+  if (ev.target.closest("a")) return;
+  const b = ev.target.closest("button[data-ev]"); if (!b) return;
+  const id = Number(b.dataset.ev); evOpen.has(id) ? evOpen.delete(id) : evOpen.add(id); renderEvents(true);
+});
+["ev-pager-top", "ev-pager-bottom"].forEach(id => document.getElementById(id).addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-month]"); if (!b || b.disabled || !b.dataset.month) return;
+  evMonth = b.dataset.month; renderEvents(true);
+  if (id === "ev-pager-bottom") document.getElementById("ev-pager-top").scrollIntoView({ block: "start" });
+}));
+["ev-conf", "ev-min", "ev-rec"].forEach(id => document.getElementById(id).addEventListener("change", () => renderEvents()));
+document.getElementById("ev-q").addEventListener("input", () => renderEvents());
+renderEvents();
+
+// ---------- Shortlist ----------
+const SHORTLIST = __SHORTLIST__;
+const SL_PAGE = 10;
+let slTier = "all", slPage = 1;
+function renderShortlist() {
+  const sconf = document.getElementById("sl-conf").value;
+  const words = document.getElementById("sl-q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = SHORTLIST.filter(r =>
+    (slTier === "all" || r.tier === slTier) &&
+    (sconf === "all" || r.confidence === sconf) &&
+    words.every(w => [r.name, r.location, r.tier, r.big_events].join(" ").toLowerCase().includes(w)));
+  const pages = Math.max(1, Math.ceil(list.length / SL_PAGE));
+  slPage = Math.min(Math.max(1, slPage), pages);
+  const from = (slPage - 1) * SL_PAGE, page = list.slice(from, from + SL_PAGE);
+  document.getElementById("sl-count").textContent = list.length
+    ? `${from + 1}–${from + page.length} of ${list.length}${list.length < SHORTLIST.length ? ` (filtered from ${SHORTLIST.length})` : ""}` : `0 of ${SHORTLIST.length}`;
+  document.getElementById("sl-pager").innerHTML = pages > 1
+    ? `<button type="button" data-page="${slPage - 1}" ${slPage === 1 ? "disabled" : ""} aria-label="Previous page">‹ Prev</button>` +
+      Array.from({ length: pages }, (_, i) => `<button type="button" data-page="${i + 1}" ${i + 1 === slPage ? 'aria-current="page"' : ""} aria-label="Page ${i + 1}">${i + 1}</button>`).join("") +
+      `<button type="button" data-page="${slPage + 1}" ${slPage === pages ? "disabled" : ""} aria-label="Next page">Next ›</button>`
+    : "";
+  document.querySelector("#shortlist-table tbody").innerHTML = !SHORTLIST.length
+    ? `<tr><td colspan="6">Shortlist not built yet.</td></tr>`
+    : page.map(r =>
+  `<tr><td class="num">${r.rank}</td><td><div class="name">${esc(r.name)}</div><div class="sub">${esc(r.location)}</div></td>
+   <td><span class="pill ${cls[r.tier] || "t-unknown"}">${esc(r.tier)}</span></td>
+   <td class="num">${r.event_pull}${r.readiness_bonus ? ` <span class="sub">(${r.readiness_bonus > 0 ? "+" : ""}${r.readiness_bonus})</span>` : ""}</td>
+   <td class="sub">${esc(r.big_events)}</td>
+   <td><span class="conf ${esc(r.confidence || "")}">${esc(r.confidence || "?")}</span></td></tr>`).join("")
+      || `<tr><td colspan="6">No sites match. Choose All or clear the search.</td></tr>`;
+}
+document.querySelectorAll(".chip[data-sltier]").forEach(b => b.addEventListener("click", () => {
+  slTier = b.dataset.sltier; slPage = 1;
+  document.querySelectorAll(".chip[data-sltier]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderShortlist();
+}));
+document.getElementById("sl-conf").addEventListener("change", () => { slPage = 1; renderShortlist(); });
+document.getElementById("sl-q").addEventListener("input", () => { slPage = 1; renderShortlist(); });
+document.getElementById("sl-pager").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-page]"); if (!b || b.disabled) return;
+  slPage = Number(b.dataset.page); renderShortlist();
+  document.getElementById("shortlist-table").scrollIntoView({ block: "nearest" });
+});
+renderShortlist();
 </script>
