@@ -12,8 +12,9 @@ A spike is a folder here where you:
    decision (findings, tradeoffs, chosen approach, go/no-go recommendation)
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
-No build setup, no CI, no docs requirements. A spike can be one `.md` file or a
-messy prototype. Both are fine.
+No build setup, no CI. A spike can be one `.md` file or a messy prototype. Both
+are fine. The only fixed structure is the folder layout and the document
+templates below, so every spike looks the same and agents never have to guess.
 
 ## Lifecycle
 
@@ -43,23 +44,160 @@ should be registered in `ORPHANS.md` (create it if it doesn't exist) with:
 Before starting a new spike, check `ORPHANS.md` — you may be about to
 re-research something you already shelved.
 
+`ORPHANS.md` format (newest entry first):
+
+```markdown
+# Orphans
+
+## <spike-name>
+
+- **Summary:** <one line>
+- **Shelved:** YYYY-MM-DD
+- **Why:** <one or two lines>
+- **Revive if:** <condition, or "n/a">
+
+## <spike-name> (graduated)
+
+- **Summary:** <one line>
+- **Graduated:** YYYY-MM-DD
+- **New repo:** <name or URL>
+```
+
 ## Conventions
 
 - Folder name: lowercase-kebab-case, short (`temple-streaming/`)
-- Each spike folder should contain at minimum a `SPIKE.md` describing the
-  idea, what was tried, and findings
-- When ready to decide, write a `PLAN.md`: the pre-implementation contract.
-  It states the decision, chosen approach, and what implementation would look
-  like. This is the doc that gets converted to `IMPLEMENTATION.md` if the
-  project graduates
 - Don't add shared build tooling at this root — each spike is self-contained
 - Nothing here is production code. Assume everything may be abandoned.
 
+### Folder layout
+
+```
+spikes/
+├── AGENTS.md            # this file: rules and templates (source of truth)
+├── ORPHANS.md           # registry of shelved and graduated spikes
+└── <spike-name>/
+    ├── SPIKE.md         # required: research notes and findings
+    ├── PLAN.md          # when deciding: pre-implementation memo
+    ├── report.html      # optional: shareable rendering of the findings
+    ├── research/        # optional: raw notes, saved sources, benchmark data
+    └── prototype/       # optional: throwaway code
+```
+
+Nothing else at the spike root. Extra material goes in `research/` or
+`prototype/`.
+
+### SPIKE.md template
+
+```markdown
+# <spike-name>
+
+- **Started:** YYYY-MM-DD
+- **Last updated:** YYYY-MM-DD
+- **Status:** active | shelved | graduated
+
+## Idea
+
+What the idea is, why it matters, who it is for. A few short paragraphs.
+
+## Questions to answer
+
+1. <question>
+2. <question>
+
+## Findings
+
+### 1. <question or topic>
+
+Findings for question 1. Mark anything not verified from a source as an
+assumption.
+
+### 2. <question or topic>
+
+...
+
+## Recommendation
+
+The agent's recommendation (pursue, shelve, or research more) and why, in a
+few bullets.
+
+## Open questions
+
+Decisions the human needs to make, numbered.
+
+## Sources
+
+- [Title](URL) — one per line
+- Background knowledge (not verified this session): <list what was used>
+```
+
+Rules:
+
+- Keep these headings and this order. Add `###` subsections inside
+  **Findings** freely; don't add new `##` sections.
+- Update **Last updated** every time the file changes.
+- **Status** must match `ORPHANS.md` (`shelved` and `graduated` entries live
+  there).
+
+### PLAN.md template
+
+```markdown
+# <spike-name>: plan
+
+- **Date:** YYYY-MM-DD
+- **Decision:** pursue | shelve | pending
+- **Based on:** SPIKE.md as of YYYY-MM-DD
+
+## Decision
+
+One paragraph: what we are doing and why.
+
+## Goals
+
+## Non-goals
+
+## Chosen approach
+
+Architecture, key technical choices, and how they answer the findings.
+
+## Alternatives considered
+
+What else was considered, and why it lost.
+
+## Risks and open issues
+
+## Implementation outline
+
+Milestones in order, each with a rough size.
+
+## Go / no-go criteria
+
+What must be true to start, and what would make us stop.
+```
+
+This is the doc that gets converted to `IMPLEMENTATION.md` if the project
+graduates.
+
 ## For agents
 
-- When asked to "spike" something: create a folder here, do the research in
-  `SPIKE.md`, then report findings and a recommendation.
-- When a decision is made: write `PLAN.md` in the spike folder.
+### Scope (stay inside it)
+
+- Read only `AGENTS.md`, `ORPHANS.md`, and the folder of the spike you are
+  working on.
+- Do not open other spike folders unless the human asks. If `ORPHANS.md`
+  lists a related spike, tell the human and ask before reading it.
+- The templates in this file are the only formatting reference. Don't copy
+  layout from other spikes.
+- Only write inside the current spike folder, plus `ORPHANS.md` when
+  marking a spike shelved or graduated.
+- Don't commit or push unless the human asks.
+
+### Tasks
+
+- When asked to "spike" something: check `ORPHANS.md`, create the folder,
+  write `SPIKE.md` from the template, then report findings and a
+  recommendation.
+- When a decision is made: write `PLAN.md` from the template in the spike
+  folder.
 
 ### Who marks orphans
 
