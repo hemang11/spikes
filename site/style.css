@@ -135,7 +135,7 @@ h1 {
   padding: 20px 22px;
 }
 
-.spike + .spike {
+.spike:not([hidden]) ~ .spike {
   border-top: 1px solid var(--line);
 }
 
@@ -326,4 +326,56 @@ footer p {
   max-width: 70ch;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager button {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+  border-color: var(--link);
+}
+
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sorter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sorter:not([hidden]) + .spikes {
+  margin-top: 10px;
+}
+
+.sorter select {
+  margin-left: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
 }
