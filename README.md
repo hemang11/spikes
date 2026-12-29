@@ -13,7 +13,7 @@ The rules, folder layout, and document templates live in
 spikes/
 ├── AGENTS.md            # rules and templates
 ├── ORPHANS.md           # registry of shelved and graduated spikes
-├── _status/             # status site generator
+├── site/                # status site generator
 ├── package.json         # root `npm run build` for hosted builds
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI for the status site
@@ -49,13 +49,13 @@ each page is rendered from `SPIKE.md`.
 Build it locally (Node 22 or newer):
 
 ```sh
-cd _status
+cd site
 npm ci
 npm test
-npm run build      # writes _status/dist/
+npm run build      # writes site/dist/
 ```
 
-Then open `_status/dist/index.html`. The build fails if a spike folder has no
+Then open `site/dist/index.html`. The build fails if a spike folder has no
 `SPIKE.md`, and warns about missing header fields or stray files.
 
 ## CI and deployment
@@ -68,8 +68,8 @@ connected to this repo. Every push to `live` (a merged pull request) triggers a
 production build and deploy on Cloudflare:
 
 - Build command: `npm run build` (root `package.json`: installs, tests, and
-  builds into `_status/dist`)
-- Build output directory: `_status/dist` (set in `wrangler.jsonc`)
+  builds into `site/dist`)
+- Build output directory: `site/dist` (set in `wrangler.jsonc`)
 - Production branch: `live`
 
 A failing test fails the Cloudflare build too, so nothing is deployed and the

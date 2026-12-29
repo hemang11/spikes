@@ -101,9 +101,9 @@ test('build writes a page per spike and every local link on the index resolves',
     'quiet/SPIKE.md': SPIKE('quiet'),
     'ancient/SPIKE.md': SPIKE('ancient'),
     'dropped/SPIKE.md': SPIKE('dropped').replace('active', 'shelved'),
-    '_status/ignored.txt': 'tooling folders are not spikes',
+    'site/ignored.txt': 'tooling folders are not spikes',
   });
-  const out = path.join(root, '_status', 'dist');
+  const out = path.join(root, 'site', 'dist');
   const ages = { fresh: [3, 20], quiet: [100], ancient: [400], dropped: [5] };
   const result = build({
     root,
@@ -160,7 +160,7 @@ test('build writes a page per spike and every local link on the index resolves',
 
 test('a folder without SPIKE.md is an error and nothing is written', () => {
   const root = fixture({ 'broken/notes.txt': 'no spike file', 'fine/SPIKE.md': SPIKE('fine') });
-  const out = path.join(root, '_status', 'dist');
+  const out = path.join(root, 'site', 'dist');
   const result = build({ root, out, now: NOW, git: () => [] });
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /broken\/: missing SPIKE\.md/);

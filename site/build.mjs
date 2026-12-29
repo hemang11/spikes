@@ -13,6 +13,8 @@ export const ORPHAN_DAYS = 365;
 
 const DAY_MS = 86_400_000;
 const FIELD = /^- \*\*(.+?):\*\*\s*(.*)$/;
+// Root folders that are tooling, not spikes (this generator lives in site/).
+const NOT_SPIKES = new Set(['site', 'node_modules']);
 const ALLOWED_AT_SPIKE_ROOT = new Set(['SPIKE.md', 'PLAN.md', 'report.html', 'research', 'prototype']);
 
 // Display order on the index page.
@@ -161,7 +163,7 @@ function listSpikeDirs(root) {
     .readdirSync(root, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .filter((name) => !name.startsWith('.') && !name.startsWith('_') && name !== 'node_modules')
+    .filter((name) => !name.startsWith('.') && !name.startsWith('_') && !NOT_SPIKES.has(name))
     .sort();
 }
 

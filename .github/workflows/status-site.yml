@@ -27,6 +27,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: _status/package-lock.json
+          cache-dependency-path: site/package-lock.json
       # Same command Cloudflare runs: install, test, build.
       - run: npm run build

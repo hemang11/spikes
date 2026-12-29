@@ -13,7 +13,7 @@ A spike is a folder here where you:
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
 No build setup or CI per spike (the only tooling here is the status site in
-`_status/`, see below). A spike can be one `.md` file or a messy prototype. Both
+`site/`, see below). A spike can be one `.md` file or a messy prototype. Both
 are fine. The only fixed structure is the folder layout and the document
 templates below, so every spike looks the same and agents never have to guess.
 
@@ -68,8 +68,9 @@ re-research something you already shelved.
 
 - Folder name: lowercase-kebab-case, short (`temple-streaming/`)
 - Don't add shared build tooling at this root — each spike is self-contained.
-  The one exception is `_status/` (the status site generator).
-- Folders starting with `_` or `.` are tooling, not spikes.
+  The one exception is `site/` (the status site generator).
+- `site/` and folders starting with `_` or `.` are tooling, not spikes. Don't
+  name a spike `site`.
 - Nothing here is production code. Assume everything may be abandoned.
 
 ### Folder layout
@@ -78,8 +79,8 @@ re-research something you already shelved.
 spikes/
 ├── AGENTS.md            # this file: rules and templates (source of truth)
 ├── ORPHANS.md           # registry of shelved and graduated spikes
-├── _status/             # status site generator (not a spike)
-├── package.json         # root `npm run build`, delegates to _status/
+├── site/                # status site generator (not a spike)
+├── package.json         # root `npm run build`, delegates to site/
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI: test, build, deploy the status site
 └── <spike-name>/
@@ -186,9 +187,9 @@ graduates.
 
 ## Status site
 
-`_status/build.mjs` generates a static site: an index of every spike with its
+`site/build.mjs` generates a static site: an index of every spike with its
 status, plus one page per spike. It is hosted on Cloudflare Pages: `npm run build`
-at the root tests and builds it into `_status/dist`, which Pages publishes.
+at the root tests and builds it into `site/dist`, which Pages publishes.
 Cloudflare Pages (project `hemang-spikes`) deploys on every push to `live`.
 GitHub Actions (`.github/workflows/status-site.yml`) is CI only: it tests and
 builds every pull request into `live` and never deploys.
@@ -205,8 +206,8 @@ builds every pull request into `live` and never deploys.
   - **Presumed orphan:** no commit for more than 365 days. This is a label on
     the site only. Nothing writes to `ORPHANS.md` automatically; shelving
     still needs the human's call and a reason.
-- Run locally: `cd _status && npm ci && npm test && npm run build`, then open
-  `_status/dist/index.html`.
+- Run locally: `cd site && npm ci && npm test && npm run build`, then open
+  `site/dist/index.html`.
 
 ## For agents
 
