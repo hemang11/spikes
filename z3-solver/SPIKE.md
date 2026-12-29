@@ -225,4 +225,4 @@ Research more, but only against a concrete question.
 
 ## Related files
 
-- [Prototype: runnable Z3 examples](prototype/)
+- [Prototype: Z3 examples notebook](prototype/examples.ipynb)

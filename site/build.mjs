@@ -209,13 +209,13 @@ function resolveRef(fromDoc, href) {
 /** Where a spike file lands in the built site, relative to the spike's folder. */
 function outPath(docPath) {
   if (docPath === 'SPIKE.md') return 'index.html';
-  return docPath.replace(/\.md$/i, '.html');
+  return docPath.replace(/\.(md|ipynb)$/i, '.html');
 }
 
 /** The spike's shareable report: a first-class deliverable, not just another link. */
 const isReport = (ref) => ref.path.toLowerCase() === 'report.html';
 
-const isLocal = (ref) => ref.kind === 'md' || ref.kind === 'html' || ref.kind === 'asset';
+const isLocal = (ref) => ['md', 'notebook', 'html', 'asset'].includes(ref.kind);
 
 export function collectRefs({ dir, name, spikeText }) {
   const refs = new Map();
@@ -243,6 +243,7 @@ export function collectRefs({ dir, name, spikeText }) {
         let kind = 'file';
         if (fs.statSync(file).isDirectory()) kind = 'dir';
         else if (/\.md$/i.test(target)) kind = 'md';
+        else if (/\.ipynb$/i.test(target)) kind = 'notebook';
         else if (/\.html?$/i.test(target)) kind = 'html';
         ref = { path: target, label: plainText(link.text) || target, kind, direct: false };
         refs.set(target, ref);
@@ -250,6 +251,8 @@ export function collectRefs({ dir, name, spikeText }) {
           docs.set(target, fs.readFileSync(file, 'utf8'));
           queue.push(target);
         }
+        // Notebooks are rendered as pages too, but their links are not followed.
+        if (kind === 'notebook') docs.set(target, fs.readFileSync(file, 'utf8'));
       }
       if (link.image && ref.kind === 'file') ref.kind = 'asset';
       if (from === 'SPIKE.md') ref.direct = true;
@@ -424,6 +427,53 @@ function renderMarkdown(markdown, { spike, docPath, ...options }) {
     },
   });
   return marked.parse(markdown);
+}
+
+const ANSI = /\u001b\[[0-9;]*m/g;
+const cellText = (value) => [].concat(value ?? []).join('');
+
+function parseNotebook(text) {
+  try {
+    const cells = JSON.parse(text).cells;
+    return Array.isArray(cells) ? cells : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Prose of a notebook (its markdown cells), for the reading-time estimate. */
+function notebookProse(text) {
+  return (parseNotebook(text) ?? [])
+    .filter((cell) => cell.cell_type === 'markdown')
+    .map((cell) => cellText(cell.source))
+    .join('\n\n');
+}
+
+/** Jupyter notebook as static HTML: markdown cells, code cells, and their saved outputs. */
+function renderNotebook(text, context) {
+  const cells = parseNotebook(text);
+  if (!cells) return '<p class="note">This notebook could not be read.</p>';
+  return cells
+    .map((cell) => {
+      const source = cellText(cell.source);
+      if (cell.cell_type === 'markdown') return renderMarkdown(source, context);
+      if (cell.cell_type !== 'code' || !source.trim()) return '';
+      const outputs = (cell.outputs ?? [])
+        .map((output) => {
+          if (output.output_type === 'stream') return `<pre class="out">${esc(cellText(output.text))}</pre>`;
+          if (output.output_type === 'error') {
+            return `<pre class="out">${esc(cellText((output.traceback ?? []).join('\n')).replace(ANSI, ''))}</pre>`;
+          }
+          const data = output.data ?? {};
+          if (data['image/png']) {
+            return `<img alt="Cell output" src="data:image/png;base64,${esc(cellText(data['image/png']).replace(/\s/g, ''))}">`;
+          }
+          return data['text/plain'] ? `<pre class="out">${esc(cellText(data['text/plain']))}</pre>` : '';
+        })
+        .join('\n');
+      return `<div class="cell">\n<pre><code>${esc(source)}</code></pre>\n${outputs}\n</div>`;
+    })
+    .join('\n');
 }
 
 // The build bakes in ages as of build time. This recomputes them from the
@@ -669,8 +719,19 @@ ${spikes.length ? `${SORTER}\n<ol class="spikes">\n${rows}\n</ol>\n${PAGER}` : '
 function renderSpikePage(spike, docPath, options) {
   const source = spike.docs.get(docPath);
   const isNotes = docPath === 'SPIKE.md';
+  const isNotebook = /\.ipynb$/i.test(docPath);
+  const context = { ...options, spike, docPath };
   const rootPath = '../'.repeat(outPath(docPath).split('/').length);
-  const meta = metaItems(spike, readMinutes(source));
+  const meta = metaItems(spike, readMinutes(isNotebook ? notebookProse(source) : source));
+  let content;
+  if (isNotebook) {
+    const onRepo = options.repoUrl
+      ? `<p class="note">Saved outputs of <code>${esc(docPath)}</code>. <a href="${options.repoUrl}/blob/${options.ref}/${spike.name}/${docPath}">Open the notebook in the repository</a> to run it.</p>\n`
+      : '';
+    content = onRepo + renderNotebook(source, context);
+  } else {
+    content = renderMarkdown(stripHeader(source, { fields: isNotes }), context);
+  }
   const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
@@ -679,7 +740,7 @@ ${registryNote(spike)}
 ${docLinks(spike, options, { local: (to) => relativeHref(docPath, to), current: docPath })}
 </header>
 <article class="doc">
-${renderMarkdown(stripHeader(source, { fields: isNotes }), { ...options, spike, docPath })}
+${content}
 </article>`;
   return layout({ title: `${spike.name}: ${isNotes ? 'notes' : docPath}`, rootPath, body, now: options.now });
 }
@@ -739,11 +800,25 @@ function unshallow(root) {
   }
 }
 
+function gitOutput(root, ...args) {
+  try {
+    return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Browsable https URL for a git remote, with any credentials dropped. Null if it is not recognisable. */
+export function normalizeRemote(remote) {
+  const match = remote?.match(/^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^/:]+)(?::\d+)?[/:](.+?)(?:\.git)?\/?$/i);
+  return match ? `https://${match[1]}/${match[2]}` : null;
+}
+
 function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-  const { GITHUB_ACTIONS, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_SHA } = process.env;
+  const { GITHUB_ACTIONS, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_SHA, CF_PAGES_COMMIT_SHA } = process.env;
 
   const root = path.resolve(option('--root') ?? path.join(here, '..'));
   unshallow(root);
@@ -752,8 +827,11 @@ function main() {
     root,
     out: path.resolve(option('--out') ?? path.join(here, 'dist')),
     now: option('--now') ? new Date(option('--now')) : new Date(),
-    repoUrl: GITHUB_REPOSITORY ? `${GITHUB_SERVER_URL ?? 'https://github.com'}/${GITHUB_REPOSITORY}` : null,
-    ref: GITHUB_SHA ?? 'main',
+    // GitHub Actions says where the repo is; other builders (Cloudflare Pages) do not, so ask git.
+    repoUrl: GITHUB_REPOSITORY
+      ? `${GITHUB_SERVER_URL ?? 'https://github.com'}/${GITHUB_REPOSITORY}`
+      : normalizeRemote(gitOutput(root, 'remote', 'get-url', 'origin')),
+    ref: GITHUB_SHA ?? CF_PAGES_COMMIT_SHA ?? gitOutput(root, 'rev-parse', 'HEAD') ?? 'live',
   });
 
   for (const warning of result.warnings) console.warn(GITHUB_ACTIONS ? `::warning::${warning}` : `warning: ${warning}`);

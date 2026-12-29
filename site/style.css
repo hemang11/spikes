@@ -303,6 +303,26 @@ h1 a:hover {
   background: none;
 }
 
+.doc .cell {
+  margin: 18px 0;
+}
+
+.doc .cell pre {
+  margin: 0;
+}
+
+.doc pre.out {
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.doc .cell pre:not(.out):not(:last-child) {
+  border-radius: 8px 8px 0 0;
+}
+
 .doc table {
   display: block;
   overflow-x: auto;

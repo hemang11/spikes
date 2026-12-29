@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { build, deriveStatus, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
+import { build, deriveStatus, normalizeRemote, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
 
 const NOW = new Date('2026-12-29T12:00:00Z');
 const daysAgo = (days) => new Date(NOW.getTime() - days * 86_400_000);
@@ -101,6 +101,7 @@ test('build writes a page per spike and every local link on the index resolves',
         'See [the plan](PLAN.md), [data](research/data.csv) and ![chart](research/chart.png).',
         '',
         '- [Throwaway code](prototype/)',
+        '- [Worked examples](prototype/demo.ipynb)',
         '- [the shareable write-up](report.html)',
         '',
       ].join('\n'),
@@ -111,6 +112,19 @@ test('build writes a page per spike and every local link on the index resolves',
     'fresh/research/chart.png': 'png',
     'fresh/report.html': '<!DOCTYPE html><title>report</title>',
     'fresh/prototype/main.py': 'print(1)\n',
+    'fresh/prototype/demo.ipynb': JSON.stringify({
+      cells: [
+        { cell_type: 'markdown', source: ['## Setup\n', 'Some *prose*.'] },
+        {
+          cell_type: 'code',
+          source: ['x = 1 < 2\n', 'print(x)'],
+          outputs: [
+            { output_type: 'stream', text: ['True\n'] },
+            { output_type: 'execute_result', data: { 'text/plain': ['<sat>'] } },
+          ],
+        },
+      ],
+    }),
     'quiet/SPIKE.md': SPIKE('quiet'),
     'ancient/SPIKE.md': SPIKE('ancient'),
     'dropped/SPIKE.md': SPIKE('dropped').replace('active', 'shelved'),
@@ -187,6 +201,15 @@ test('build writes a page per spike and every local link on the index resolves',
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
   assert.match(page, /href="https:\/\/example\.test\/me\/spikes\/blob\/abc123\/fresh\/research\/data\.csv"/);
 
+  // A linked notebook becomes a page: prose rendered, code and saved outputs escaped.
+  assert.match(index, /href="fresh\/prototype\/demo\.html">Worked examples</);
+  const notebook = fs.readFileSync(path.join(out, 'fresh', 'prototype', 'demo.html'), 'utf8');
+  assert.match(notebook, /<h2>Setup<\/h2>/);
+  assert.match(notebook, /<pre><code>x = 1 &lt; 2\nprint\(x\)<\/code><\/pre>/);
+  assert.match(notebook, /<pre class="out">True\n<\/pre>/);
+  assert.match(notebook, /<pre class="out">&lt;sat&gt;<\/pre>/);
+  assert.match(notebook, /blob\/abc123\/fresh\/prototype\/demo\.ipynb">Open the notebook in the repository/);
+
   const status = JSON.parse(fs.readFileSync(path.join(out, 'status.json'), 'utf8'));
   assert.equal(status.spikes.length, 4);
   assert.equal(status.spikes[0].docs, undefined);
@@ -231,4 +254,13 @@ test('files nobody links, broken links and links out of the folder are warned', 
   ]);
   assert.equal(result.spikes[0].planDecision, null);
   assert.equal(result.spikes[0].hasReport, false);
+});
+
+test('normalizeRemote turns git remotes into browsable URLs without credentials', () => {
+  assert.equal(normalizeRemote('https://github.com/me/spikes.git'), 'https://github.com/me/spikes');
+  assert.equal(normalizeRemote('https://github.com/me/spikes'), 'https://github.com/me/spikes');
+  assert.equal(normalizeRemote('git@github.com:me/spikes.git'), 'https://github.com/me/spikes');
+  assert.equal(normalizeRemote('ssh://git@github.com/me/spikes.git'), 'https://github.com/me/spikes');
+  assert.equal(normalizeRemote('https://user:tok3n@github.com/me/spikes.git'), 'https://github.com/me/spikes');
+  assert.equal(normalizeRemote(null), null);
 });

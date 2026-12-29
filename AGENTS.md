@@ -217,8 +217,11 @@ builds every pull request into `live` and never deploys.
 
 - A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`.
 - Relative links in `SPIKE.md` decide what else is published: linked markdown
-  becomes a page (and its own links are followed), linked HTML and images are
-  copied, linked folders and other files point at the repository.
+  becomes a page (and its own links are followed), a linked Jupyter notebook
+  becomes a page showing its cells and saved outputs, linked HTML and images
+  are copied, linked folders and other files point at the repository. Link the
+  file itself (`prototype/examples.ipynb`), not just its folder, when it should
+  be readable on the site.
 - `report.html` is special: when linked, it is the highlighted "Report" entry
   on the spike's card. Don't write a separate `REPORT.md`.
 - A folder without `SPIKE.md` fails the build. Missing header fields, broken

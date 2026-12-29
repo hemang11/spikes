@@ -45,8 +45,8 @@ extra to appear: each page is rendered from `SPIKE.md`. Linked markdown becomes
 a page, a linked `report.html` becomes the highlighted "Report" entry, and
 linked folders point at the repository.
 
-Don't judge the code in `site/`. Code quality doesn't matter here: the site is
-just a spike too, lol.
+> Don't judge the code in `site/`. Code quality doesn't matter here: the site is
+> just a spike too, lol.
 
 | Status | Meaning |
 | --- | --- |
