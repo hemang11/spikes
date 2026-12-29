@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the static status site for this repo: one index page listing every
-// spike with a derived status, plus one page per spike rendered from its
-// SPIKE.md (and PLAN.md / report.html when present). See AGENTS.md.
+// spike with a derived status, plus pages for each spike's SPIKE.md and for
+// everything SPIKE.md links to inside the spike folder. See AGENTS.md.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const DAY_MS = 86_400_000;
 const FIELD = /^- \*\*(.+?):\*\*\s*(.*)$/;
 // Root folders that are tooling, not spikes (this generator lives in site/).
 const NOT_SPIKES = new Set(['site', 'node_modules']);
-const ALLOWED_AT_SPIKE_ROOT = new Set(['SPIKE.md', 'PLAN.md', 'report.html', 'research', 'prototype']);
+const MAX_DOC_LINKS = 8;
 
 // Display order on the index page.
 export const STATUSES = {
@@ -171,6 +171,106 @@ function readIfExists(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
+// ------------------------------------------------------------- references
+//
+// SPIKE.md is the only required file. Whatever it links to with a relative
+// link is part of the spike: linked markdown is rendered as a page (and its
+// own links are followed), linked HTML and images are copied, and linked
+// folders or other files point at the repository.
+
+const isExternal = (href) => /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href);
+
+function extractLinks(markdown) {
+  const links = [];
+  new Marked({
+    gfm: true,
+    walkTokens(token) {
+      if (token.type === 'link' || token.type === 'image') {
+        links.push({ href: token.href, text: token.text ?? '', image: token.type === 'image' });
+      }
+    },
+  }).parse(markdown);
+  return links;
+}
+
+/** Path of a link target relative to the spike folder, or null for a link to nowhere. */
+function resolveRef(fromDoc, href) {
+  let target = href.split('#')[0].split('?')[0];
+  try {
+    target = decodeURI(target);
+  } catch {
+    // keep the raw path
+  }
+  if (!target) return null;
+  return path.posix.normalize(path.posix.join(path.posix.dirname(fromDoc), target)).replace(/\/$/, '');
+}
+
+/** Where a spike file lands in the built site, relative to the spike's folder. */
+function outPath(docPath) {
+  if (docPath === 'SPIKE.md') return 'index.html';
+  return docPath.replace(/\.md$/i, '.html');
+}
+
+/** The spike's shareable report: a first-class deliverable, not just another link. */
+const isReport = (ref) => ref.path.toLowerCase() === 'report.html';
+
+const isLocal = (ref) => ref.kind === 'md' || ref.kind === 'html' || ref.kind === 'asset';
+
+export function collectRefs({ dir, name, spikeText }) {
+  const refs = new Map();
+  const docs = new Map([['SPIKE.md', spikeText]]);
+  const warnings = new Set();
+  const queue = ['SPIKE.md'];
+
+  while (queue.length) {
+    const from = queue.shift();
+    for (const link of extractLinks(docs.get(from))) {
+      if (isExternal(link.href)) continue;
+      const target = resolveRef(from, link.href);
+      if (!target || target === '.' || target === 'SPIKE.md') continue;
+      if (target.startsWith('..')) {
+        warnings.add(`${name}/${from}: link "${link.href}" points outside the spike folder`);
+        continue;
+      }
+      const file = path.join(dir, target);
+      if (!fs.existsSync(file)) {
+        warnings.add(`${name}/${from}: broken link "${link.href}"`);
+        continue;
+      }
+      let ref = refs.get(target);
+      if (!ref) {
+        let kind = 'file';
+        if (fs.statSync(file).isDirectory()) kind = 'dir';
+        else if (/\.md$/i.test(target)) kind = 'md';
+        else if (/\.html?$/i.test(target)) kind = 'html';
+        ref = { path: target, label: plainText(link.text) || target, kind, direct: false };
+        refs.set(target, ref);
+        if (kind === 'md') {
+          docs.set(target, fs.readFileSync(file, 'utf8'));
+          queue.push(target);
+        }
+      }
+      if (link.image && ref.kind === 'file') ref.kind = 'asset';
+      if (from === 'SPIKE.md') ref.direct = true;
+    }
+  }
+
+  const list = [...refs.values()];
+  for (const entry of fs.readdirSync(dir)) {
+    if (entry.startsWith('.') || entry === 'SPIKE.md') continue;
+    if (!list.some((ref) => ref.path === entry || ref.path.startsWith(`${entry}/`))) {
+      warnings.add(`${name}/${entry}: not linked from SPIKE.md (link it, or remove it)`);
+    }
+  }
+  const outputs = new Map([['index.html', 'SPIKE.md']]);
+  for (const ref of list.filter(isLocal)) {
+    const clash = outputs.get(outPath(ref.path));
+    if (clash) warnings.add(`${name}/${ref.path}: would overwrite the page built from ${clash}`);
+    else outputs.set(outPath(ref.path), ref.path);
+  }
+  return { refs: list, docs, warnings: [...warnings] };
+}
+
 export function collect({ root, now = new Date(), git = gitDates }) {
   const errors = [];
   const warnings = [];
@@ -185,18 +285,14 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       continue;
     }
     const doc = parseDoc(spikeText);
-    const planText = readIfExists(path.join(dir, 'PLAN.md'));
-    const plan = planText === null ? null : parseDoc(planText);
+    const { refs, docs, warnings: refWarnings } = collectRefs({ dir, name, spikeText });
+    const plan = docs.has('PLAN.md') ? parseDoc(docs.get('PLAN.md')) : null;
     const entry = registry.get(name) ?? null;
 
     for (const key of ['started', 'last updated', 'status']) {
       if (!doc.fields[key]) warnings.push(`${name}/SPIKE.md: header field "${key}" is missing`);
     }
-    for (const extra of fs.readdirSync(dir)) {
-      if (!extra.startsWith('.') && !ALLOWED_AT_SPIKE_ROOT.has(extra)) {
-        warnings.push(`${name}/${extra}: not part of the spike layout, move it into research/ or prototype/`);
-      }
-    }
+    warnings.push(...refWarnings);
     const headerStatus = (doc.fields.status ?? '').toLowerCase();
     if (entry && headerStatus && !headerStatus.startsWith(entry.state)) {
       warnings.push(`${name}/SPIKE.md: Status is "${doc.fields.status}" but ORPHANS.md says ${entry.state}`);
@@ -237,12 +333,10 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       readMinutes: readMinutes(spikeText),
       openQuestions: (doc.sections.get('open questions') ?? []).filter((line) => /^\d+\.\s/.test(line)).length,
       planDecision: plan ? (plan.fields.decision ?? 'pending') : null,
-      hasPlan: plan !== null,
-      hasReport: fs.existsSync(path.join(dir, 'report.html')),
-      hasPrototype: fs.existsSync(path.join(dir, 'prototype')),
+      refs,
+      hasReport: refs.some(isReport),
       registry: entry?.fields ?? null,
-      spikeText,
-      planText,
+      docs,
     });
   }
 
@@ -266,8 +360,6 @@ const isoDate = (date) => date.toISOString().slice(0, 10);
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-
-const LOCAL_TARGETS = { 'SPIKE.md': 'index.html', 'PLAN.md': 'plan.html', 'report.html': 'report.html' };
 
 /** Reading time of a markdown document at 220 words per minute, code blocks excluded. */
 export function readMinutes(markdown) {
@@ -299,16 +391,35 @@ export function stripHeader(markdown, { fields = true } = {}) {
   return kept.join('\n').replace(/^\n+/, '');
 }
 
-/** Relative links in a spike's markdown point at repo files the site does not host. */
-function renderMarkdown(markdown, { spike, repoUrl, ref }) {
+/** Link from the page built for `fromDoc` to another file of the same spike. */
+function relativeHref(fromDoc, target) {
+  return path.posix.relative(path.posix.dirname(outPath(fromDoc)), outPath(target));
+}
+
+/** href for a reference: a built page or copied file when local, otherwise the repository. */
+function refHref(spike, ref, { repoUrl, ref: gitRef }, local) {
+  if (isLocal(ref)) return local(ref.path);
+  if (!repoUrl) return null;
+  return `${repoUrl}/${ref.kind === 'dir' ? 'tree' : 'blob'}/${gitRef}/${spike.name}/${ref.path}`;
+}
+
+function renderMarkdown(markdown, { spike, docPath, ...options }) {
+  const byPath = new Map(spike.refs.map((ref) => [ref.path, ref]));
   const marked = new Marked({
     gfm: true,
     walkTokens(token) {
       if (token.type !== 'link' && token.type !== 'image') return;
-      if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(token.href)) return;
-      const target = token.href.replace(/^\.\//, '');
-      if (LOCAL_TARGETS[target]) token.href = LOCAL_TARGETS[target];
-      else if (repoUrl) token.href = `${repoUrl}/blob/${ref}/${spike}/${target}`;
+      if (isExternal(token.href)) return;
+      const target = resolveRef(docPath, token.href);
+      const fragment = token.href.includes('#') ? token.href.slice(token.href.indexOf('#')) : '';
+      if (target === 'SPIKE.md') {
+        token.href = relativeHref(docPath, 'SPIKE.md') + fragment;
+        return;
+      }
+      const ref = byPath.get(target);
+      if (!ref) return;
+      const href = refHref(spike, ref, options, (to) => relativeHref(docPath, to));
+      if (href) token.href = href + (isLocal(ref) ? fragment : '');
     },
   });
   return marked.parse(markdown);
@@ -376,7 +487,7 @@ function metaItems(spike, minutes = spike.readMinutes) {
   const items = [];
   if (spike.started) items.push(`Started ${spike.started}`);
   items.push(
-    `Last worked on ${spike.lastActivity} (<span data-ago="${spike.lastActivityAt}">${ago(spike.daysSinceActivity)}</span>)`,
+    `Last worked on <span data-ago="${spike.lastActivityAt}" title="${spike.lastActivity}">${ago(spike.daysSinceActivity)}</span>`,
   );
   items.push(`${minutes} min read`);
   if (spike.openQuestions) items.push(`${spike.openQuestions} open question${spike.openQuestions === 1 ? '' : 's'}`);
@@ -401,19 +512,29 @@ function registryNote(spike) {
   return parts.length ? `<p class="note">${parts.join(' · ')}</p>` : '';
 }
 
-function docLinks(spike, { prefix, current, repoUrl, ref }) {
-  const link = (key, href, label) =>
-    key === current ? `<li><span aria-current="page">${label}</span></li>` : `<li><a href="${href}">${label}</a></li>`;
-  const links = [link('notes', `${prefix}index.html`, 'Notes')];
-  if (spike.hasPlan) links.push(link('plan', `${prefix}plan.html`, `Plan: ${esc(spike.planDecision)}`));
-  if (spike.hasReport) links.push(link('report', `${prefix}report.html`, 'Report'));
-  if (spike.hasPrototype) {
-    links.push(
-      repoUrl
-        ? `<li><a href="${repoUrl}/tree/${ref}/${spike.name}/prototype">Prototype</a></li>`
-        : `<li><span>Prototype</span></li>`,
-    );
+/**
+ * Notes, then the report (highlighted), then the other files SPIKE.md links to
+ * directly. Inline images are content, not documents, so they get no entry.
+ * `local` maps a spike file to an href.
+ */
+function docLinks(spike, options, { local, current = null }) {
+  const item = (docPath, href, label, primary = false) => {
+    const text = esc(label.length > 40 ? `${label.slice(0, 39)}…` : label);
+    if (docPath === current) return `<li><span aria-current="page">${text}</span></li>`;
+    if (!href) return `<li><span>${text}</span></li>`;
+    return `<li><a${primary ? ' class="primary"' : ''} href="${esc(href)}">${text}</a></li>`;
+  };
+  const direct = spike.refs.filter((ref) => ref.direct && ref.kind !== 'asset');
+  const report = direct.find(isReport);
+  const others = direct.filter((ref) => ref !== report);
+
+  const links = [item('SPIKE.md', local('SPIKE.md'), 'Notes')];
+  if (report) links.push(item(report.path, local(report.path), 'Report', true));
+  for (const ref of others.slice(0, MAX_DOC_LINKS)) {
+    const label = ref.path === 'PLAN.md' ? `Plan: ${spike.planDecision}` : ref.label;
+    links.push(item(ref.path, refHref(spike, ref, options, local), label));
   }
+  if (others.length > MAX_DOC_LINKS) links.push(`<li><span>+${others.length - MAX_DOC_LINKS} more</span></li>`);
   return `<ul class="docs">${links.join('')}</ul>`;
 }
 
@@ -435,7 +556,7 @@ ${registryNote(spike)}
 <ul class="meta">${metaItems(spike)
         .map((item) => `<li>${item}</li>`)
         .join('')}</ul>
-${docLinks(spike, { ...options, prefix: `${spike.name}/` })}
+${docLinks(spike, options, { local: (to) => `${spike.name}/${outPath(to)}` })}
 </li>`,
     )
     .join('\n');
@@ -449,22 +570,22 @@ ${spikes.length ? `<ol class="spikes">\n${rows}\n</ol>` : '<p>No spikes yet.</p>
   return layout({ title: 'Spikes: status', rootPath: '', body, now: options.now });
 }
 
-function renderSpikePage(spike, current, options) {
-  const source = current === 'plan' ? spike.planText : spike.spikeText;
-  const markdown = stripHeader(source, { fields: current !== 'plan' });
+function renderSpikePage(spike, docPath, options) {
+  const source = spike.docs.get(docPath);
+  const isNotes = docPath === 'SPIKE.md';
+  const rootPath = '../'.repeat(outPath(docPath).split('/').length);
   const meta = metaItems(spike, readMinutes(source));
-  const body = `<nav class="crumbs"><a href="../index.html">All spikes</a></nav>
+  const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
 ${registryNote(spike)}
 <ul class="meta">${meta.map((item) => `<li>${item}</li>`).join('')}</ul>
-${docLinks(spike, { ...options, prefix: './', current })}
+${docLinks(spike, options, { local: (to) => relativeHref(docPath, to), current: docPath })}
 </header>
 <article class="doc">
-${renderMarkdown(markdown, { ...options, spike: spike.name })}
+${renderMarkdown(stripHeader(source, { fields: isNotes }), { ...options, spike, docPath })}
 </article>`;
-  const suffix = current === 'plan' ? 'plan' : 'notes';
-  return layout({ title: `${spike.name}: ${suffix}`, rootPath: '../', body, now: options.now });
+  return layout({ title: `${spike.name}: ${isNotes ? 'notes' : docPath}`, rootPath, body, now: options.now });
 }
 
 // ------------------------------------------------------------------ build
@@ -484,7 +605,7 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
     `${JSON.stringify(
       {
         generated: now.toISOString(),
-        spikes: result.spikes.map(({ spikeText, planText, ...rest }) => rest),
+        spikes: result.spikes.map(({ docs, ...rest }) => rest),
       },
       null,
       2,
@@ -492,11 +613,18 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
   );
 
   for (const spike of result.spikes) {
-    const dir = path.join(out, spike.name);
-    fs.mkdirSync(dir);
-    fs.writeFileSync(path.join(dir, 'index.html'), renderSpikePage(spike, 'notes', options));
-    if (spike.hasPlan) fs.writeFileSync(path.join(dir, 'plan.html'), renderSpikePage(spike, 'plan', options));
-    if (spike.hasReport) fs.copyFileSync(path.join(root, spike.name, 'report.html'), path.join(dir, 'report.html'));
+    const write = (relative, action) => {
+      const file = path.join(out, spike.name, relative);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      action(file);
+    };
+    // Copied files first, so a rendered page wins if two sources share an output path.
+    for (const ref of spike.refs.filter((item) => item.kind === 'html' || item.kind === 'asset')) {
+      write(ref.path, (file) => fs.copyFileSync(path.join(root, spike.name, ref.path), file));
+    }
+    for (const docPath of [...spike.docs.keys()].reverse()) {
+      write(outPath(docPath), (file) => fs.writeFileSync(file, renderSpikePage(spike, docPath, options)));
+    }
   }
   return result;
 }

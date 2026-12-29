@@ -19,11 +19,12 @@ spikes/
 ├── .github/workflows/   # CI for the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
-    ├── PLAN.md          # when deciding: pre-implementation memo
-    ├── report.html      # optional: shareable rendering of the findings
-    ├── research/        # optional: raw notes, sources, data
-    └── prototype/       # optional: throwaway code
+    └── ...              # anything else, as long as SPIKE.md links to it
 ```
+
+`SPIKE.md` is the only required file. Other material (usually `PLAN.md`,
+`report.html`, `research/`, `prototype/`) must be linked from it with a
+relative markdown link.
 
 ## Starting a spike
 
@@ -35,8 +36,10 @@ spikes/
 ## Status site
 
 A static site lists every spike with its status, when it was last worked on,
-and links to its notes, plan, and report. Spikes need nothing extra to appear:
-each page is rendered from `SPIKE.md`.
+and links to its notes and whatever those notes link to. Spikes need nothing
+extra to appear: each page is rendered from `SPIKE.md`. Linked markdown becomes
+a page, a linked `report.html` becomes the highlighted "Report" entry, and
+linked folders point at the repository.
 
 | Status | Meaning |
 | --- | --- |
@@ -56,7 +59,8 @@ npm run build      # writes site/dist/
 ```
 
 Then open `site/dist/index.html`. The build fails if a spike folder has no
-`SPIKE.md`, and warns about missing header fields or stray files.
+`SPIKE.md`, and warns about missing header fields, broken links, and files
+that nothing links to.
 
 ## CI and deployment
 

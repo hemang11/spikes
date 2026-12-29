@@ -445,3 +445,8 @@ streaming readiness) are in the report and the sheet's "Shortlist" tab.
 - How many of the top 50 temples have official, embeddable live streams?
 - Would Mom actually use an app, or does it need to be a TV (Chromecast / Android TV) experience?
 - Is Temple 360 still running?
+
+## Related files
+
+- [Report](report.html)
+- [Research notes and saved sources](research/)

@@ -221,6 +221,13 @@ h1 {
   text-decoration: none;
 }
 
+.docs a.primary {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--bg);
+  font-weight: 600;
+}
+
 .docs a:hover {
   border-color: var(--link);
 }
