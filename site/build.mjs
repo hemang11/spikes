@@ -485,7 +485,10 @@ const LIVE_SCRIPT = `<script>
     const clamp = (value) => Math.min(pages, Math.max(1, value || 1));
     const render = () => {
       const d = reversed ? -1 : 1;
-      toggle.textContent = (reversed ? '\\u2191 ' : '\\u2193 ') + DIRECTIONS[select.value][reversed ? 1 : 0];
+      const direction = DIRECTIONS[select.value][reversed ? 1 : 0];
+      toggle.textContent = reversed ? '\\u2191' : '\\u2193';
+      toggle.title = direction;
+      toggle.setAttribute('aria-label', 'Order: ' + direction + '. Click to reverse.');
       toggle.setAttribute('aria-pressed', String(reversed));
       rows.sort((a, b) => SORTS[select.value](a, b, d)).forEach((row, i) => {
         list.appendChild(row);
