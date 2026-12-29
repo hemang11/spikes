@@ -140,6 +140,11 @@ test('build writes a page per spike and every local link on the index resolves',
     assert.ok(fs.existsSync(target), `broken link on index: ${href}`);
   }
   assert.match(index, /Not worth it/);
+  // Live spikes carry a timestamp for the browser to recompute from; shelved ones do not.
+  assert.equal((index.match(/class="badge s-[a-z-]+" data-last="/g) ?? []).length, 3);
+  assert.match(index, /class="badge s-shelved"><span/);
+  assert.match(index, /<span data-ago="2026-12-26T12:00:00\.000Z">3 days ago<\/span>/);
+  assert.match(index, /data-tally="graduated" hidden/);
 
   const page = fs.readFileSync(path.join(out, 'fresh', 'index.html'), 'utf8');
   assert.match(page, /href="plan\.html"/);
