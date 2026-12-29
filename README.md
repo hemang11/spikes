@@ -14,6 +14,8 @@ spikes/
 ├── AGENTS.md            # rules and templates
 ├── ORPHANS.md           # registry of shelved and graduated spikes
 ├── _status/             # status site generator
+├── package.json         # root `npm run build` for hosted builds
+├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI for the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
@@ -58,22 +60,23 @@ Then open `_status/dist/index.html`. The build fails if a spike folder has no
 
 ## CI and deployment
 
-`.github/workflows/status-site.yml`:
+The site is hosted on Cloudflare Pages (project `spikes`). The Pages project
+is connected to this repo and builds on every push to `live`:
 
-- **Pull request into `live`:** run tests and build the site.
-- **Push to `live`** (a merged pull request): test, build, then deploy to
-  Cloudflare Pages.
-- **Daily schedule:** rebuild and deploy, so idle and presumed-orphan statuses
-  advance without a push.
+- Build command: `npm run build` (root `package.json`: installs, tests, and
+  builds into `_status/dist`)
+- Build output directory: `_status/dist` (set in `wrangler.jsonc`)
+- Production branch: `live`
 
-One-time setup:
+A failing test fails the build, so nothing is deployed.
 
-1. Create a Cloudflare Pages project (direct upload, no Git connection).
-2. In the GitHub repo, add secrets `CLOUDFLARE_API_TOKEN` (permission:
-   Account, Cloudflare Pages, Edit) and `CLOUDFLARE_ACCOUNT_ID`.
-3. Add repository variable `CLOUDFLARE_PAGES_PROJECT` with the Pages project
-   name.
-4. Protect `live` (the default branch; scheduled runs only fire from the default
-   branch): require a pull request and the `test` status check.
+GitHub Actions (`.github/workflows/status-site.yml`) runs the tests and a build
+on every pull request into `live` and every push to `live`.
+
+Optional: to also get a daily rebuild (so "12 days ago" and idle/orphan
+statuses advance without a push), add repo secrets `CLOUDFLARE_API_TOKEN`
+(permission: Account, Cloudflare Pages, Edit) and `CLOUDFLARE_ACCOUNT_ID`. The workflow's
+deploy job then deploys on push and once a day. With the secrets set,
+pause Cloudflare's own Git deployments so each push deploys only once.
 
 The deployed site is public unless Cloudflare Access is put in front of it.

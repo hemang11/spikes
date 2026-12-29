@@ -79,6 +79,8 @@ spikes/
 ├── AGENTS.md            # this file: rules and templates (source of truth)
 ├── ORPHANS.md           # registry of shelved and graduated spikes
 ├── _status/             # status site generator (not a spike)
+├── package.json         # root `npm run build`, delegates to _status/
+├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI: test, build, deploy the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
@@ -185,9 +187,10 @@ graduates.
 ## Status site
 
 `_status/build.mjs` generates a static site: an index of every spike with its
-status, plus one page per spike. CI (`.github/workflows/status-site.yml`) tests
-and builds on every pull request into `live`, and deploys to Cloudflare Pages
-on every push to `live` and once a day.
+status, plus one page per spike. It is hosted on Cloudflare Pages: `npm run build`
+at the root tests and builds it into `_status/dist`, which Pages publishes. Cloudflare deploys on every push to `live`. GitHub Actions
+(`.github/workflows/status-site.yml`) tests and builds every pull request into
+`live`.
 
 - A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`;
   `PLAN.md` and `report.html` are linked when they exist. Don't write a
