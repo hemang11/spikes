@@ -513,6 +513,7 @@ function layout({ title, rootPath, body, now }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${esc(title)}</title>
+<link rel="icon" type="image/svg+xml" href="${rootPath}favicon.svg">
 <link rel="stylesheet" href="${rootPath}style.css">
 </head>
 <body>
@@ -668,7 +669,7 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
   const here = path.dirname(fileURLToPath(import.meta.url));
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  fs.copyFileSync(path.join(here, 'style.css'), path.join(out, 'style.css'));
+  for (const asset of ['style.css', 'favicon.svg']) fs.copyFileSync(path.join(here, asset), path.join(out, asset));
   fs.writeFileSync(path.join(out, 'index.html'), renderIndex(result.spikes, options));
   fs.writeFileSync(
     path.join(out, 'status.json'),
