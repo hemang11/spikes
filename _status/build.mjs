@@ -228,6 +228,7 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       status: deriveStatus({ registryState: entry?.state, lastActivity, now }),
       started: started ? isoDate(started) : null,
       lastActivity: isoDate(lastActivity),
+      lastActivityAt: lastActivity.toISOString(),
       lastActivitySource,
       daysSinceActivity: daysBetween(lastActivity, now),
       commits: commits.length,
@@ -311,6 +312,31 @@ function renderMarkdown(markdown, { spike, repoUrl, ref }) {
   return marked.parse(markdown);
 }
 
+// The build bakes in ages as of build time. This recomputes them from the
+// current time on page load, so the site stays correct between deploys.
+const LIVE_SCRIPT = `<script>
+(() => {
+  const DAY = 86400000;
+  const LABELS = ${JSON.stringify(STATUSES)};
+  const days = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / DAY));
+  const ago = (d) =>
+    d === 0 ? 'today' : d === 1 ? '1 day ago' : d < 60 ? d + ' days ago'
+    : d < 365 ? Math.floor(d / 30) + ' months ago' : (d / 365).toFixed(1) + ' years ago';
+  for (const el of document.querySelectorAll('[data-ago]')) el.textContent = ago(days(el.dataset.ago));
+  for (const el of document.querySelectorAll('.badge[data-last]')) {
+    const d = days(el.dataset.last);
+    const status = d > ${ORPHAN_DAYS} ? 'presumed-orphan' : d > ${IDLE_DAYS} ? 'idle' : 'active';
+    el.className = 'badge s-' + status;
+    el.lastChild.textContent = LABELS[status];
+  }
+  for (const el of document.querySelectorAll('[data-tally]')) {
+    const count = document.querySelectorAll('.spikes .badge.s-' + el.dataset.tally).length;
+    el.querySelector('b').textContent = count;
+    el.hidden = count === 0;
+  }
+})();
+</script>`;
+
 function layout({ title, rootPath, body, now }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -326,23 +352,30 @@ function layout({ title, rootPath, body, now }) {
 ${body}
 </main>
 <footer>
-<p>Generated ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without a commit and a
-<strong>presumed orphan</strong> after ${ORPHAN_DAYS}. <strong>Shelved</strong> and <strong>graduated</strong> are
-recorded by hand in <code>ORPHANS.md</code>.</p>
+<p>Built ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without a commit and a
+<strong>presumed orphan</strong> after ${ORPHAN_DAYS}, counted from today each time this page is opened.
+<strong>Shelved</strong> and <strong>graduated</strong> are recorded by hand in <code>ORPHANS.md</code>.</p>
 </footer>
+${LIVE_SCRIPT}
 </body>
 </html>
 `;
 }
 
-function badge(status) {
-  return `<span class="badge s-${status}"><span class="dot"></span>${esc(STATUSES[status])}</span>`;
+// Shelved and graduated are fixed. The rest carry the last-activity timestamp
+// so the browser can recompute the status when the page is opened.
+function badge(spike) {
+  const live = spike.registry ? '' : ` data-last="${spike.lastActivityAt}"`;
+  return `<span class="badge s-${spike.status}"${live}><span class="dot"></span>${esc(STATUSES[spike.status])}</span>`;
 }
 
+/** Returns HTML fragments (values here are dates and numbers, nothing to escape). */
 function metaItems(spike, minutes = spike.readMinutes) {
   const items = [];
   if (spike.started) items.push(`Started ${spike.started}`);
-  items.push(`Last worked on ${spike.lastActivity} (${ago(spike.daysSinceActivity)})`);
+  items.push(
+    `Last worked on ${spike.lastActivity} (<span data-ago="${spike.lastActivityAt}">${ago(spike.daysSinceActivity)}</span>)`,
+  );
   items.push(`${minutes} min read`);
   if (spike.openQuestions) items.push(`${spike.openQuestions} open question${spike.openQuestions === 1 ? '' : 's'}`);
   return items;
@@ -385,18 +418,20 @@ function docLinks(spike, { prefix, current, repoUrl, ref }) {
 function renderIndex(spikes, options) {
   const tally = Object.entries(STATUSES)
     .map(([status, label]) => [status, label, spikes.filter((spike) => spike.status === status).length])
-    .filter(([, , count]) => count)
-    .map(([status, label, count]) => `<li class="s-${status}"><span class="dot"></span><b>${count}</b> ${esc(label)}</li>`)
+    .map(
+      ([status, label, count]) =>
+        `<li class="s-${status}" data-tally="${status}"${count ? '' : ' hidden'}><span class="dot"></span><b>${count}</b> ${esc(label)}</li>`,
+    )
     .join('');
 
   const rows = spikes
     .map(
       (spike) => `<li class="spike">
-<div class="spike-head"><h2><a href="${spike.name}/index.html">${esc(spike.name)}</a></h2>${badge(spike.status)}</div>
+<div class="spike-head"><h2><a href="${spike.name}/index.html">${esc(spike.name)}</a></h2>${badge(spike)}</div>
 ${spike.summary ? `<p class="summary">${esc(spike.summary)}</p>` : ''}
 ${registryNote(spike)}
 <ul class="meta">${metaItems(spike)
-        .map((item) => `<li>${esc(item)}</li>`)
+        .map((item) => `<li>${item}</li>`)
         .join('')}</ul>
 ${docLinks(spike, { ...options, prefix: `${spike.name}/` })}
 </li>`,
@@ -418,9 +453,9 @@ function renderSpikePage(spike, current, options) {
   const meta = metaItems(spike, readMinutes(source));
   const body = `<nav class="crumbs"><a href="../index.html">All spikes</a></nav>
 <header class="top">
-<div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike.status)}</div>
+<div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
 ${registryNote(spike)}
-<ul class="meta">${meta.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+<ul class="meta">${meta.map((item) => `<li>${item}</li>`).join('')}</ul>
 ${docLinks(spike, { ...options, prefix: './', current })}
 </header>
 <article class="doc">

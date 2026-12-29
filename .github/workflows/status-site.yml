@@ -2,14 +2,11 @@ name: status-site
 
 # Pull requests into live: test and build only.
 # Pushes (merges) to live: test, build, and deploy if Cloudflare secrets are set.
-# Daily schedule: same, so "idle" and "presumed orphan" advance without a push.
 on:
   pull_request:
     branches: [live]
   push:
     branches: [live]
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:

@@ -73,10 +73,8 @@ A failing test fails the build, so nothing is deployed.
 GitHub Actions (`.github/workflows/status-site.yml`) runs the tests and a build
 on every pull request into `live` and every push to `live`.
 
-Optional: to also get a daily rebuild (so "12 days ago" and idle/orphan
-statuses advance without a push), add repo secrets `CLOUDFLARE_API_TOKEN`
-(permission: Account, Cloudflare Pages, Edit) and `CLOUDFLARE_ACCOUNT_ID`. The workflow's
-deploy job then deploys on push and once a day. With the secrets set,
-pause Cloudflare's own Git deployments so each push deploys only once.
+"N days ago" and the active / idle / presumed-orphan status are recomputed in
+the browser from each spike's last-commit time whenever a page is opened, so
+the site stays correct between deploys.
 
 The deployed site is public unless Cloudflare Access is put in front of it.
