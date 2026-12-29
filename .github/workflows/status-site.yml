@@ -1,8 +1,8 @@
 name: status-site
 
 # Pull requests into live: test and build only.
-# Pushes (merges) to live: test, build, then deploy to Cloudflare Pages.
-# Daily schedule: rebuild so "idle" and "presumed orphan" advance without a push.
+# Pushes (merges) to live: test, build, and deploy if Cloudflare secrets are set.
+# Daily schedule: same, so "idle" and "presumed orphan" advance without a push.
 on:
   pull_request:
     branches: [live]
@@ -38,26 +38,31 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: _status/dist
-          if-no-files-found: error
-          retention-days: 7
 
+  # Runs only when Cloudflare secrets are set. Without them, Cloudflare's own
+  # Pages Git build (connected to this repo) is the deployer.
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/live'
     runs-on: ubuntu-latest
     environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
         with:
-          name: site
-          path: site
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 22
+      - run: npm run build
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      # Project name and output directory come from wrangler.jsonc at the root.
       - uses: cloudflare/wrangler-action@v3
+        if: env.CLOUDFLARE_API_TOKEN != ''
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # --branch=main is the Pages project production branch, not a git branch.
-          command: pages deploy site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
+          command: pages deploy --branch=live

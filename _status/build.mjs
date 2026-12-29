@@ -464,14 +464,31 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
   return result;
 }
 
+/**
+ * Hosted builders often clone with depth 1, which would make every spike look
+ * like it was last worked on at the newest commit. Fetch the rest if we can.
+ */
+function unshallow(root) {
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  try {
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'true') return;
+    git('fetch', '--unshallow', '--quiet');
+  } catch {
+    console.warn('warning: shallow git clone could not be deepened; "last worked on" dates may be wrong');
+  }
+}
+
 function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
   const { GITHUB_ACTIONS, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_SHA } = process.env;
 
+  const root = path.resolve(option('--root') ?? path.join(here, '..'));
+  unshallow(root);
+
   const result = build({
-    root: path.resolve(option('--root') ?? path.join(here, '..')),
+    root,
     out: path.resolve(option('--out') ?? path.join(here, 'dist')),
     now: option('--now') ? new Date(option('--now')) : new Date(),
     repoUrl: GITHUB_REPOSITORY ? `${GITHUB_SERVER_URL ?? 'https://github.com'}/${GITHUB_REPOSITORY}` : null,

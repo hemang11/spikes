@@ -1,0 +1,7 @@
+// Cloudflare Pages config for the status site. "name" is the Pages project.
+// Run `npm run build` at the repo root first; Pages then publishes _status/dist.
+{
+  "name": "spikes",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./_status/dist"
+}
