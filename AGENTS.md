@@ -188,9 +188,10 @@ graduates.
 
 `_status/build.mjs` generates a static site: an index of every spike with its
 status, plus one page per spike. It is hosted on Cloudflare Pages: `npm run build`
-at the root tests and builds it into `_status/dist`, which Pages publishes. Cloudflare deploys on every push to `live`. GitHub Actions
-(`.github/workflows/status-site.yml`) tests and builds every pull request into
-`live`.
+at the root tests and builds it into `_status/dist`, which Pages publishes.
+Cloudflare Pages (project `hemang-spikes`) deploys on every push to `live`.
+GitHub Actions (`.github/workflows/status-site.yml`) is CI only: it tests and
+builds every pull request into `live` and never deploys.
 
 - A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`;
   `PLAN.md` and `report.html` are linked when they exist. Don't write a
