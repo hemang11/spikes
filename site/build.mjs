@@ -10,6 +10,7 @@ import { Marked } from 'marked';
 
 export const IDLE_DAYS = 30;
 export const ORPHAN_DAYS = 365;
+export const PAGE_SIZE = 7;
 
 const DAY_MS = 86_400_000;
 const FIELD = /^- \*\*(.+?):\*\*\s*(.*)$/;
@@ -447,6 +448,60 @@ const LIVE_SCRIPT = `<script>
     el.querySelector('b').textContent = count;
     el.hidden = count === 0;
   }
+
+  // Index page: sorting and paging, both kept in the URL (?sort=modified&page=2).
+  const list = document.querySelector('.spikes');
+  if (list) {
+    const SIZE = ${PAGE_SIZE};
+    const ORDER = Object.keys(LABELS);
+    const rows = Array.from(list.children);
+    const pages = Math.ceil(rows.length / SIZE);
+    const sorter = document.querySelector('.sorter');
+    const select = sorter.querySelector('select');
+    const pager = document.querySelector('.pager');
+    const [prev, label, next] = pager.children;
+    const rank = (row) => ORDER.findIndex((status) => row.querySelector('.badge').classList.contains('s-' + status));
+    const newest = (key) => (a, b) => (b.dataset[key] || '').localeCompare(a.dataset[key] || '');
+    const SORTS = {
+      status: (a, b) => rank(a) - rank(b) || newest('modified')(a, b),
+      modified: newest('modified'),
+      created: newest('created'),
+    };
+    let page = 1;
+    const clamp = (value) => Math.min(pages, Math.max(1, value || 1));
+    const render = () => {
+      rows.sort(SORTS[select.value]).forEach((row, i) => {
+        list.appendChild(row);
+        row.hidden = Math.floor(i / SIZE) + 1 !== page;
+      });
+      label.textContent = 'Page ' + page + ' of ' + pages;
+      prev.disabled = page === 1;
+      next.disabled = page === pages;
+    };
+    const read = () => {
+      const params = new URLSearchParams(location.search);
+      select.value = SORTS[params.get('sort')] ? params.get('sort') : 'status';
+      page = clamp(Number(params.get('page')));
+      render();
+    };
+    const go = (target) => {
+      page = clamp(target);
+      const url = new URL(location.href);
+      if (select.value === 'status') url.searchParams.delete('sort');
+      else url.searchParams.set('sort', select.value);
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', page);
+      history.pushState(null, '', url);
+      render();
+    };
+    prev.addEventListener('click', () => { go(page - 1); scrollTo(0, 0); });
+    next.addEventListener('click', () => { go(page + 1); scrollTo(0, 0); });
+    select.addEventListener('change', () => go(1));
+    addEventListener('popstate', read);
+    sorter.hidden = rows.length < 2;
+    pager.hidden = pages < 2;
+    read();
+  }
 })();
 </script>`;
 
@@ -538,6 +593,21 @@ function docLinks(spike, options, { local, current = null }) {
   return `<ul class="docs">${links.join('')}</ul>`;
 }
 
+// Both controls are revealed by the page script: the sorter when there is more
+// than one spike, the pager when there are more than PAGE_SIZE. Without
+// JavaScript the whole list stays visible in build order (by status).
+const SORTER = `<div class="sorter" hidden>
+<label>Sort by <select>
+<option value="status">Status</option>
+<option value="modified">Last modified</option>
+<option value="created">Date created</option>
+</select></label>
+</div>`;
+
+const PAGER = `<nav class="pager" aria-label="Pages" hidden>
+<button type="button">Previous</button><span aria-live="polite"></span><button type="button">Next</button>
+</nav>`;
+
 function renderIndex(spikes, options) {
   const tally = Object.entries(STATUSES)
     .map(([status, label]) => [status, label, spikes.filter((spike) => spike.status === status).length])
@@ -549,7 +619,7 @@ function renderIndex(spikes, options) {
 
   const rows = spikes
     .map(
-      (spike) => `<li class="spike">
+      (spike) => `<li class="spike" data-created="${spike.started ?? ''}" data-modified="${spike.lastActivityAt}">
 <div class="spike-head"><h2><a href="${spike.name}/index.html">${esc(spike.name)}</a></h2>${badge(spike)}</div>
 ${spike.summary ? `<p class="summary">${esc(spike.summary)}</p>` : ''}
 ${registryNote(spike)}
@@ -563,10 +633,10 @@ ${docLinks(spike, options, { local: (to) => `${spike.name}/${outPath(to)}` })}
 
   const body = `<header class="top">
 <h1>Spikes</h1>
-<p class="lede">Every time-boxed exploration in this repo: what is being worked on, what went quiet, and what was shelved or graduated.</p>
+<p class="lede">Quick experiments and research notes. Most get shelved, a few graduate.</p>
 <ul class="tally">${tally}</ul>
 </header>
-${spikes.length ? `<ol class="spikes">\n${rows}\n</ol>` : '<p>No spikes yet.</p>'}`;
+${spikes.length ? `${SORTER}\n<ol class="spikes">\n${rows}\n</ol>\n${PAGER}` : '<p>No spikes yet.</p>'}`;
   return layout({ title: 'Spikes: status', rootPath: '', body, now: options.now });
 }
 
