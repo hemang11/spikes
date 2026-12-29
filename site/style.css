@@ -38,6 +38,11 @@
   display: none !important;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -67,6 +72,15 @@ h1 {
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1 a:hover {
+  color: var(--link);
 }
 
 .lede {
@@ -360,7 +374,10 @@ footer p {
 
 .sorter {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 8px;
   margin-top: 28px;
   color: var(--muted);
   font-size: 0.9rem;
@@ -370,12 +387,90 @@ footer p {
   margin-top: 10px;
 }
 
+.sorter button {
+  min-width: 9.5em;
+  cursor: pointer;
+}
+
+.sorter button:hover {
+  border-color: var(--link);
+}
+
 .sorter select {
   margin-left: 6px;
+}
+
+.sorter button,
+.sorter select {
   padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+/* Phones: tighter spacing, larger tap targets, no zoom-on-focus for the select. */
+@media (max-width: 600px) {
+  main,
+  footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  main {
+    padding-top: 28px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .spike {
+    padding: 16px;
+  }
+
+  .summary,
+  .note {
+    overflow-wrap: anywhere;
+  }
+
+  .docs a,
+  .docs span {
+    padding: 6px 12px;
+  }
+
+  .sorter {
+    justify-content: flex-start;
+  }
+
+  .sorter button,
+  .sorter select {
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
+
+  .pager {
+    justify-content: space-between;
+  }
+
+  .pager button {
+    padding: 9px 16px;
+  }
+
+  .doc h1 {
+    font-size: 1.4rem;
+  }
+
+  .doc h2 {
+    font-size: 1.15rem;
+  }
+
+  .doc pre {
+    margin-left: -16px;
+    margin-right: -16px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
 }
