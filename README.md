@@ -52,7 +52,7 @@ linked folders point at the repository.
 | --- | --- |
 | Active | Last commit touching the folder is 30 days old or less |
 | Idle | No commit for more than 30 days |
-| Presumed orphan | No commit for more than 365 days (a label only, nothing is written to `ORPHANS.md`) |
+| Dormant | No commit for more than 365 days. Not shelved yet: shelving is a manual entry in `ORPHANS.md` |
 | Shelved | Has an entry in `ORPHANS.md` |
 | Graduated | Has a `(graduated)` entry in `ORPHANS.md` |
 

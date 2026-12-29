@@ -101,7 +101,7 @@ h1 a:hover {
 /* Status colour is always paired with a text label. */
 .s-active { --status: var(--active); }
 .s-idle { --status: var(--idle); }
-.s-presumed-orphan { --status: var(--orphan); }
+.s-dormant { --status: var(--orphan); }
 .s-graduated { --status: var(--graduated); }
 .s-shelved { --status: var(--shelved); }
 

@@ -71,7 +71,7 @@ test('deriveStatus: thresholds are 30 and 365 days, registry wins', () => {
   assert.equal(status(30), 'active');
   assert.equal(status(31), 'idle');
   assert.equal(status(365), 'idle');
-  assert.equal(status(366), 'presumed-orphan');
+  assert.equal(status(366), 'dormant');
   assert.equal(status(2, 'shelved'), 'shelved');
   assert.equal(status(900, 'graduated'), 'graduated');
 });
@@ -148,7 +148,7 @@ test('build writes a page per spike and every local link on the index resolves',
     [
       ['fresh', 'active'],
       ['quiet', 'idle'],
-      ['ancient', 'presumed-orphan'],
+      ['ancient', 'dormant'],
       ['dropped', 'shelved'],
     ],
   );

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 
 export const IDLE_DAYS = 30;
-export const ORPHAN_DAYS = 365;
+export const DORMANT_DAYS = 365;
 export const PAGE_SIZE = 7;
 
 const DAY_MS = 86_400_000;
@@ -22,7 +22,7 @@ const MAX_DOC_LINKS = 8;
 export const STATUSES = {
   active: 'Active',
   idle: 'Idle',
-  'presumed-orphan': 'Presumed orphan',
+  dormant: 'Dormant',
   graduated: 'Graduated',
   shelved: 'Shelved',
 };
@@ -124,7 +124,7 @@ function parseDate(value) {
 export function deriveStatus({ registryState, lastActivity, now }) {
   if (registryState) return registryState;
   const days = daysBetween(lastActivity, now);
-  if (days > ORPHAN_DAYS) return 'presumed-orphan';
+  if (days > DORMANT_DAYS) return 'dormant';
   if (days > IDLE_DAYS) return 'idle';
   return 'active';
 }
@@ -489,7 +489,7 @@ const LIVE_SCRIPT = `<script>
   for (const el of document.querySelectorAll('[data-ago]')) el.textContent = ago(days(el.dataset.ago));
   for (const el of document.querySelectorAll('.badge[data-last]')) {
     const d = days(el.dataset.last);
-    const status = d > ${ORPHAN_DAYS} ? 'presumed-orphan' : d > ${IDLE_DAYS} ? 'idle' : 'active';
+    const status = d > ${DORMANT_DAYS} ? 'dormant' : d > ${IDLE_DAYS} ? 'idle' : 'active';
     el.className = 'badge s-' + status;
     el.lastChild.textContent = LABELS[status];
   }
@@ -596,7 +596,7 @@ ${body}
 </main>
 <footer>
 <p>Built ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without a commit and a
-<strong>presumed orphan</strong> after ${ORPHAN_DAYS}, counted from today each time this page is opened.
+<strong>dormant</strong> after ${DORMANT_DAYS}, counted from today each time this page is opened.
 <strong>Shelved</strong> and <strong>graduated</strong> are recorded by hand in <code>ORPHANS.md</code>.</p>
 </footer>
 ${LIVE_SCRIPT}
@@ -627,7 +627,7 @@ function metaItems(spike, minutes = spike.readMinutes) {
 function registryNote(spike) {
   const fields = spike.registry;
   if (!fields) {
-    return spike.status === 'presumed-orphan'
+    return spike.status === 'dormant'
       ? `<p class="note">No commits for over a year. Shelve it in <code>ORPHANS.md</code> or pick it back up.</p>`
       : '';
   }

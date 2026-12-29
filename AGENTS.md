@@ -230,9 +230,9 @@ builds every pull request into `live` and never deploys.
   - **Shelved / Graduated:** the spike has an entry in `ORPHANS.md`.
   - **Active:** last commit touching the folder is 30 days old or less.
   - **Idle:** no commit for more than 30 days.
-  - **Presumed orphan:** no commit for more than 365 days. This is a label on
-    the site only. Nothing writes to `ORPHANS.md` automatically; shelving
-    still needs the human's call and a reason.
+  - **Dormant:** no commit for more than 365 days. This is a label on the
+    site only. Nothing writes to `ORPHANS.md` automatically; shelving still
+    needs the human's call and a reason.
 - Run locally: `cd site && npm ci && npm test && npm run build`, then open
   `site/dist/index.html`.
 
