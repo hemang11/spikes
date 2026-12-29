@@ -13,7 +13,7 @@ A spike is a folder here where you:
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
 No build setup or CI per spike (the only tooling here is the status site in
-`_status/`, see below). A spike can be one `.md` file or a messy prototype. Both
+`site/`, see below). A spike can be one `.md` file or a messy prototype. Both
 are fine. The only fixed structure is the folder layout and the document
 templates below, so every spike looks the same and agents never have to guess.
 
@@ -68,8 +68,9 @@ re-research something you already shelved.
 
 - Folder name: lowercase-kebab-case, short (`temple-streaming/`)
 - Don't add shared build tooling at this root — each spike is self-contained.
-  The one exception is `_status/` (the status site generator).
-- Folders starting with `_` or `.` are tooling, not spikes.
+  The one exception is `site/` (the status site generator).
+- `site/` and folders starting with `_` or `.` are tooling, not spikes. Don't
+  name a spike `site`.
 - Nothing here is production code. Assume everything may be abandoned.
 
 ### Folder layout
@@ -78,20 +79,27 @@ re-research something you already shelved.
 spikes/
 ├── AGENTS.md            # this file: rules and templates (source of truth)
 ├── ORPHANS.md           # registry of shelved and graduated spikes
-├── _status/             # status site generator (not a spike)
-├── package.json         # root `npm run build`, delegates to _status/
+├── site/                # status site generator (not a spike)
+├── package.json         # root `npm run build`, delegates to site/
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI: test, build, deploy the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
-    ├── PLAN.md          # when deciding: pre-implementation memo
-    ├── report.html      # optional: shareable rendering of the findings
-    ├── research/        # optional: raw notes, saved sources, benchmark data
-    └── prototype/       # optional: throwaway code
+    └── ...              # anything else, as long as SPIKE.md links to it
 ```
 
-Nothing else at the spike root. Extra material goes in `research/` or
-`prototype/`.
+`SPIKE.md` is the only required file. Everything else in a spike folder must
+be reachable from it through a relative markdown link, for example
+`[Plan](PLAN.md)` or `[Prototype](prototype/)`. A file or folder at the spike
+root that nothing links to is flagged by the status site build.
+
+Usual names, when a spike has them:
+
+- `PLAN.md`: the pre-implementation memo, written when deciding
+- `report.html`: the shareable rendering of the findings. The status site
+  shows it as the spike's highlighted "Report" entry.
+- `research/`: raw notes, saved sources, benchmark data
+- `prototype/`: throwaway code
 
 ### SPIKE.md template
 
@@ -135,12 +143,21 @@ Decisions the human needs to make, numbered.
 
 - [Title](URL) — one per line
 - Background knowledge (not verified this session): <list what was used>
+
+## Related files
+
+- [Plan](PLAN.md)
+- [Report](report.html)
+- [Prototype](prototype/)
 ```
 
 Rules:
 
 - Keep these headings and this order. Add `###` subsections inside
   **Findings** freely; don't add new `##` sections.
+- **Related files** lists whatever else is in the folder, one relative link
+  per line. Leave the section out when the spike is only `SPIKE.md`. Files
+  already linked from the body don't need repeating.
 - Update **Last updated** every time the file changes.
 - **Status** must match `ORPHANS.md` (`shelved` and `graduated` entries live
   there).
@@ -186,17 +203,21 @@ graduates.
 
 ## Status site
 
-`_status/build.mjs` generates a static site: an index of every spike with its
+`site/build.mjs` generates a static site: an index of every spike with its
 status, plus one page per spike. It is hosted on Cloudflare Pages: `npm run build`
-at the root tests and builds it into `_status/dist`, which Pages publishes. Cloudflare deploys on every push to `live`. GitHub Actions
-(`.github/workflows/status-site.yml`) tests and builds every pull request into
-`live`.
+at the root tests and builds it into `site/dist`, which Pages publishes.
+Cloudflare Pages (project `hemang-spikes`) deploys on every push to `live`.
+GitHub Actions (`.github/workflows/status-site.yml`) is CI only: it tests and
+builds every pull request into `live` and never deploys.
 
-- A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`;
-  `PLAN.md` and `report.html` are linked when they exist. Don't write a
-  separate `REPORT.md`.
-- A folder without `SPIKE.md` fails the build. Missing header fields and stray
-  files at a spike root are warnings.
+- A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`.
+- Relative links in `SPIKE.md` decide what else is published: linked markdown
+  becomes a page (and its own links are followed), linked HTML and images are
+  copied, linked folders and other files point at the repository.
+- `report.html` is special: when linked, it is the highlighted "Report" entry
+  on the spike's card. Don't write a separate `REPORT.md`.
+- A folder without `SPIKE.md` fails the build. Missing header fields, broken
+  links, and files nothing links to are warnings.
 - Status shown on the site:
   - **Shelved / Graduated:** the spike has an entry in `ORPHANS.md`.
   - **Active:** last commit touching the folder is 30 days old or less.
@@ -204,8 +225,8 @@ at the root tests and builds it into `_status/dist`, which Pages publishes. Clou
   - **Presumed orphan:** no commit for more than 365 days. This is a label on
     the site only. Nothing writes to `ORPHANS.md` automatically; shelving
     still needs the human's call and a reason.
-- Run locally: `cd _status && npm ci && npm test && npm run build`, then open
-  `_status/dist/index.html`.
+- Run locally: `cd site && npm ci && npm test && npm run build`, then open
+  `site/dist/index.html`.
 
 ## For agents
 
@@ -228,6 +249,8 @@ at the root tests and builds it into `_status/dist`, which Pages publishes. Clou
   recommendation.
 - When a decision is made: write `PLAN.md` from the template in the spike
   folder.
+- Whenever you add a file or folder to a spike, link it from `SPIKE.md`
+  (in the body or under **Related files**).
 
 ### Who marks orphans
 

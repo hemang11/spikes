@@ -13,17 +13,18 @@ The rules, folder layout, and document templates live in
 spikes/
 ├── AGENTS.md            # rules and templates
 ├── ORPHANS.md           # registry of shelved and graduated spikes
-├── _status/             # status site generator
+├── site/                # status site generator
 ├── package.json         # root `npm run build` for hosted builds
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI for the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
-    ├── PLAN.md          # when deciding: pre-implementation memo
-    ├── report.html      # optional: shareable rendering of the findings
-    ├── research/        # optional: raw notes, sources, data
-    └── prototype/       # optional: throwaway code
+    └── ...              # anything else, as long as SPIKE.md links to it
 ```
+
+`SPIKE.md` is the only required file. Other material (usually `PLAN.md`,
+`report.html`, `research/`, `prototype/`) must be linked from it with a
+relative markdown link.
 
 ## Starting a spike
 
@@ -35,8 +36,10 @@ spikes/
 ## Status site
 
 A static site lists every spike with its status, when it was last worked on,
-and links to its notes, plan, and report. Spikes need nothing extra to appear:
-each page is rendered from `SPIKE.md`.
+and links to its notes and whatever those notes link to. Spikes need nothing
+extra to appear: each page is rendered from `SPIKE.md`. Linked markdown becomes
+a page, a linked `report.html` becomes the highlighted "Report" entry, and
+linked folders point at the repository.
 
 | Status | Meaning |
 | --- | --- |
@@ -49,29 +52,32 @@ each page is rendered from `SPIKE.md`.
 Build it locally (Node 22 or newer):
 
 ```sh
-cd _status
+cd site
 npm ci
 npm test
-npm run build      # writes _status/dist/
+npm run build      # writes site/dist/
 ```
 
-Then open `_status/dist/index.html`. The build fails if a spike folder has no
-`SPIKE.md`, and warns about missing header fields or stray files.
+Then open `site/dist/index.html`. The build fails if a spike folder has no
+`SPIKE.md`, and warns about missing header fields, broken links, and files
+that nothing links to.
 
 ## CI and deployment
 
-The site is hosted on Cloudflare Pages (project `spikes`). The Pages project
-is connected to this repo and builds on every push to `live`:
+**CI (GitHub Actions).** `.github/workflows/status-site.yml` runs on every pull
+request into `live`: install, tests, build. It does not deploy.
+
+**Deployment (Cloudflare Pages).** The Pages project `hemang-spikes` is
+connected to this repo. Every push to `live` (a merged pull request) triggers a
+production build and deploy on Cloudflare:
 
 - Build command: `npm run build` (root `package.json`: installs, tests, and
-  builds into `_status/dist`)
-- Build output directory: `_status/dist` (set in `wrangler.jsonc`)
+  builds into `site/dist`)
+- Build output directory: `site/dist` (set in `wrangler.jsonc`)
 - Production branch: `live`
 
-A failing test fails the build, so nothing is deployed.
-
-GitHub Actions (`.github/workflows/status-site.yml`) runs the tests and a build
-on every pull request into `live` and every push to `live`.
+A failing test fails the Cloudflare build too, so nothing is deployed and the
+previous version stays up.
 
 "N days ago" and the active / idle / presumed-orphan status are recomputed in
 the browser from each spike's last-commit time whenever a page is opened, so

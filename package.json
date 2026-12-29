@@ -1,8 +1,8 @@
 {
   "name": "spikes",
   "private": true,
-  "description": "Entry point for hosted builds: delegates to the status site in _status/",
+  "description": "Entry point for hosted builds: delegates to the status site in site/",
   "scripts": {
-    "build": "cd _status && npm ci && npm test && npm run build"
+    "build": "cd site && npm ci && npm test && npm run build"
   }
 }

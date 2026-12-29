@@ -94,16 +94,29 @@ test('readMinutes counts prose at 220 words per minute and skips code', () => {
 test('build writes a page per spike and every local link on the index resolves', () => {
   const root = fixture({
     'ORPHANS.md': '# Orphans\n\n## dropped\n\n- **Shelved:** 2026-06-01\n- **Why:** Not worth it\n',
-    'fresh/SPIKE.md': SPIKE('fresh', '\nSee [the plan](PLAN.md) and [data](research/data.csv).\n'),
-    'fresh/PLAN.md': '# fresh: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo.\n',
+    'fresh/SPIKE.md': SPIKE(
+      'fresh',
+      [
+        '',
+        'See [the plan](PLAN.md), [data](research/data.csv) and ![chart](research/chart.png).',
+        '',
+        '- [Throwaway code](prototype/)',
+        '- [the shareable write-up](report.html)',
+        '',
+      ].join('\n'),
+    ),
+    'fresh/PLAN.md': '# fresh: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo. See [deep dive](research/deep.md).\n',
+    'fresh/research/deep.md': '# Deep dive\n\nBack to [notes](../SPIKE.md#idea) and [plan](../PLAN.md).\n',
+    'fresh/research/data.csv': 'a,b\n',
+    'fresh/research/chart.png': 'png',
     'fresh/report.html': '<!DOCTYPE html><title>report</title>',
     'fresh/prototype/main.py': 'print(1)\n',
     'quiet/SPIKE.md': SPIKE('quiet'),
     'ancient/SPIKE.md': SPIKE('ancient'),
     'dropped/SPIKE.md': SPIKE('dropped').replace('active', 'shelved'),
-    '_status/ignored.txt': 'tooling folders are not spikes',
+    'site/ignored.txt': 'tooling folders are not spikes',
   });
-  const out = path.join(root, '_status', 'dist');
+  const out = path.join(root, 'site', 'dist');
   const ages = { fresh: [3, 20], quiet: [100], ancient: [400], dropped: [5] };
   const result = build({
     root,
@@ -134,7 +147,13 @@ test('build writes a page per spike and every local link on the index resolves',
   const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   const hrefs = [...index.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   const local = hrefs.filter((href) => !/^https?:/.test(href));
-  assert.ok(local.includes('fresh/plan.html') && local.includes('fresh/report.html'));
+  assert.ok(local.includes('fresh/PLAN.html') && local.includes('fresh/report.html'));
+  // The report is the highlighted entry, labelled "Report" whatever the link text says.
+  assert.match(index, /<a class="primary" href="fresh\/report\.html">Report<\/a>/);
+  assert.equal((index.match(/class="primary"/g) ?? []).length, 1);
+  // Folders point at the repository; inline images get no entry of their own.
+  assert.match(index, /href="https:\/\/example\.test\/me\/spikes\/tree\/abc123\/fresh\/prototype">Throwaway code</);
+  assert.doesNotMatch(index, />chart</);
   for (const href of local) {
     const target = path.join(out, href.endsWith('/') ? `${href}index.html` : href);
     assert.ok(fs.existsSync(target), `broken link on index: ${href}`);
@@ -143,11 +162,21 @@ test('build writes a page per spike and every local link on the index resolves',
   // Live spikes carry a timestamp for the browser to recompute from; shelved ones do not.
   assert.equal((index.match(/class="badge s-[a-z-]+" data-last="/g) ?? []).length, 3);
   assert.match(index, /class="badge s-shelved"><span/);
-  assert.match(index, /<span data-ago="2026-12-26T12:00:00\.000Z">3 days ago<\/span>/);
+  assert.match(index, /Last worked on <span data-ago="2026-12-26T12:00:00\.000Z" title="2026-12-26">3 days ago<\/span><\/li>/);
   assert.match(index, /data-tally="graduated" hidden/);
 
   const page = fs.readFileSync(path.join(out, 'fresh', 'index.html'), 'utf8');
-  assert.match(page, /href="plan\.html"/);
+  assert.match(page, /href="PLAN\.html"/);
+  assert.match(page, /<img src="research\/chart\.png"/);
+  assert.ok(fs.existsSync(path.join(out, 'fresh', 'research', 'chart.png')));
+
+  // Markdown reached only through PLAN.md is rendered too, with links relative to its own folder.
+  const deep = fs.readFileSync(path.join(out, 'fresh', 'research', 'deep.html'), 'utf8');
+  assert.match(deep, /href="\.\.\/index\.html#idea"/);
+  assert.match(deep, /href="\.\.\/PLAN\.html"/);
+  assert.match(deep, /href="\.\.\/\.\.\/style\.css"/);
+  assert.match(deep, /href="\.\.\/\.\.\/index\.html">All spikes/);
+  assert.equal(fresh.refs.find((ref) => ref.path === 'research/deep.md').direct, false);
   assert.match(page, /min read/);
   assert.doesNotMatch(page, /\d commits?<|<strong>Started:/);
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
@@ -155,12 +184,13 @@ test('build writes a page per spike and every local link on the index resolves',
 
   const status = JSON.parse(fs.readFileSync(path.join(out, 'status.json'), 'utf8'));
   assert.equal(status.spikes.length, 4);
-  assert.equal(status.spikes[0].spikeText, undefined);
+  assert.equal(status.spikes[0].docs, undefined);
+  assert.equal(status.spikes[0].hasReport, true);
 });
 
 test('a folder without SPIKE.md is an error and nothing is written', () => {
   const root = fixture({ 'broken/notes.txt': 'no spike file', 'fine/SPIKE.md': SPIKE('fine') });
-  const out = path.join(root, '_status', 'dist');
+  const out = path.join(root, 'site', 'dist');
   const result = build({ root, out, now: NOW, git: () => [] });
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /broken\/: missing SPIKE\.md/);
@@ -177,4 +207,23 @@ test('without git history the SPIKE.md header date is used, and layout drift is 
   assert.equal(result.spikes[0].lastActivitySource, 'header');
   assert.equal(result.spikes[0].status, 'idle');
   assert.equal(result.warnings.length, 2);
+});
+
+test('files nobody links, broken links and links out of the folder are warned', () => {
+  const root = fixture({
+    'messy/SPIKE.md': SPIKE('messy', '\n[gone](missing.md) [up](../other/SPIKE.md) [ok](notes.md)\n'),
+    'messy/notes.md': '# notes\n',
+    'messy/PLAN.md': '# messy: plan\n',
+    'messy/prototype/run.sh': 'true\n',
+  });
+  const result = build({ root, out: path.join(root, 'out'), now: NOW, git: () => [] });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings.sort(), [
+    'messy/PLAN.md: not linked from SPIKE.md (link it, or remove it)',
+    'messy/SPIKE.md: broken link "missing.md"',
+    'messy/SPIKE.md: link "../other/SPIKE.md" points outside the spike folder',
+    'messy/prototype: not linked from SPIKE.md (link it, or remove it)',
+  ]);
+  assert.equal(result.spikes[0].planDecision, null);
+  assert.equal(result.spikes[0].hasReport, false);
 });
