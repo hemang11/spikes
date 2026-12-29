@@ -64,23 +64,10 @@ that nothing links to.
 
 ## CI and deployment
 
-**CI (GitHub Actions).** `.github/workflows/status-site.yml` runs on every pull
-request into `live`: install, tests, build. It does not deploy.
+- **CI:** GitHub Actions tests and builds every pull request into `live`.
+- **Deploy:** Cloudflare Pages (project `hemang-spikes`) runs `npm run build`
+  on every push to `live` and publishes `site/dist`. A failing test stops the
+  deploy; the previous version stays up.
 
-**Deployment (Cloudflare Pages).** The Pages project `hemang-spikes` is
-connected to this repo. Every push to `live` (a merged pull request) triggers a
-production build and deploy on Cloudflare:
-
-- Build command: `npm run build` (root `package.json`: installs, tests, and
-  builds into `site/dist`)
-- Build output directory: `site/dist` (set in `wrangler.jsonc`)
-- Production branch: `live`
-
-A failing test fails the Cloudflare build too, so nothing is deployed and the
-previous version stays up.
-
-"N days ago" and the active / idle / presumed-orphan status are recomputed in
-the browser from each spike's last-commit time whenever a page is opened, so
-the site stays correct between deploys.
-
-The deployed site is public unless Cloudflare Access is put in front of it.
+Ages and statuses are recomputed in the browser, so the site stays correct
+between deploys. The site is public.
