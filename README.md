@@ -2,7 +2,11 @@
 
 A research playground. A spike is a quick, time-boxed exploration of one idea:
 research it, maybe prototype it, write down what was found, then decide to
-pursue or shelve it. Most spikes get shelved. That is the point.
+pursue or shelve it.
+
+The goal is to chase the ideas that seem worth chasing and build the ones that
+hold up. Most spikes end up shelved along the way. That is expected, not the
+aim.
 
 The rules, folder layout, and document templates live in
 [AGENTS.md](AGENTS.md). That file is the source of truth for humans and agents.

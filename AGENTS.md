@@ -28,8 +28,13 @@ idea → create folder in spikes/ → research / prototype
 - **Pursue:** the project graduates. From that point it gets its own repo,
   its own workflow, its own conventions. That workflow is custom per project
   and has **nothing to do with spikes**.
-- **Shelve:** ~95% of spikes never see the light of day. That's the point.
-  They are not deleted — they are tracked as **orphan projects**.
+- **Shelve:** most spikes end up here (roughly 95%). That is the normal
+  outcome, not the goal. They are not deleted — they are tracked as **orphan
+  projects**.
+
+The goal of a spike is to chase an idea that seems worth chasing and find out
+whether it should be built. Treat every spike as a candidate to pursue until
+the findings say otherwise; don't start from the assumption it will be shelved.
 
 ## Orphan projects
 
