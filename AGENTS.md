@@ -12,7 +12,8 @@ A spike is a folder here where you:
    decision (findings, tradeoffs, chosen approach, go/no-go recommendation)
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
-No build setup, no CI. A spike can be one `.md` file or a messy prototype. Both
+No build setup or CI per spike (the only tooling here is the status site in
+`_status/`, see below). A spike can be one `.md` file or a messy prototype. Both
 are fine. The only fixed structure is the folder layout and the document
 templates below, so every spike looks the same and agents never have to guess.
 
@@ -66,7 +67,9 @@ re-research something you already shelved.
 ## Conventions
 
 - Folder name: lowercase-kebab-case, short (`temple-streaming/`)
-- Don't add shared build tooling at this root — each spike is self-contained
+- Don't add shared build tooling at this root — each spike is self-contained.
+  The one exception is `_status/` (the status site generator).
+- Folders starting with `_` or `.` are tooling, not spikes.
 - Nothing here is production code. Assume everything may be abandoned.
 
 ### Folder layout
@@ -75,6 +78,8 @@ re-research something you already shelved.
 spikes/
 ├── AGENTS.md            # this file: rules and templates (source of truth)
 ├── ORPHANS.md           # registry of shelved and graduated spikes
+├── _status/             # status site generator (not a spike)
+├── .github/workflows/   # CI: test, build, deploy the status site
 └── <spike-name>/
     ├── SPIKE.md         # required: research notes and findings
     ├── PLAN.md          # when deciding: pre-implementation memo
@@ -176,6 +181,28 @@ What must be true to start, and what would make us stop.
 
 This is the doc that gets converted to `IMPLEMENTATION.md` if the project
 graduates.
+
+## Status site
+
+`_status/build.mjs` generates a static site: an index of every spike with its
+status, plus one page per spike. CI (`.github/workflows/status-site.yml`) tests
+and builds on every pull request into `live`, and deploys to Cloudflare Pages
+on every push to `live` and once a day.
+
+- A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`;
+  `PLAN.md` and `report.html` are linked when they exist. Don't write a
+  separate `REPORT.md`.
+- A folder without `SPIKE.md` fails the build. Missing header fields and stray
+  files at a spike root are warnings.
+- Status shown on the site:
+  - **Shelved / Graduated:** the spike has an entry in `ORPHANS.md`.
+  - **Active:** last commit touching the folder is 30 days old or less.
+  - **Idle:** no commit for more than 30 days.
+  - **Presumed orphan:** no commit for more than 365 days. This is a label on
+    the site only. Nothing writes to `ORPHANS.md` automatically; shelving
+    still needs the human's call and a reason.
+- Run locally: `cd _status && npm ci && npm test && npm run build`, then open
+  `_status/dist/index.html`.
 
 ## For agents
 

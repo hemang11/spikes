@@ -1,0 +1,16 @@
+{
+  "name": "spikes-status",
+  "private": true,
+  "type": "module",
+  "description": "Static status site for the spikes repo",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
