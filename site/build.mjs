@@ -659,7 +659,7 @@ ${docLinks(spike, options, { local: (to) => `${spike.name}/${outPath(to)}` })}
 
   const body = `<header class="top">
 <h1><a href="index.html">Spikes</a></h1>
-<p class="lede">Ideas that sounded interesting or curious enough to chase. Each one is researched, prototyped, and built if it holds up.</p>
+<p class="lede">Things that seemed curious, on their way to getting built.</p>
 <ul class="tally">${tally}</ul>
 </header>
 ${spikes.length ? `${SORTER}\n<ol class="spikes">\n${rows}\n</ol>\n${PAGER}` : '<p>No spikes yet.</p>'}`;
