@@ -76,7 +76,7 @@ Tests sample some inputs. This covers the whole input space, which for two
 
 All results below are from the prototype, run on 2026-12-29 with Z3 5.5.0
 (Python package `z3-solver`) on Python 3.14.6. The prototype was a script at
-the time and is now the notebook `prototype/examples.ipynb`, which holds the
+the time and is now the notebook `research/prototype/examples.ipynb`, which holds the
 same cases with outputs saved in the file. Timings are single runs on one
 laptop and are indicative only. Counterexamples are not unique: a later run
 of the rewrite check returned x=1074069504 instead of the value below. Both
@@ -163,9 +163,9 @@ Not verified this session (assumptions from background knowledge):
 
 - Install: `pip install z3-solver` (Python). Other routes in the README:
   prebuilt binaries, NuGet, vcpkg, npm (WebAssembly), or building with CMake.
-- The prototype is a Jupyter notebook, `prototype/examples.ipynb`, that runs
+- The prototype is a Jupyter notebook, `research/prototype/examples.ipynb`, that runs
   only inside its own uv-managed virtualenv. Its setup cell stops if the
-  kernel is system Python. From `prototype/`, run `uv sync` to create
+  kernel is system Python. From `research/prototype/`, run `uv sync` to create
   `.venv/` from `uv.lock`, open the notebook, and select `.venv` as the
   kernel. Run the setup cell once; after that each of the seven cases is one
   cell that runs on its own, in any order.
@@ -216,7 +216,7 @@ Research more, but only against a concrete question.
 - [Z3 README (Z3Prover/z3)](https://github.com/Z3Prover/z3)
 - [Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)
 - [Alive2 README (AliveToolkit/alive2)](https://github.com/AliveToolkit/alive2)
-- Prototype run: `prototype/examples.ipynb` (originally a script), Z3 5.5.0, Python 3.14.6 and 3.13.5, 2026-12-29
+- Prototype run: `research/prototype/examples.ipynb` (originally a script), Z3 5.5.0, Python 3.14.6 and 3.13.5, 2026-12-29
 - Tried and failed: [AWS Zelkova blog post](https://aws.amazon.com/blogs/security/protect-sensitive-data-in-the-cloud-with-automated-reasoning-zelkova/) (article body did not load), [SAGE: Whitebox Fuzzing for Security Testing](https://queue.acm.org/detail.cfm?id=2094081) (HTTP 403)
 - Background knowledge (not verified this session): list of SMT theories;
   NP-hardness of the underlying problems; quantifiers as a cause of `unknown`;
@@ -225,4 +225,4 @@ Research more, but only against a concrete question.
 
 ## Related files
 
-- [Prototype: Z3 examples notebook](prototype/examples.ipynb)
+- [Prototype: Z3 examples notebook](research/prototype/examples.ipynb)

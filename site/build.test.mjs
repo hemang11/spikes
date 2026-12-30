@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { build, deriveStatus, normalizeRemote, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
+import { build, deriveStatus, stripRepeatedHeader, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
 
 const NOW = new Date('2026-12-29T12:00:00Z');
 const daysAgo = (days) => new Date(NOW.getTime() - days * 86_400_000);
@@ -91,28 +91,28 @@ test('readMinutes counts prose at 220 words per minute and skips code', () => {
   assert.equal(readMinutes(`intro\n\`\`\`\n${'code '.repeat(900)}\n\`\`\`\n`), 1);
 });
 
-test('build writes a page per spike and every local link on the index resolves', () => {
+test('build writes a page per spike and a browsable view of research/', () => {
   const root = fixture({
     'ORPHANS.md': '# Orphans\n\n## dropped\n\n- **Shelved:** 2026-06-01\n- **Why:** Not worth it\n',
     'fresh/SPIKE.md': SPIKE(
       'fresh',
-      [
-        '',
-        'See [the plan](PLAN.md), [data](research/data.csv) and ![chart](research/chart.png).',
-        '',
-        '- [Throwaway code](prototype/)',
-        '- [Worked examples](prototype/demo.ipynb)',
-        '- [the shareable write-up](report.html)',
-        '',
-      ].join('\n'),
+      '\nSee [the plan](research/PLAN.md), [data](research/data.csv), [all research](research/) and ![chart](research/chart.png).\n',
     ),
-    'fresh/PLAN.md': '# fresh: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo. See [deep dive](research/deep.md).\n',
-    'fresh/research/deep.md': '# Deep dive\n\nBack to [notes](../SPIKE.md#idea) and [plan](../PLAN.md).\n',
-    'fresh/research/data.csv': 'a,b\n',
+    'fresh/research/PLAN.md': '# fresh: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo. See [deep dive](deep.md).\n',
+    'fresh/research/report.html': '<!DOCTYPE html><title>report</title>',
+    'fresh/research/deep.md': '# Deep dive\n\nBack to [notes](../SPIKE.md#idea) and [plan](PLAN.md).\n',
+    'fresh/research/data.csv': 'a,b\n1,<2>\n',
     'fresh/research/chart.png': 'png',
-    'fresh/report.html': '<!DOCTYPE html><title>report</title>',
-    'fresh/prototype/main.py': 'print(1)\n',
-    'fresh/prototype/demo.ipynb': JSON.stringify({
+    'fresh/research/model.bin': Buffer.from([0, 1, 2, 3]),
+    'fresh/research/my notes/only one.md': '# Alone\n\nJust [data](../data.csv).\n',
+    'fresh/research/prototype/main.py': 'print(1 < 2)\n',
+    'fresh/research/prototype/.venv/bin/python': 'not published',
+    'fresh/research/prototype/__pycache__/main.pyc': 'not published',
+    'fresh/research/prototype/.env': 'SECRET=1',
+    'fresh/research/prototype/server.pem': 'not published',
+    'fresh/research/prototype/node_modules/x/index.js': 'not published',
+    'fresh/research/_private/draft.md': 'not published',
+    'fresh/research/prototype/demo.ipynb': JSON.stringify({
       cells: [
         { cell_type: 'markdown', source: ['## Setup\n', 'Some *prose*.'] },
         {
@@ -132,14 +132,7 @@ test('build writes a page per spike and every local link on the index resolves',
   });
   const out = path.join(root, 'site', 'dist');
   const ages = { fresh: [3, 20], quiet: [100], ancient: [400], dropped: [5] };
-  const result = build({
-    root,
-    out,
-    now: NOW,
-    repoUrl: 'https://example.test/me/spikes',
-    ref: 'abc123',
-    git: (_root, name) => ages[name].map(daysAgo),
-  });
+  const result = build({ root, out, now: NOW, git: (_root, name) => ages[name].map(daysAgo) });
 
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings, []);
@@ -157,24 +150,21 @@ test('build writes a page per spike and every local link on the index resolves',
   assert.equal(fresh.daysSinceActivity, 3);
   assert.equal(fresh.openQuestions, 2);
   assert.equal(fresh.planDecision, 'pursue');
+  assert.equal(fresh.files, 9);
 
-  const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const exists = (...parts) => fs.existsSync(path.join(out, ...parts));
+  const read = (...parts) => fs.readFileSync(path.join(out, ...parts), 'utf8');
+
+  // The index shows Notes and Research, and nothing else. No link leaves the site.
+  const index = read('index.html');
+  assert.match(index, /<ul class="docs"><li><a href="fresh\/index\.html">Notes<\/a><\/li><li><a href="fresh\/research\/index\.html">Research<\/a><\/li><\/ul>/);
+  assert.match(index, /<ul class="docs"><li><a href="quiet\/index\.html">Notes<\/a><\/li><\/ul>/);
   const hrefs = [...index.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  const local = hrefs.filter((href) => !/^https?:/.test(href));
-  assert.ok(local.includes('fresh/PLAN.html') && local.includes('fresh/report.html'));
-  // The report is the highlighted entry, labelled "Report" whatever the link text says.
-  assert.match(index, /<a class="primary" href="fresh\/report\.html">Report<\/a>/);
-  assert.equal((index.match(/class="primary"/g) ?? []).length, 1);
-  // Folders point at the repository; inline images get no entry of their own.
-  assert.match(index, /href="https:\/\/example\.test\/me\/spikes\/tree\/abc123\/fresh\/prototype">Throwaway code</);
-  assert.doesNotMatch(index, />chart</);
-  for (const href of local) {
-    const target = path.join(out, href.endsWith('/') ? `${href}index.html` : href);
-    assert.ok(fs.existsSync(target), `broken link on index: ${href}`);
-  }
+  assert.deepEqual(hrefs.filter((href) => /^https?:/.test(href)), []);
+  for (const href of hrefs) assert.ok(exists(href), `broken link on index: ${href}`);
   assert.match(index, /Not worth it/);
+  assert.match(index, /<li>Plan: pursue<\/li>/);
   assert.match(index, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/);
-  assert.ok(fs.existsSync(path.join(out, 'favicon.svg')));
   assert.match(index, /<nav class="pager" aria-label="Pages" hidden>/);
   assert.match(index, /<div class="sorter" hidden>/);
   assert.match(index, /<li class="spike" data-created="2026-01-10" data-modified="2026-12-26T12:00:00\.000Z">/);
@@ -184,36 +174,105 @@ test('build writes a page per spike and every local link on the index resolves',
   assert.match(index, /Last worked on <span data-ago="2026-12-26T12:00:00\.000Z" title="2026-12-26">3 days ago<\/span><\/li>/);
   assert.match(index, /data-tally="graduated" hidden/);
 
-  const page = fs.readFileSync(path.join(out, 'fresh', 'index.html'), 'utf8');
-  assert.match(page, /href="PLAN\.html"/);
+  // Links in SPIKE.md go to the rendered page, the folder view, or the file itself.
+  const page = read('fresh', 'index.html');
+  assert.match(page, /href="research\/PLAN\.md\.html"/);
+  assert.match(page, /href="research\/data\.csv\.html"/);
+  assert.match(page, /href="research\/index\.html">all research</);
   assert.match(page, /<img src="research\/chart\.png"/);
-  assert.ok(fs.existsSync(path.join(out, 'fresh', 'research', 'chart.png')));
-
-  // Markdown reached only through PLAN.md is rendered too, with links relative to its own folder.
-  const deep = fs.readFileSync(path.join(out, 'fresh', 'research', 'deep.html'), 'utf8');
-  assert.match(deep, /href="\.\.\/index\.html#idea"/);
-  assert.match(deep, /href="\.\.\/PLAN\.html"/);
-  assert.match(deep, /href="\.\.\/\.\.\/style\.css"/);
-  assert.match(deep, /href="\.\.\/\.\.\/index\.html">All spikes/);
-  assert.equal(fresh.refs.find((ref) => ref.path === 'research/deep.md').direct, false);
+  assert.match(page, /<span aria-current="page">Notes<\/span>/);
   assert.match(page, /min read/);
   assert.doesNotMatch(page, /\d commits?<|<strong>Started:/);
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
-  assert.match(page, /href="https:\/\/example\.test\/me\/spikes\/blob\/abc123\/fresh\/research\/data\.csv"/);
 
-  // A linked notebook becomes a page: prose rendered, code and saved outputs escaped.
-  assert.match(index, /href="fresh\/prototype\/demo\.html">Worked examples</);
-  const notebook = fs.readFileSync(path.join(out, 'fresh', 'prototype', 'demo.html'), 'utf8');
+  // The research view lists the files: report and plan first, then folders, then files. The report opens on click, never embedded.
+  // (Assertions on `research` are below.)
+  const research = read('fresh', 'research', 'index.html');
+  assert.match(research, /<span aria-current="page">Research<\/span>/);
+  assert.match(research, /<nav class="path" aria-label="Location"><span>research<\/span><\/nav>/);
+  assert.match(research, /<tr class="report"><td><a href="report\.html\.html">report\.html<\/a><\/td><td>Report<\/td>/);
+  assert.doesNotMatch(research, /<iframe|<section/);
+  const order = ['>report.html</a>', '>PLAN.md</a>', 'my%20notes/index.html', 'prototype/index.html', 'chart.png', 'deep.md'].map((part) => research.indexOf(part));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.ok(order[0] > 0);
+  // A web page opens under the site header and footer, with a way back, and no scrollbar of its own.
+  const framed = read('fresh', 'research', 'report.html.html');
+  assert.match(framed, /<body class="wide">/);
+  assert.match(framed, /href="\.\.\/\.\.\/index\.html">All spikes/);
+  assert.match(framed, /<a href="\.\.\/index\.html">Notes<\/a><\/li><li><a href="index\.html">Research<\/a>/);
+  assert.match(framed, /<a href="index\.html">research<\/a> \/ <span>report\.html<\/span>/);
+  assert.match(framed, /<iframe class="embed" src="report\.html" title="report\.html" scrolling="no"><\/iframe>/);
+  assert.match(framed, /<footer>/);
+  assert.match(read('fresh', 'research', 'report.html'), /^<!DOCTYPE html><title>report<\/title><script>.*spikeFrameHeight.*<\/script>$/);
+  assert.match(research, /<a href="prototype\/index\.html">prototype\/<\/a><\/td><td>Folder<\/td><td>2 items/);
+  assert.match(research, /<a href="deep\.md\.html">deep\.md<\/a><\/td><td>Markdown/);
+  assert.match(research, /<a href="data\.csv\.html">data\.csv<\/a><\/td><td>Text/);
+  assert.match(research, /<a href="chart\.png">chart\.png<\/a><\/td><td>Image/);
+  assert.match(research, /<a href="model\.bin">model\.bin<\/a><\/td><td>File<\/td><td>4 B/);
+  assert.doesNotMatch(research, /class="preview"|_private/);
+  assert.ok(exists('fresh', 'research', 'chart.png') && exists('fresh', 'research', 'model.bin'));
+
+  // Dependencies, caches, dotfiles, keys and underscore folders are never published.
+  const prototype = read('fresh', 'research', 'prototype', 'index.html');
+  assert.doesNotMatch(prototype, /venv|pycache|\.env|\.pem|node_modules/);
+  for (const hidden of ['.venv', '__pycache__', '.env', 'server.pem', 'node_modules']) {
+    assert.equal(exists('fresh', 'research', 'prototype', hidden), false, `${hidden} was published`);
+  }
+  assert.equal(exists('fresh', 'research', '_private'), false);
+  assert.match(prototype, /<a href="\.\.\/index\.html">research<\/a> \/ <span>prototype<\/span>/);
+
+  // Rendered pages keep links relative to their own folder.
+  const deep = read('fresh', 'research', 'deep.md.html');
+  assert.match(deep, /href="\.\.\/index\.html#idea"/);
+  assert.match(deep, /href="PLAN\.md\.html"/);
+  assert.match(deep, /href="\.\.\/\.\.\/style\.css"/);
+  assert.match(deep, /href="\.\.\/\.\.\/index\.html">All spikes/);
+  assert.match(deep, /<a href="index\.html">Research<\/a>/);
+
+  // Code and data are shown as escaped source, with the raw file beside them.
+  const code = read('fresh', 'research', 'prototype', 'main.py.html');
+  assert.match(code, /<pre class="source"><code>print\(1 &lt; 2\)\n<\/code><\/pre>/);
+  assert.equal(read('fresh', 'research', 'prototype', 'main.py'), 'print(1 < 2)\n');
+
+  // A notebook becomes a page: prose rendered, code and saved outputs escaped.
+  const notebook = read('fresh', 'research', 'prototype', 'demo.ipynb.html');
   assert.match(notebook, /<h2>Setup<\/h2>/);
   assert.match(notebook, /<pre><code>x = 1 &lt; 2\nprint\(x\)<\/code><\/pre>/);
   assert.match(notebook, /<pre class="out">True\n<\/pre>/);
   assert.match(notebook, /<pre class="out">&lt;sat&gt;<\/pre>/);
-  assert.match(notebook, /blob\/abc123\/fresh\/prototype\/demo\.ipynb">Open the notebook in the repository/);
+  assert.match(notebook, /<a href="demo\.ipynb" download>Download the notebook<\/a>/);
 
-  const status = JSON.parse(fs.readFileSync(path.join(out, 'status.json'), 'utf8'));
+  // A folder holding a single file shows that file under its listing.
+  const alone = read('fresh', 'research', 'my notes', 'index.html');
+  assert.match(alone, /<a href="only%20one\.md\.html">only one\.md<\/a>/);
+  assert.match(alone, /<section class="preview">\n<h1>Alone<\/h1>/);
+  assert.match(alone, /href="\.\.\/data\.csv\.html"/);
+
+  const status = JSON.parse(read('status.json'));
   assert.equal(status.spikes.length, 4);
   assert.equal(status.spikes[0].docs, undefined);
+  assert.equal(status.spikes[0].folders, undefined);
   assert.equal(status.spikes[0].hasReport, true);
+});
+
+test('a markdown report is the first row of the research view and opens as its own page', () => {
+  const root = fixture({
+    'solo/SPIKE.md': SPIKE('solo'),
+    'solo/research/REPORT.md': '# The answer\n\nSee [notes](notes/a.md).\n',
+    'solo/research/notes/a.md': '# A\n',
+    'solo/research/notes/REPORT.md': '# Not the report: only research/REPORT.md is pinned\n',
+  });
+  const out = path.join(root, 'out');
+  const result = build({ root, out, now: NOW, git: () => [] });
+  assert.deepEqual(result.warnings, []);
+  const research = fs.readFileSync(path.join(out, 'solo', 'research', 'index.html'), 'utf8');
+  assert.match(research, /<tbody>\n<tr class="report"><td><a href="REPORT\.md\.html">REPORT\.md<\/a><\/td><td>Report<\/td>/);
+  assert.doesNotMatch(research, /<section/);
+  assert.match(fs.readFileSync(path.join(out, 'solo', 'research', 'REPORT.md.html'), 'utf8'), /<h1>The answer<\/h1>\n<p>See <a href="notes\/a\.md\.html">notes<\/a>\.<\/p>/);
+  assert.equal(result.spikes[0].hasReport, true);
+  const notes = fs.readFileSync(path.join(out, 'solo', 'research', 'notes', 'index.html'), 'utf8');
+  assert.doesNotMatch(notes, /class="report"|>Report</);
+  assert.doesNotMatch(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), />Report</);
 });
 
 test('a folder without SPIKE.md is an error and nothing is written', () => {
@@ -237,30 +296,39 @@ test('without git history the SPIKE.md header date is used, and layout drift is 
   assert.equal(result.warnings.length, 2);
 });
 
-test('files nobody links, broken links and links out of the folder are warned', () => {
+test('stray root files, broken links, links out of the folder and page clashes are warned', () => {
   const root = fixture({
-    'messy/SPIKE.md': SPIKE('messy', '\n[gone](missing.md) [up](../other/SPIKE.md) [ok](notes.md)\n'),
-    'messy/notes.md': '# notes\n',
-    'messy/PLAN.md': '# messy: plan\n',
+    'messy/SPIKE.md': SPIKE('messy', '\n[gone](research/missing.md) [up](../other/SPIKE.md) [ok](research/notes.md)\n'),
+    'messy/PLAN.md': '# messy: plan\n\n- **Decision:** pursue\n',
     'messy/prototype/run.sh': 'true\n',
+    'messy/research/notes.md': '# notes\n\n[nowhere](nope.md)\n',
+    'messy/research/index.html': '<p>would be overwritten</p>',
+    'messy/research/notes.md.html': '<p>would be overwritten</p>',
   });
-  const result = build({ root, out: path.join(root, 'out'), now: NOW, git: () => [] });
+  const out = path.join(root, 'out');
+  const result = build({ root, out, now: NOW, git: () => [] });
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings.sort(), [
-    'messy/PLAN.md: not linked from SPIKE.md (link it, or remove it)',
-    'messy/SPIKE.md: broken link "missing.md"',
+    'messy/PLAN.md: only SPIKE.md and research/ belong at the spike root (move it into research/)',
+    'messy/SPIKE.md: broken link "research/missing.md"',
     'messy/SPIKE.md: link "../other/SPIKE.md" points outside the spike folder',
-    'messy/prototype: not linked from SPIKE.md (link it, or remove it)',
+    'messy/prototype: only SPIKE.md and research/ belong at the spike root (move it into research/)',
+    'messy/research/index.html: clashes with a page the site generates, not published (rename it)',
+    'messy/research/notes.md.html: clashes with a page the site generates, not published (rename it)',
+    'messy/research/notes.md: broken link "nope.md"',
   ]);
+  // A plan outside research/ is not read, and stray root files are not published.
   assert.equal(result.spikes[0].planDecision, null);
   assert.equal(result.spikes[0].hasReport, false);
+  assert.equal(fs.existsSync(path.join(out, 'messy', 'PLAN.md')), false);
+  assert.match(fs.readFileSync(path.join(out, 'messy', 'research', 'index.html'), 'utf8'), /class="listing"/);
 });
 
-test('normalizeRemote turns git remotes into browsable URLs without credentials', () => {
-  assert.equal(normalizeRemote('https://github.com/me/spikes.git'), 'https://github.com/me/spikes');
-  assert.equal(normalizeRemote('https://github.com/me/spikes'), 'https://github.com/me/spikes');
-  assert.equal(normalizeRemote('git@github.com:me/spikes.git'), 'https://github.com/me/spikes');
-  assert.equal(normalizeRemote('ssh://git@github.com/me/spikes.git'), 'https://github.com/me/spikes');
-  assert.equal(normalizeRemote('https://user:tok3n@github.com/me/spikes.git'), 'https://github.com/me/spikes');
-  assert.equal(normalizeRemote(null), null);
+test('a document that repeats the spike header loses it, other titles and fields stay', () => {
+  const spike = { name: 'demo', title: 'demo' };
+  const draft = stripRepeatedHeader(SPIKE('demo'), spike);
+  assert.ok(draft.startsWith('## Idea'));
+  const plan = stripRepeatedHeader('# demo: plan\n\n- **Decision:** pursue\n- **Status:** x\n\n## Decision\n\n- **Status:** kept\n', spike);
+  assert.ok(plan.startsWith('# demo: plan\n\n- **Decision:** pursue\n\n## Decision'));
+  assert.match(plan, /- \*\*Status:\*\* kept/);
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the static status site for this repo: one index page listing every
-// spike with a derived status, plus pages for each spike's SPIKE.md and for
-// everything SPIKE.md links to inside the spike folder. See AGENTS.md.
+// spike with a derived status, a page for each spike's SPIKE.md, and a
+// browsable view of each spike's research/ folder. See AGENTS.md.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,6 @@ const DAY_MS = 86_400_000;
 const FIELD = /^- \*\*(.+?):\*\*\s*(.*)$/;
 // Root folders that are tooling, not spikes (this generator lives in site/).
 const NOT_SPIKES = new Set(['site', 'node_modules']);
-const MAX_DOC_LINKS = 8;
 
 // Display order on the index page.
 export const STATUSES = {
@@ -172,23 +171,81 @@ function readIfExists(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-// ------------------------------------------------------------- references
+// ------------------------------------------------------------------ files
 //
-// SPIKE.md is the only required file. Whatever it links to with a relative
-// link is part of the spike: linked markdown is rendered as a page (and its
-// own links are followed), linked HTML and images are copied, and linked
-// folders or other files point at the repository.
+// A spike is SPIKE.md plus one optional folder, research/, holding everything
+// else: notes, data, code, and the finished write-up (REPORT.md or
+// report.html) and PLAN.md. Everything inside it is published and browsable.
+// Nothing has to be linked.
+
+/** The folders a spike may have, in display order, with their button labels. */
+export const FOLDERS = { research: 'Research' };
+/** The finished write-up: listed first in the research view, and opened by clicking it. */
+const isReportFile = (node) => node.type === 'file' && /^research\/report\.(md|html?)$/i.test(node.path);
+const isPlanFile = (node) => node.type === 'file' && /^research\/plan\.md$/i.test(node.path);
+/** The report, then the plan, then folders, then the other files. */
+const pinRank = (node) => (isReportFile(node) ? 0 : isPlanFile(node) ? 1 : 2);
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_TEXT_BYTES = 512 * 1024;
+const SKIPPED_NAMES = new Set(['node_modules', 'venv']);
+const SECRET_NAME = /(^id_rsa|\.pem$|\.key$|\.p12$|\.pfx$)/i;
+const IMAGE_NAME = /\.(png|jpe?g|gif|svg|webp|avif)$/i;
+const KIND_LABELS = {
+  md: 'Markdown',
+  notebook: 'Notebook',
+  html: 'Web page',
+  image: 'Image',
+  text: 'Text',
+  binary: 'File',
+};
 
 const isExternal = (href) => /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href);
+
+/**
+ * Never published: dotfiles (.env, .venv, .git), anything starting with an
+ * underscore (__pycache__, or a folder the author wants kept off the site),
+ * dependency folders, and key material.
+ */
+const isSkipped = (name) =>
+  name.startsWith('.') || name.startsWith('_') || SKIPPED_NAMES.has(name) || SECRET_NAME.test(name);
+
+function fileKind(file, name, size) {
+  if (/\.md$/i.test(name)) return 'md';
+  if (/\.ipynb$/i.test(name)) return 'notebook';
+  if (/\.html?$/i.test(name)) return 'html';
+  if (IMAGE_NAME.test(name)) return 'image';
+  if (size > MAX_TEXT_BYTES) return 'binary';
+  const buffer = Buffer.alloc(Math.min(size, 8000));
+  const fd = fs.openSync(file, 'r');
+  fs.readSync(fd, buffer, 0, buffer.length, 0);
+  fs.closeSync(fd);
+  return buffer.includes(0) ? 'binary' : 'text';
+}
+
+/**
+ * Files shown on a generated page of their own, under the site header and
+ * footer, so there is always a way back. Images and downloads open as the file itself.
+ */
+const hasPage = (node) => node.type === 'file' && ['md', 'notebook', 'text', 'html'].includes(node.kind);
+
+// A web page is shown inside the site page in a frame with no border and no
+// scrollbar of its own. The copy of the page tells its host how tall it is,
+// and sends link clicks to the whole window instead of the frame.
+const FRAME_CHILD = `<script>(()=>{if(parent===window)return;const send=()=>parent.postMessage({spikeFrameHeight:document.documentElement.scrollHeight},'*');new ResizeObserver(send).observe(document.documentElement);addEventListener('load',send);addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!a.getAttribute('href').startsWith('#'))a.target='_top';},true);send();})();</script>`;
+const FRAME_HOST = `<script>addEventListener('message',(e)=>{const f=document.querySelector('iframe.embed');if(f&&e.source===f.contentWindow&&e.data&&e.data.spikeFrameHeight)f.style.height=e.data.spikeFrameHeight+'px';});</script>`;
+
+/** The published copy of a web page: the original plus the script that lets it sit in the site page. */
+function framedCopy(html) {
+  const at = html.toLowerCase().lastIndexOf('</body>');
+  return at < 0 ? html + FRAME_CHILD : html.slice(0, at) + FRAME_CHILD + html.slice(at);
+}
 
 function extractLinks(markdown) {
   const links = [];
   new Marked({
     gfm: true,
     walkTokens(token) {
-      if (token.type === 'link' || token.type === 'image') {
-        links.push({ href: token.href, text: token.text ?? '', image: token.type === 'image' });
-      }
+      if (token.type === 'link' || token.type === 'image') links.push({ href: token.href });
     },
   }).parse(markdown);
   return links;
@@ -206,74 +263,81 @@ function resolveRef(fromDoc, href) {
   return path.posix.normalize(path.posix.join(path.posix.dirname(fromDoc), target)).replace(/\/$/, '');
 }
 
-/** Where a spike file lands in the built site, relative to the spike's folder. */
-function outPath(docPath) {
-  if (docPath === 'SPIKE.md') return 'index.html';
-  return docPath.replace(/\.(md|ipynb)$/i, '.html');
+/** One folder as a tree: sub-folders first, then files, both by name. Empty folders are dropped. */
+function walk(spikeDir, rel, name, warnings) {
+  const dirs = [];
+  const files = [];
+  const listed = fs
+    .readdirSync(path.join(spikeDir, rel), { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of listed) {
+    if (isSkipped(entry.name)) continue;
+    const entryPath = `${rel}/${entry.name}`;
+    if (entry.isDirectory()) {
+      const child = walk(spikeDir, entryPath, name, warnings);
+      if (child.entries.length) dirs.push(child);
+      continue;
+    }
+    if (!entry.isFile()) continue;
+    const file = path.join(spikeDir, entryPath);
+    const { size } = fs.statSync(file);
+    if (size > MAX_FILE_BYTES) {
+      warnings.push(`${name}/${entryPath}: larger than 5 MB, not published`);
+      continue;
+    }
+    files.push({ type: 'file', path: entryPath, name: entry.name, size, kind: fileKind(file, entry.name, size) });
+  }
+  // The site writes index.html into every folder and <file>.html beside every rendered file.
+  const generated = new Set(['index.html', ...files.filter(hasPage).map((file) => `${file.name}.html`)]);
+  const kept = files.filter((file) => {
+    if (!generated.has(file.name)) return true;
+    warnings.push(`${name}/${file.path}: clashes with a page the site generates, not published (rename it)`);
+    return false;
+  });
+  const entries = [...dirs, ...kept];
+  // Stable sort: only the report and the plan move, to the front.
+  entries.sort((a, b) => pinRank(a) - pinRank(b));
+  return { type: 'dir', path: rel, name: path.posix.basename(rel), entries };
 }
 
-/** The spike's shareable report: a first-class deliverable, not just another link. */
-const isReport = (ref) => ref.path.toLowerCase() === 'report.html';
+export function collectFiles({ dir, name, spikeText }) {
+  const warnings = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || entry.name === 'SPIKE.md') continue;
+    if (Object.hasOwn(FOLDERS, entry.name) && entry.isDirectory()) continue;
+    warnings.push(`${name}/${entry.name}: only SPIKE.md and research/ belong at the spike root (move it into research/)`);
+  }
 
-const isLocal = (ref) => ['md', 'notebook', 'html', 'asset'].includes(ref.kind);
-
-export function collectRefs({ dir, name, spikeText }) {
-  const refs = new Map();
+  const folders = {};
+  const byPath = new Map();
   const docs = new Map([['SPIKE.md', spikeText]]);
-  const warnings = new Set();
-  const queue = ['SPIKE.md'];
+  const index = (node) => {
+    byPath.set(node.path, node);
+    if (node.type === 'dir') node.entries.forEach(index);
+    else if (hasPage(node)) docs.set(node.path, fs.readFileSync(path.join(dir, node.path), 'utf8'));
+  };
+  for (const folder of Object.keys(FOLDERS)) {
+    const abs = path.join(dir, folder);
+    const tree = fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? walk(dir, folder, name, warnings) : null;
+    folders[folder] = tree?.entries.length ? tree : null;
+    if (folders[folder]) index(folders[folder]);
+  }
 
-  while (queue.length) {
-    const from = queue.shift();
-    for (const link of extractLinks(docs.get(from))) {
+  for (const [from, text] of docs) {
+    if (from !== 'SPIKE.md' && byPath.get(from).kind !== 'md') continue;
+    for (const link of extractLinks(text)) {
       if (isExternal(link.href)) continue;
       const target = resolveRef(from, link.href);
-      if (!target || target === '.' || target === 'SPIKE.md') continue;
-      if (target.startsWith('..')) {
-        warnings.add(`${name}/${from}: link "${link.href}" points outside the spike folder`);
-        continue;
-      }
-      const file = path.join(dir, target);
-      if (!fs.existsSync(file)) {
-        warnings.add(`${name}/${from}: broken link "${link.href}"`);
-        continue;
-      }
-      let ref = refs.get(target);
-      if (!ref) {
-        let kind = 'file';
-        if (fs.statSync(file).isDirectory()) kind = 'dir';
-        else if (/\.md$/i.test(target)) kind = 'md';
-        else if (/\.ipynb$/i.test(target)) kind = 'notebook';
-        else if (/\.html?$/i.test(target)) kind = 'html';
-        ref = { path: target, label: plainText(link.text) || target, kind, direct: false };
-        refs.set(target, ref);
-        if (kind === 'md') {
-          docs.set(target, fs.readFileSync(file, 'utf8'));
-          queue.push(target);
-        }
-        // Notebooks are rendered as pages too, but their links are not followed.
-        if (kind === 'notebook') docs.set(target, fs.readFileSync(file, 'utf8'));
-      }
-      if (link.image && ref.kind === 'file') ref.kind = 'asset';
-      if (from === 'SPIKE.md') ref.direct = true;
+      if (!target || target === '.' || target === 'SPIKE.md' || byPath.has(target)) continue;
+      if (target.startsWith('..')) warnings.push(`${name}/${from}: link "${link.href}" points outside the spike folder`);
+      else if (!fs.existsSync(path.join(dir, target))) warnings.push(`${name}/${from}: broken link "${link.href}"`);
     }
   }
-
-  const list = [...refs.values()];
-  for (const entry of fs.readdirSync(dir)) {
-    if (entry.startsWith('.') || entry === 'SPIKE.md') continue;
-    if (!list.some((ref) => ref.path === entry || ref.path.startsWith(`${entry}/`))) {
-      warnings.add(`${name}/${entry}: not linked from SPIKE.md (link it, or remove it)`);
-    }
-  }
-  const outputs = new Map([['index.html', 'SPIKE.md']]);
-  for (const ref of list.filter(isLocal)) {
-    const clash = outputs.get(outPath(ref.path));
-    if (clash) warnings.add(`${name}/${ref.path}: would overwrite the page built from ${clash}`);
-    else outputs.set(outPath(ref.path), ref.path);
-  }
-  return { refs: list, docs, warnings: [...warnings] };
+  return { folders, byPath, docs, warnings: [...new Set(warnings)] };
 }
+
+const countFiles = (node) =>
+  !node ? 0 : node.type === 'file' ? 1 : node.entries.reduce((total, entry) => total + countFiles(entry), 0);
 
 export function collect({ root, now = new Date(), git = gitDates }) {
   const errors = [];
@@ -289,14 +353,15 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       continue;
     }
     const doc = parseDoc(spikeText);
-    const { refs, docs, warnings: refWarnings } = collectRefs({ dir, name, spikeText });
-    const plan = docs.has('PLAN.md') ? parseDoc(docs.get('PLAN.md')) : null;
+    const { folders, byPath, docs, warnings: fileWarnings } = collectFiles({ dir, name, spikeText });
+    const planFile = folders.research?.entries.find(isPlanFile);
+    const plan = planFile ? parseDoc(docs.get(planFile.path)) : null;
     const entry = registry.get(name) ?? null;
 
     for (const key of ['started', 'last updated', 'status']) {
       if (!doc.fields[key]) warnings.push(`${name}/SPIKE.md: header field "${key}" is missing`);
     }
-    warnings.push(...refWarnings);
+    warnings.push(...fileWarnings);
     const headerStatus = (doc.fields.status ?? '').toLowerCase();
     if (entry && headerStatus && !headerStatus.startsWith(entry.state)) {
       warnings.push(`${name}/SPIKE.md: Status is "${doc.fields.status}" but ORPHANS.md says ${entry.state}`);
@@ -337,9 +402,11 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       readMinutes: readMinutes(spikeText),
       openQuestions: (doc.sections.get('open questions') ?? []).filter((line) => /^\d+\.\s/.test(line)).length,
       planDecision: plan ? (plan.fields.decision ?? 'pending') : null,
-      refs,
-      hasReport: refs.some(isReport),
+      files: countFiles(folders.research),
+      hasReport: Boolean(folders.research?.entries.some(isReportFile)),
       registry: entry?.fields ?? null,
+      folders,
+      byPath,
       docs,
     });
   }
@@ -395,20 +462,47 @@ export function stripHeader(markdown, { fields = true } = {}) {
   return kept.join('\n').replace(/^\n+/, '');
 }
 
-/** Link from the page built for `fromDoc` to another file of the same spike. */
-function relativeHref(fromDoc, target) {
-  return path.posix.relative(path.posix.dirname(outPath(fromDoc)), outPath(target));
+/**
+ * A document in research/ or report/ that repeats the spike's own header (the
+ * spike name as its title, and the Started, Last updated and Status fields)
+ * gets those lines dropped: the page header already shows them.
+ */
+export function stripRepeatedHeader(markdown, spike) {
+  const repeated = new Set(['started', 'last updated', 'status']);
+  const kept = [];
+  let inHeader = true;
+  for (const line of markdown.split('\n')) {
+    if (inHeader) {
+      const title = line.match(/^#\s+(.+)$/);
+      if (title && [spike.name, spike.title].includes(title[1].trim())) continue;
+      if (/^##\s+/.test(line) || line.trim().startsWith('```')) inHeader = false;
+      else if (repeated.has(line.match(FIELD)?.[1].toLowerCase())) continue;
+    }
+    kept.push(line);
+  }
+  return kept.join('\n').replace(/^\n+/, '');
 }
 
-/** href for a reference: a built page or copied file when local, otherwise the repository. */
-function refHref(spike, ref, { repoUrl, ref: gitRef }, local) {
-  if (isLocal(ref)) return local(ref.path);
-  if (!repoUrl) return null;
-  return `${repoUrl}/${ref.kind === 'dir' ? 'tree' : 'blob'}/${gitRef}/${spike.name}/${ref.path}`;
+/** Where a spike file or folder is opened in the built site, relative to the spike's folder. */
+function pagePath(node) {
+  if (node.type === 'dir') return `${node.path}/index.html`;
+  return hasPage(node) ? `${node.path}.html` : node.path;
 }
 
-function renderMarkdown(markdown, { spike, docPath, ...options }) {
-  const byPath = new Map(spike.refs.map((ref) => [ref.path, ref]));
+/** The page a document's own links are relative to. A folder view sits beside its files, so this holds there too. */
+const docOut = (docPath) => (docPath === 'SPIKE.md' ? 'index.html' : `${docPath}.html`);
+
+/** Relative, URL-encoded link from one built page to another output path of the same spike. */
+function hrefFrom(fromOut, toOut) {
+  const relative = path.posix.relative(path.posix.dirname(fromOut), toOut);
+  return relative
+    .split('/')
+    .map((part) => (part === '..' ? part : encodeURIComponent(part)))
+    .join('/');
+}
+
+function renderMarkdown(markdown, { spike, docPath }) {
+  const from = docOut(docPath);
   const marked = new Marked({
     gfm: true,
     walkTokens(token) {
@@ -417,13 +511,11 @@ function renderMarkdown(markdown, { spike, docPath, ...options }) {
       const target = resolveRef(docPath, token.href);
       const fragment = token.href.includes('#') ? token.href.slice(token.href.indexOf('#')) : '';
       if (target === 'SPIKE.md') {
-        token.href = relativeHref(docPath, 'SPIKE.md') + fragment;
+        token.href = hrefFrom(from, 'index.html') + fragment;
         return;
       }
-      const ref = byPath.get(target);
-      if (!ref) return;
-      const href = refHref(spike, ref, options, (to) => relativeHref(docPath, to));
-      if (href) token.href = href + (isLocal(ref) ? fragment : '');
+      const node = spike.byPath.get(target);
+      if (node) token.href = hrefFrom(from, pagePath(node)) + fragment;
     },
   });
   return marked.parse(markdown);
@@ -579,7 +671,7 @@ const LIVE_SCRIPT = `<script>
 })();
 </script>`;
 
-function layout({ title, rootPath, body, now }) {
+function layout({ title, rootPath, body, now, wide = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -590,7 +682,7 @@ function layout({ title, rootPath, body, now }) {
 <link rel="icon" type="image/svg+xml" href="${rootPath}favicon.svg">
 <link rel="stylesheet" href="${rootPath}style.css">
 </head>
-<body>
+<body${wide ? ' class="wide"' : ''}>
 <main>
 ${body}
 </main>
@@ -612,15 +704,16 @@ function badge(spike) {
   return `<span class="badge s-${spike.status}"${live}><span class="dot"></span>${esc(STATUSES[spike.status])}</span>`;
 }
 
-/** Returns HTML fragments (values here are dates and numbers, nothing to escape). */
+/** Returns HTML fragments. Pass `minutes: null` for pages with no prose to time. */
 function metaItems(spike, minutes = spike.readMinutes) {
   const items = [];
   if (spike.started) items.push(`Started ${spike.started}`);
   items.push(
     `Last worked on <span data-ago="${spike.lastActivityAt}" title="${spike.lastActivity}">${ago(spike.daysSinceActivity)}</span>`,
   );
-  items.push(`${minutes} min read`);
+  if (minutes) items.push(`${minutes} min read`);
   if (spike.openQuestions) items.push(`${spike.openQuestions} open question${spike.openQuestions === 1 ? '' : 's'}`);
+  if (spike.planDecision) items.push(`Plan: ${esc(spike.planDecision)}`);
   return items;
 }
 
@@ -643,28 +736,19 @@ function registryNote(spike) {
 }
 
 /**
- * Notes, then the report (highlighted), then the other files SPIKE.md links to
- * directly. Inline images are content, not documents, so they get no entry.
- * `local` maps a spike file to an href.
+ * The only navigation a spike has: Notes, then one button per folder that
+ * exists and has something to show. `local` maps an output path inside the
+ * spike to an href; `current` is 'SPIKE.md' or a folder name.
  */
-function docLinks(spike, options, { local, current = null }) {
-  const item = (docPath, href, label, primary = false) => {
-    const text = esc(label.length > 40 ? `${label.slice(0, 39)}…` : label);
-    if (docPath === current) return `<li><span aria-current="page">${text}</span></li>`;
-    if (!href) return `<li><span>${text}</span></li>`;
-    return `<li><a${primary ? ' class="primary"' : ''} href="${esc(href)}">${text}</a></li>`;
-  };
-  const direct = spike.refs.filter((ref) => ref.direct && ref.kind !== 'asset');
-  const report = direct.find(isReport);
-  const others = direct.filter((ref) => ref !== report);
-
-  const links = [item('SPIKE.md', local('SPIKE.md'), 'Notes')];
-  if (report) links.push(item(report.path, local(report.path), 'Report', true));
-  for (const ref of others.slice(0, MAX_DOC_LINKS)) {
-    const label = ref.path === 'PLAN.md' ? `Plan: ${spike.planDecision}` : ref.label;
-    links.push(item(ref.path, refHref(spike, ref, options, local), label));
+function docLinks(spike, { local, current = null }) {
+  const item = (key, out, label) =>
+    key === current
+      ? `<li><span aria-current="page">${label}</span></li>`
+      : `<li><a href="${esc(local(out))}">${label}</a></li>`;
+  const links = [item('SPIKE.md', 'index.html', 'Notes')];
+  for (const [folder, label] of Object.entries(FOLDERS)) {
+    if (spike.folders[folder]) links.push(item(folder, `${folder}/index.html`, label));
   }
-  if (others.length > MAX_DOC_LINKS) links.push(`<li><span>+${others.length - MAX_DOC_LINKS} more</span></li>`);
   return `<ul class="docs">${links.join('')}</ul>`;
 }
 
@@ -702,7 +786,7 @@ ${registryNote(spike)}
 <ul class="meta">${metaItems(spike)
         .map((item) => `<li>${item}</li>`)
         .join('')}</ul>
-${docLinks(spike, options, { local: (to) => `${spike.name}/${outPath(to)}` })}
+${docLinks(spike, { local: (out) => hrefFrom('index.html', `${spike.name}/${out}`) })}
 </li>`,
     )
     .join('\n');
@@ -716,42 +800,111 @@ ${spikes.length ? `${SORTER}\n<ol class="spikes">\n${rows}\n</ol>\n${PAGER}` : '
   return layout({ title: 'Spikes: status', rootPath: '', body, now: options.now });
 }
 
-function renderSpikePage(spike, docPath, options) {
-  const source = spike.docs.get(docPath);
-  const isNotes = docPath === 'SPIKE.md';
-  const isNotebook = /\.ipynb$/i.test(docPath);
-  const context = { ...options, spike, docPath };
-  const rootPath = '../'.repeat(outPath(docPath).split('/').length);
-  const meta = metaItems(spike, readMinutes(isNotebook ? notebookProse(source) : source));
-  let content;
-  if (isNotebook) {
-    const onRepo = options.repoUrl
-      ? `<p class="note">Saved outputs of <code>${esc(docPath)}</code>. <a href="${options.repoUrl}/blob/${options.ref}/${spike.name}/${docPath}">Open the notebook in the repository</a> to run it.</p>\n`
-      : '';
-    content = onRepo + renderNotebook(source, context);
-  } else {
-    content = renderMarkdown(stripHeader(source, { fields: isNotes }), context);
+function formatSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** "research / calendar / notes.md", every folder but the last part linked to its view. */
+function trail(nodePath, out) {
+  const parts = nodePath.split('/');
+  return parts
+    .map((part, i) =>
+      i === parts.length - 1
+        ? `<span>${esc(part)}</span>`
+        : `<a href="${esc(hrefFrom(out, `${parts.slice(0, i + 1).join('/')}/index.html`))}">${esc(part)}</a>`,
+    )
+    .join(' / ');
+}
+
+/** A file shown in place: rendered, embedded, or offered as a download, by kind. */
+function fileContent(spike, file, out) {
+  const raw = esc(hrefFrom(out, file.path));
+  const name = esc(file.name);
+  const context = { spike, docPath: file.path };
+  switch (file.kind) {
+    case 'md':
+      return renderMarkdown(stripRepeatedHeader(spike.docs.get(file.path), spike), context);
+    case 'notebook':
+      return `<p class="note">Saved outputs of <code>${name}</code>. <a href="${raw}" download>Download the notebook</a> to run it.</p>\n${renderNotebook(spike.docs.get(file.path), context)}`;
+    case 'text':
+      return `<p class="note"><a href="${raw}">Open the raw file</a></p>\n<pre class="source"><code>${esc(spike.docs.get(file.path))}</code></pre>`;
+    case 'html':
+      return `<iframe class="embed" src="${raw}" title="${name}" scrolling="no"></iframe>\n${FRAME_HOST}`;
+    case 'image':
+      return `<img src="${raw}" alt="${name}">`;
+    default:
+      return `<p><a href="${raw}" download>Download ${name}</a> (${formatSize(file.size)})</p>`;
   }
+}
+
+/**
+ * The file a folder view shows in place: its only file, when it has just one.
+ * A web page is not shown in a listing; it opens from it on a page of its own.
+ */
+function shownFile(dir) {
+  const only = dir.entries.length === 1 && dir.entries[0].type === 'file' ? dir.entries[0] : null;
+  return only && only.kind !== 'html' ? only : null;
+}
+
+/**
+ * A folder view: the listing, and when the folder holds a single file, that
+ * file shown under it. The report is the first row, marked so it stands out.
+ */
+function dirContent(spike, dir, out) {
+  const rows = dir.entries
+    .map((entry) => {
+      const href = esc(hrefFrom(out, pagePath(entry)));
+      if (entry.type === 'dir') {
+        const count = entry.entries.length;
+        return `<tr><td><a href="${href}">${esc(entry.name)}/</a></td><td>Folder</td><td>${count} item${count === 1 ? '' : 's'}</td></tr>`;
+      }
+      const kind = isReportFile(entry) ? 'Report' : KIND_LABELS[entry.kind];
+      return `<tr${isReportFile(entry) ? ' class="report"' : ''}><td><a href="${href}">${esc(entry.name)}</a></td><td>${kind}</td><td>${formatSize(entry.size)}</td></tr>`;
+    })
+    .join('\n');
+  const listing = `<table class="listing">
+<thead><tr><th>Name</th><th>Type</th><th>Size</th></tr></thead>
+<tbody>
+${rows}
+</tbody>
+</table>`;
+  const shown = shownFile(dir);
+  if (!shown) return listing;
+  return `${listing}\n<section class="preview">\n${fileContent(spike, shown, out)}\n</section>`;
+}
+
+function renderPage(spike, { out, title, minutes = null, current = null, location = '', wide = false, content }, options) {
+  const rootPath = '../'.repeat(out.split('/').length);
   const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
 ${registryNote(spike)}
-<ul class="meta">${meta.map((item) => `<li>${item}</li>`).join('')}</ul>
-${docLinks(spike, options, { local: (to) => relativeHref(docPath, to), current: docPath })}
+<ul class="meta">${metaItems(spike, minutes)
+    .map((item) => `<li>${item}</li>`)
+    .join('')}</ul>
+${docLinks(spike, { local: (to) => hrefFrom(out, to), current })}
 </header>
-<article class="doc">
+${location ? `<nav class="path" aria-label="Location">${location}</nav>\n` : ''}<article class="doc">
 ${content}
 </article>`;
-  return layout({ title: `${spike.name}: ${isNotes ? 'notes' : docPath}`, rootPath, body, now: options.now });
+  return layout({ title, rootPath, body, now: options.now, wide });
+}
+
+function fileMinutes(spike, file) {
+  if (file.kind === 'md') return readMinutes(spike.docs.get(file.path));
+  if (file.kind === 'notebook') return readMinutes(notebookProse(spike.docs.get(file.path)));
+  return null;
 }
 
 // ------------------------------------------------------------------ build
 
-export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main', git = gitDates }) {
+export function build({ root, out, now = new Date(), git = gitDates }) {
   const result = collect({ root, now, git });
   if (result.errors.length) return result;
 
-  const options = { now, repoUrl, ref };
+  const options = { now };
   const here = path.dirname(fileURLToPath(import.meta.url));
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
@@ -762,7 +915,7 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
     `${JSON.stringify(
       {
         generated: now.toISOString(),
-        spikes: result.spikes.map(({ docs, ...rest }) => rest),
+        spikes: result.spikes.map(({ docs, byPath, folders, ...rest }) => rest),
       },
       null,
       2,
@@ -770,17 +923,48 @@ export function build({ root, out, now = new Date(), repoUrl = null, ref = 'main
   );
 
   for (const spike of result.spikes) {
-    const write = (relative, action) => {
+    const target = (relative) => {
       const file = path.join(out, spike.name, relative);
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      action(file);
+      return file;
     };
-    // Copied files first, so a rendered page wins if two sources share an output path.
-    for (const ref of spike.refs.filter((item) => item.kind === 'html' || item.kind === 'asset')) {
-      write(ref.path, (file) => fs.copyFileSync(path.join(root, spike.name, ref.path), file));
-    }
-    for (const docPath of [...spike.docs.keys()].reverse()) {
-      write(outPath(docPath), (file) => fs.writeFileSync(file, renderSpikePage(spike, docPath, options)));
+    const page = (spec) => fs.writeFileSync(target(spec.out), renderPage(spike, spec, options));
+
+    page({
+      out: 'index.html',
+      title: `${spike.name}: notes`,
+      minutes: spike.readMinutes,
+      current: 'SPIKE.md',
+      content: renderMarkdown(stripHeader(spike.docs.get('SPIKE.md')), { spike, docPath: 'SPIKE.md' }),
+    });
+
+    for (const node of spike.byPath.values()) {
+      const pageOut = pagePath(node);
+      if (node.type === 'dir') {
+        const shown = shownFile(node);
+        page({
+          out: pageOut,
+          title: `${spike.name}: ${node.path}/`,
+          minutes: shown ? fileMinutes(spike, shown) : null,
+          current: Object.hasOwn(FOLDERS, node.path) ? node.path : null,
+          location: trail(node.path, pageOut),
+          content: dirContent(spike, node, pageOut),
+        });
+        continue;
+      }
+      // Every published file is also copied, so it can be opened raw or downloaded.
+      if (node.kind === 'html') fs.writeFileSync(target(node.path), framedCopy(spike.docs.get(node.path)));
+      else fs.copyFileSync(path.join(root, spike.name, node.path), target(node.path));
+      if (hasPage(node)) {
+        page({
+          out: pageOut,
+          title: `${spike.name}: ${node.path}`,
+          minutes: fileMinutes(spike, node),
+          location: trail(node.path, pageOut),
+          wide: node.kind === 'html',
+          content: fileContent(spike, node, pageOut),
+        });
+      }
     }
   }
   return result;
@@ -800,25 +984,11 @@ function unshallow(root) {
   }
 }
 
-function gitOutput(root, ...args) {
-  try {
-    return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
-  } catch {
-    return null;
-  }
-}
-
-/** Browsable https URL for a git remote, with any credentials dropped. Null if it is not recognisable. */
-export function normalizeRemote(remote) {
-  const match = remote?.match(/^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^/:]+)(?::\d+)?[/:](.+?)(?:\.git)?\/?$/i);
-  return match ? `https://${match[1]}/${match[2]}` : null;
-}
-
 function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-  const { GITHUB_ACTIONS, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_SHA, CF_PAGES_COMMIT_SHA } = process.env;
+  const { GITHUB_ACTIONS } = process.env;
 
   const root = path.resolve(option('--root') ?? path.join(here, '..'));
   unshallow(root);
@@ -827,11 +997,6 @@ function main() {
     root,
     out: path.resolve(option('--out') ?? path.join(here, 'dist')),
     now: option('--now') ? new Date(option('--now')) : new Date(),
-    // GitHub Actions says where the repo is; other builders (Cloudflare Pages) do not, so ask git.
-    repoUrl: GITHUB_REPOSITORY
-      ? `${GITHUB_SERVER_URL ?? 'https://github.com'}/${GITHUB_REPOSITORY}`
-      : normalizeRemote(gitOutput(root, 'remote', 'get-url', 'origin')),
-    ref: GITHUB_SHA ?? CF_PAGES_COMMIT_SHA ?? gitOutput(root, 'rev-parse', 'HEAD') ?? 'live',
   });
 
   for (const warning of result.warnings) console.warn(GITHUB_ACTIONS ? `::warning::${warning}` : `warning: ${warning}`);

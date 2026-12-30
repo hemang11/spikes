@@ -496,3 +496,53 @@ footer p {
     border-radius: 0;
   }
 }
+
+/* Folder views and file pages */
+.path {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.path span {
+  color: var(--text);
+}
+.doc table.listing {
+  width: 100%;
+}
+.doc table.listing td:first-child {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+.doc table.listing td:not(:first-child),
+.doc table.listing th:not(:first-child) {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.doc .preview {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.doc iframe.embed {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  border: 0;
+}
+body.wide main,
+body.wide footer {
+  max-width: 1100px;
+}
+.doc pre.source {
+  max-height: 80vh;
+  overflow: auto;
+}
+.doc table.listing tr.report td:first-child a {
+  font-weight: 700;
+}
+.doc table.listing tr.report td:nth-child(2) {
+  color: var(--link);
+  font-weight: 600;
+}

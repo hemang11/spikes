@@ -1,4 +1,4 @@
-"""Inject batch-*.json into report_template.html -> ../report.html. Stdlib only."""
+"""Inject batch-*.json into report_template.html -> REPORT.html (beside this script). Stdlib only."""
 import glob, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,7 +10,7 @@ for r in rows:
 rows.sort(key=lambda r: r["id"])
 data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
 tpl = open(os.path.join(HERE, "report_template.html")).read()
-out = os.path.join(HERE, "..", "report.html")
+out = os.path.join(HERE, "REPORT.html")
 ev_path = os.path.join(HERE, "calendar", "events_all.json")
 events = json.load(open(ev_path)) if os.path.exists(ev_path) else []
 for e in events:

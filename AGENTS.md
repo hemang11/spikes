@@ -7,8 +7,9 @@ Research playground. Spikes = quick, time-boxed explorations of ideas.
 A spike is a folder here where you:
 
 1. Explore a quick idea or question
-2. Prototype, benchmark, or research it (notes in `SPIKE.md`)
-3. Draft a `PLAN.md` — the pre-implementation memo that concretes the
+2. Prototype, benchmark, or research it (raw material in `research/`, the
+   summary in `SPIKE.md`)
+3. Draft `research/PLAN.md` — the pre-implementation memo that concretes the
    decision (findings, tradeoffs, chosen approach, go/no-go recommendation)
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
@@ -89,22 +90,34 @@ spikes/
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI: test, build, deploy the status site
 └── <spike-name>/
-    ├── SPIKE.md         # required: research notes and findings
-    └── ...              # anything else, as long as SPIKE.md links to it
+    ├── SPIKE.md         # required: the summary a person reads
+    └── research/        # optional: everything else
+        ├── REPORT.html    # optional: the finished write-up, listed first
+        ├── PLAN.md      # optional: the pre-implementation memo
+        └── ...          # raw notes, sources, data, code, prototypes
 ```
 
-`SPIKE.md` is the only required file. Everything else in a spike folder must
-be reachable from it through a relative markdown link, for example
-`[Plan](PLAN.md)` or `[Prototype](prototype/)`. A file or folder at the spike
-root that nothing links to is flagged by the status site build.
+A spike folder holds `SPIKE.md` and at most one folder, `research/`. Nothing
+else sits at the spike root; the status site build warns about anything that
+does.
 
-Usual names, when a spike has them:
+- `SPIKE.md` is the only required file.
+- `research/` holds everything else: raw research notes, saved sources,
+  benchmark data, scripts, notebooks, and prototype code, in whatever
+  sub-folders make sense (`research/prototype/`, `research/notes/`).
+- `research/REPORT.html` is the one finished write-up, written for a reader.
+  It is a self-contained HTML page (its own styles, no external assets), so
+  it reads well and can be sent to someone as one file. The site lists it first in the Research view, and a
+  click opens it under the site header and footer. Only a file with
+  that name directly inside `research/` is treated as the report, and a
+  spike has at most one.
+- `research/PLAN.md` is written once a decision is being made.
+- Do not keep a second summary beside these: no extra `SPIKE` files, no
+  `SUMMARY.md`, no `reports/` folder. A long write-up produced along the
+  way is a research note; name it for what it is (`synthesis.md`).
 
-- `PLAN.md`: the pre-implementation memo, written when deciding
-- `report.html`: the shareable rendering of the findings. The status site
-  shows it as the spike's highlighted "Report" entry.
-- `research/`: raw notes, saved sources, benchmark data
-- `prototype/`: throwaway code
+Nothing has to be linked from `SPIKE.md` to be published. The site shows the
+whole folder. Link to a file only where the text needs to point at it.
 
 ### SPIKE.md template
 
@@ -151,23 +164,25 @@ Decisions the human needs to make, numbered.
 
 ## Related files
 
-- [Plan](PLAN.md)
-- [Report](report.html)
-- [Prototype](prototype/)
+- [Report](research/REPORT.html)
+- [Plan](research/PLAN.md)
 ```
 
 Rules:
 
 - Keep these headings and this order. Add `###` subsections inside
   **Findings** freely; don't add new `##` sections.
-- **Related files** lists whatever else is in the folder, one relative link
-  per line. Leave the section out when the spike is only `SPIKE.md`. Files
-  already linked from the body don't need repeating.
+- **Related files** is optional. The site already shows `research/`, so add
+  it only to point the reader at a specific file.
+- Follow **Writing for the reader** below. `SPIKE.md` is the summary, not
+  the research log.
 - Update **Last updated** every time the file changes.
 - **Status** must match `ORPHANS.md` (`shelved` and `graduated` entries live
   there).
 
 ### PLAN.md template
+
+Lives at `research/PLAN.md`.
 
 ```markdown
 # <spike-name>: plan
@@ -206,26 +221,95 @@ What must be true to start, and what would make us stop.
 This is the doc that gets converted to `IMPLEMENTATION.md` if the project
 graduates.
 
+## Writing for the reader
+
+`SPIKE.md`, `research/REPORT.html` and `research/PLAN.md` are read by a person,
+usually on the status site, often on a phone. Research agents produce long,
+dense notes; those are the other files in `research/`. The three reader
+documents are written fresh for a reader, never pasted or stitched together
+from raw notes.
+
+`SPIKE.md` is always written. Add `REPORT.html` only when it gives the reader
+something `SPIKE.md` does not: a write-up to send to someone else, a fuller
+walk through the evidence, or an interactive page. Do not write a report
+that repeats `SPIKE.md` in different words.
+
+Length:
+
+- `SPIKE.md`: about 1,500 words at most.
+- A report: about 2,000 words at most. If it needs more, the extra detail
+  stays in the research notes and the report points to them.
+
+Shape:
+
+- Start with the answer. The first lines say what was found and what to do,
+  so a reader who stops there still has the conclusion.
+- Headings say what the section tells you ("The money", "What was ruled
+  out"), in plain words.
+- Paragraphs are four lines or fewer. One idea per bullet.
+- Comparisons go in a table. Three or more things compared on the same
+  points is a table, not a paragraph.
+- Explain a term the first time it appears ("RPM is what the creator keeps
+  per 1,000 views"). No undefined abbreviations.
+- Give numbers with units and dates. Round them unless precision matters.
+
+Evidence:
+
+- Say how far each number can be trusted with a short tag or a table
+  column (measured, estimate, own arithmetic, assumption), and explain the
+  tags once near the top. Do not hedge inside every sentence.
+- Keep recommendations visibly separate from findings.
+- End with what could not be found. Gaps are part of the answer.
+- Put sources in a short list at the end, the main ones only. Do not chain
+  several citations inside one sentence. The full citation trail lives in
+  `research/`.
+
+Do not:
+
+- Narrate the method ("the researchers found", "the notes say", "this
+  report synthesizes"). State the finding.
+- Repeat the same point in the summary, the body, and a conclusion.
+- Write walls of text with numbers and links packed into every line.
+- Use raw agent output, transcripts, or concatenated notes as the report.
+
+Before finishing, read the page top to bottom as someone who has never seen
+the research. If any section makes you skim, cut or restructure it.
+
 ## Status site
 
 `site/build.mjs` generates a static site: an index of every spike with its
-status, plus one page per spike. It is hosted on Cloudflare Pages: `npm run build`
+status, plus pages for each spike. It is hosted on Cloudflare Pages: `npm run build`
 at the root tests and builds it into `site/dist`, which Pages publishes.
 Cloudflare Pages (project `hemang-spikes`) deploys on every push to `live`.
 GitHub Actions (`.github/workflows/status-site.yml`) is CI only: it tests and
 builds every pull request into `live` and never deploys.
 
 - A spike needs nothing extra to appear. Its page is rendered from `SPIKE.md`.
-- Relative links in `SPIKE.md` decide what else is published: linked markdown
-  becomes a page (and its own links are followed), a linked Jupyter notebook
-  becomes a page showing its cells and saved outputs, linked HTML and images
-  are copied, linked folders and other files point at the repository. Link the
-  file itself (`prototype/examples.ipynb`), not just its folder, when it should
-  be readable on the site.
-- `report.html` is special: when linked, it is the highlighted "Report" entry
-  on the spike's card. Don't write a separate `REPORT.md`.
-- A folder without `SPIKE.md` fails the build. Missing header fields, broken
-  links, and files nothing links to are warnings.
+- Above the notes the site shows two buttons: **Notes** and **Research**.
+  Research appears only when the folder exists and has something to show.
+  There are no other tabs.
+- Research opens a folder view: a file listing, with the report and the plan
+  listed before everything else. Clicking the report opens it on its own page;
+  it is never embedded in the listing. Sub-folders are
+  browsable the same way. A folder that holds exactly one markdown, notebook, or text file
+  shows that file under its listing.
+- Every markdown file, notebook, HTML page, and code or text file opens on a
+  site page with the same header and footer as the notes: "All spikes", the
+  Notes and Research buttons, and the path back up the folders. Markdown and
+  notebooks are rendered, HTML is shown as it is, code and text are shown as
+  source. Images open as themselves and anything else is a download. No
+  link goes to the repository.
+- **Everything in `research/` is published, and the site is public.** Do not put anything there that should not be public. The build
+  never publishes dotfiles and dot-folders (`.env`, `.venv`), names starting
+  with an underscore (`__pycache__`, or a folder such as `research/_private/`
+  that you want kept off the site), `node_modules`, `venv`, key files
+  (`*.pem`, `*.key`, `id_rsa*`), or files over 5 MB.
+- A folder without `SPIKE.md` fails the build. Warnings: missing header
+  fields, broken relative links, anything at the spike root other than
+  `SPIKE.md` and `research/`, and a file that would collide with a
+  generated page (`index.html` inside a published folder).
+- The plan's decision is read from `research/PLAN.md` and shown on the spike's
+  card.
 - Status shown on the site:
   - **Shelved / Graduated:** the spike has an entry in `ORPHANS.md`.
   - **Active:** last commit touching the folder is 30 days old or less.
@@ -248,6 +332,7 @@ builds every pull request into `live` and never deploys.
   layout from other spikes.
 - Only write inside the current spike folder, plus `ORPHANS.md` when
   marking a spike shelved or graduated.
+- Inside the spike folder, write only `SPIKE.md` and `research/`.
 - Don't commit or push unless the human asks.
 
 ### Tasks
@@ -255,10 +340,12 @@ builds every pull request into `live` and never deploys.
 - When asked to "spike" something: check `ORPHANS.md`, create the folder,
   write `SPIKE.md` from the template, then report findings and a
   recommendation.
-- When a decision is made: write `PLAN.md` from the template in the spike
-  folder.
-- Whenever you add a file or folder to a spike, link it from `SPIKE.md`
-  (in the body or under **Related files**).
+- Raw research output (agent notes, long source-by-source write-ups, data,
+  code) goes in `research/`. Then write `SPIKE.md`, and `research/REPORT.html`
+  if one is wanted, fresh for a reader, following **Writing for the reader**.
+- When a decision is made: write `research/PLAN.md` from the template.
+- One report per spike. Never add a second one beside it; update or replace
+  it.
 
 ### Who marks orphans
 

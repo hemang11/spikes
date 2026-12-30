@@ -22,28 +22,29 @@ spikes/
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
 ├── .github/workflows/   # CI for the status site
 └── <spike-name>/
-    ├── SPIKE.md         # required: research notes and findings
-    └── ...              # anything else, as long as SPIKE.md links to it
+    ├── SPIKE.md         # required: the summary a person reads
+    └── research/        # optional: REPORT.html, PLAN.md, notes, data, code
 ```
 
-`SPIKE.md` is the only required file. Other material (usually `PLAN.md`,
-`report.html`, `research/`, `prototype/`) must be linked from it with a
-relative markdown link.
+`SPIKE.md` is the only required file. Everything else goes in `research/`,
+including the finished write-up (`REPORT.html`) and the plan (`PLAN.md`).
+Nothing else sits at the spike root.
 
 ## Starting a spike
 
 1. Check `ORPHANS.md` so you don't redo something already shelved.
 2. Create a lowercase-kebab-case folder.
 3. Write `SPIKE.md` from the template in `AGENTS.md`.
-4. When a decision is due, write `PLAN.md` from the template.
+4. When a decision is due, write `research/PLAN.md` from the template.
 
 ## Status site
 
-A static site lists every spike with its status, when it was last worked on,
-and links to its notes and whatever those notes link to. Spikes need nothing
-extra to appear: each page is rendered from `SPIKE.md`. Linked markdown becomes
-a page, a linked `report.html` becomes the highlighted "Report" entry, and
-linked folders point at the repository.
+A static site lists every spike with its status and when it was last worked
+on. Spikes need nothing extra to appear: each page is rendered from
+`SPIKE.md`, with a **Research** button above it when the folder exists. It
+opens a browsable view of the folder, with `REPORT.html` listed first when there
+is one. Everything in the folder is published, except dotfiles, names starting with an underscore, dependency
+folders, key files, and files over 5 MB.
 
 > Don't judge the code in `site/`. Code quality doesn't matter here: the site is
 > just a spike too, lol.
@@ -66,8 +67,8 @@ npm run build      # writes site/dist/
 ```
 
 Then open `site/dist/index.html`. The build fails if a spike folder has no
-`SPIKE.md`, and warns about missing header fields, broken links, and files
-that nothing links to.
+`SPIKE.md`, and warns about missing header fields, broken links, and anything
+at a spike root other than `SPIKE.md` and `research/`.
 
 ## CI and deployment
 

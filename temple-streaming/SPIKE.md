@@ -448,5 +448,5 @@ streaming readiness) are in the report and the sheet's "Shortlist" tab.
 
 ## Related files
 
-- [Report](report.html)
+- [Report](research/REPORT.html)
 - [Research notes and saved sources](research/)
