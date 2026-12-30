@@ -229,9 +229,11 @@ function fileKind(file, name, size) {
 const hasPage = (node) => node.type === 'file' && ['md', 'notebook', 'text', 'html'].includes(node.kind);
 
 // A web page is shown inside the site page in a frame with no border and no
-// scrollbar of its own. The copy of the page tells its host how tall it is,
-// and sends link clicks to the whole window instead of the frame.
-const FRAME_CHILD = `<script>(()=>{if(parent===window)return;const send=()=>parent.postMessage({spikeFrameHeight:document.documentElement.scrollHeight},'*');new ResizeObserver(send).observe(document.documentElement);addEventListener('load',send);addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!a.getAttribute('href').startsWith('#'))a.target='_top';},true);send();})();</script>`;
+// scrollbar of its own, at the same width as every other page. The copy of
+// the page tells its host how tall it is, sends link clicks to the whole
+// window instead of the frame, and marks itself with a `framed` class on
+// <html> so its own styles can drop outer padding and line up with the header.
+const FRAME_CHILD = `<script>(()=>{if(parent===window)return;document.documentElement.classList.add('framed');const send=()=>parent.postMessage({spikeFrameHeight:document.documentElement.scrollHeight},'*');new ResizeObserver(send).observe(document.documentElement);addEventListener('load',send);addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!a.getAttribute('href').startsWith('#'))a.target='_top';},true);send();})();</script>`;
 const FRAME_HOST = `<script>addEventListener('message',(e)=>{const f=document.querySelector('iframe.embed');if(f&&e.source===f.contentWindow&&e.data&&e.data.spikeFrameHeight)f.style.height=e.data.spikeFrameHeight+'px';});</script>`;
 
 /** The published copy of a web page: the original plus the script that lets it sit in the site page. */
@@ -671,7 +673,7 @@ const LIVE_SCRIPT = `<script>
 })();
 </script>`;
 
-function layout({ title, rootPath, body, now, wide = false }) {
+function layout({ title, rootPath, body, now }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -682,7 +684,7 @@ function layout({ title, rootPath, body, now, wide = false }) {
 <link rel="icon" type="image/svg+xml" href="${rootPath}favicon.svg">
 <link rel="stylesheet" href="${rootPath}style.css">
 </head>
-<body${wide ? ' class="wide"' : ''}>
+<body>
 <main>
 ${body}
 </main>
@@ -875,7 +877,7 @@ ${rows}
   return `${listing}\n<section class="preview">\n${fileContent(spike, shown, out)}\n</section>`;
 }
 
-function renderPage(spike, { out, title, minutes = null, current = null, location = '', wide = false, content }, options) {
+function renderPage(spike, { out, title, minutes = null, current = null, location = '', content }, options) {
   const rootPath = '../'.repeat(out.split('/').length);
   const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
 <header class="top">
@@ -889,7 +891,7 @@ ${docLinks(spike, { local: (to) => hrefFrom(out, to), current })}
 ${location ? `<nav class="path" aria-label="Location">${location}</nav>\n` : ''}<article class="doc">
 ${content}
 </article>`;
-  return layout({ title, rootPath, body, now: options.now, wide });
+  return layout({ title, rootPath, body, now: options.now });
 }
 
 function fileMinutes(spike, file) {
@@ -961,7 +963,6 @@ export function build({ root, out, now = new Date(), git = gitDates }) {
           title: `${spike.name}: ${node.path}`,
           minutes: fileMinutes(spike, node),
           location: trail(node.path, pageOut),
-          wide: node.kind === 'html',
           content: fileContent(spike, node, pageOut),
         });
       }

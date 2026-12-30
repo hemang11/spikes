@@ -531,10 +531,6 @@ footer p {
   height: 60vh;
   border: 0;
 }
-body.wide main,
-body.wide footer {
-  max-width: 1100px;
-}
 .doc pre.source {
   max-height: 80vh;
   overflow: auto;

@@ -107,7 +107,10 @@ does.
   sub-folders make sense (`research/prototype/`, `research/notes/`).
 - `research/REPORT.html` is the one finished write-up, written for a reader.
   It is a self-contained HTML page (its own styles, no external assets), so
-  it reads well and can be sent to someone as one file. The site lists it first in the Research view, and a
+  it reads well and can be sent to someone as one file. On the site it is
+  shown inside the normal page, and `<html>` gets the class `framed`; give
+  the page a `.framed` rule that removes its outer margin, padding and
+  max-width so its text lines up with the site header. The site lists it first in the Research view, and a
   click opens it under the site header and footer. Only a file with
   that name directly inside `research/` is treated as the report, and a
   spike has at most one.

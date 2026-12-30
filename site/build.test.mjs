@@ -197,7 +197,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.ok(order[0] > 0);
   // A web page opens under the site header and footer, with a way back, and no scrollbar of its own.
   const framed = read('fresh', 'research', 'report.html.html');
-  assert.match(framed, /<body class="wide">/);
+  assert.match(framed, /<body>\n<main>/);
   assert.match(framed, /href="\.\.\/\.\.\/index\.html">All spikes/);
   assert.match(framed, /<a href="\.\.\/index\.html">Notes<\/a><\/li><li><a href="index\.html">Research<\/a>/);
   assert.match(framed, /<a href="index\.html">research<\/a> \/ <span>report\.html<\/span>/);
