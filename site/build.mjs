@@ -682,6 +682,11 @@ function layout({ title, rootPath, body, now }) {
 <meta name="robots" content="noindex">
 <title>${esc(title)}</title>
 <link rel="icon" type="image/svg+xml" href="${rootPath}favicon.svg">
+<link rel="manifest" href="${rootPath}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${rootPath}icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Spikes">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="${rootPath}style.css">
 </head>
 <body>
@@ -694,6 +699,9 @@ ${body}
 <strong>Shelved</strong> and <strong>graduated</strong> are recorded by hand in <code>ORPHANS.md</code>.</p>
 </footer>
 ${LIVE_SCRIPT}
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('${rootPath}sw.js');
+</script>
 </body>
 </html>
 `;
@@ -947,7 +955,9 @@ export function build({ root, out, now = new Date(), git = gitDates }) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  for (const asset of ['style.css', 'favicon.svg']) fs.copyFileSync(path.join(here, asset), path.join(out, asset));
+  for (const asset of ['style.css', 'favicon.svg', 'manifest.webmanifest', 'sw.js'])
+    fs.copyFileSync(path.join(here, asset), path.join(out, asset));
+  fs.cpSync(path.join(here, 'icons'), path.join(out, 'icons'), { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), renderIndex(result.spikes, options));
   fs.writeFileSync(
     path.join(out, 'status.json'),

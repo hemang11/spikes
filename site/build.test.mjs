@@ -165,6 +165,13 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.match(index, /Not worth it/);
   assert.match(index, /<li>Plan: pursue<\/li>/);
   assert.match(index, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/);
+  assert.match(index, /<link rel="manifest" href="manifest\.webmanifest">/);
+  assert.match(index, /serviceWorker\.register\('sw\.js'\)/);
+  const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.display, 'standalone');
+  for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(out, icon.src)), icon.src);
+  assert.ok(fs.existsSync(path.join(out, 'sw.js')));
+  assert.ok(fs.existsSync(path.join(out, 'icons/apple-touch-icon.png')));
   assert.match(index, /<nav class="pager" aria-label="Pages" hidden>/);
   assert.match(index, /<div class="sorter" hidden>/);
   assert.match(index, /<li class="spike" data-created="2026-01-10" data-modified="2026-12-26T12:00:00\.000Z">/);
