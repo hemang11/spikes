@@ -162,12 +162,24 @@ What to explore, in order:
 - Whether we could eventually develop entirely new ways of interacting
   with computers. This is a closing question, not a prediction.
 
-A possible opening (suggested, not yet agreed): your brain has 86 billion
-neurons and the implant listens to about a thousand. How is that enough?
+The opening: how do you train a computer to recognise a movement that
+never happens?
+
+> Imagine you're building Neuralink. You want to teach your algorithm
+> which electrical signals correspond to moving someone's hand to the
+> right. Normally, you could record their brain activity while observing
+> their hand movement. But your patient is paralysed. Their hand never
+> moves.
+>
+> Where does the training data come from? How do you know what they're
+> intending to do? How does the algorithm know when it's wrong?
+
+It introduces machine learning, neuroscience and brain-computer
+interfaces at the same time.
 
 - The obvious answer that breaks: the chip reads thoughts. It reads a
   small sample of electrical spikes and estimates intended movement.
-- Not verified this session: the neuron and electrode counts, what
+- Not verified this session: the electrode count, what
   patients have been shown doing, and how the decoder is trained when the
   arm cannot move.
 - Risk: large channels have already covered the company and the surgery.
