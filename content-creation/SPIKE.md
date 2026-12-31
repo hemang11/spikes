@@ -133,7 +133,80 @@ Both lists use the same **potential score** out of 10. It’s an editorial judge
 
 **Two overlaps.** The QR pitches could form one episode, from a damaged code to Voyager. Wi-Fi offers two experiments, one about transmission through walls and one about reflections.
 
-### 3. Titles: a question people already type
+### 3. The shortlist for the first two videos
+
+Three ideas you picked on 31 December 2026, with your titles. You like
+the first two most, the second above all because it needs deep research.
+
+| # | Title | Stranger clicks? | People type it? | Stays true in a year? |
+|---|---|---|---|---|
+| 1 | How does Neuralink actually work? | Yes | Yes, a lot | Mostly |
+| 2 | How AI Is Changing Mathematics Forever | Yes | As news | Yes, as the question below |
+| 3 | How does Shazam recognise a song in seconds? | Yes | Yes | Yes |
+
+The three ratings are a judgement, not data.
+
+**1. How does Neuralink actually work?**
+
+The question: how can electrical activity inside your brain control a
+computer? The part to dig into most is how a computer learns what someone
+intends to do when that person cannot physically perform the movement.
+
+What to explore, in order:
+
+- What a thought looks like electrically.
+- How neurons communicate.
+- How the original N1 implant recorded activity through 1,024 electrodes.
+- How machine learning translates neural activity into cursor movement.
+- How the brain adapts to a new method of controlling its environment.
+- Whether we could eventually develop entirely new ways of interacting
+  with computers. This is a closing question, not a prediction.
+
+A possible opening (suggested, not yet agreed): your brain has 86 billion
+neurons and the implant listens to about a thousand. How is that enough?
+
+- The obvious answer that breaks: the chip reads thoughts. It reads a
+  small sample of electrical spikes and estimates intended movement.
+- Not verified this session: the neuron and electrode counts, what
+  patients have been shown doing, and how the decoder is trained when the
+  arm cannot move.
+- Risk: large channels have already covered the company and the surgery.
+  Fewer explain the decoding.
+
+**2. How AI Is Changing Mathematics Forever**
+
+The question: if AI learns from humans, how can it discover something no
+human has ever figured out?
+
+> We train language models on books, research papers, mathematical proofs
+> and knowledge accumulated by humanity. But somewhere along the way,
+> these systems develop the ability to produce mathematical discoveries
+> that weren't present in their training material. Where does that new
+> knowledge come from?
+>
+> That's the documentary I'd want to watch.
+
+Rabbit holes:
+
+- What the Riemann Hypothesis actually is.
+- How language models reason about mathematics.
+- How Lean verifies a mathematical proof.
+- How AI can search millions of possible approaches.
+
+- The obvious answer that breaks: it can only remix what it has read.
+- Framed as this question, the video no longer depends on any one claim
+  and should stay true for years.
+- Not verified this session: the claims the idea started from (an
+  Anthropic-assisted Riemann Hypothesis proof claim, OpenAI's reported
+  work on the abc conjecture, Google systems proving open conjectures).
+  The Riemann Hypothesis is not established as solved. Check each claim,
+  and any example used, against a primary source before scripting.
+- Risk: it can drift into philosophy. Follow one concrete case from start
+  to finish.
+
+**3. Shazam.** The scene is worked out in section 1.
+
+### 4. Titles: a question people already type
 
 - A search for a concept ("neural network") is won by an established
   channel. A new channel will not outrank 3Blue1Brown (judgement).
@@ -143,7 +216,7 @@ Both lists use the same **potential score** out of 10. It’s an editorial judge
   passes two tests: a stranger would click it, and people type it.
 - Search demand and existing videos for each title were not checked.
 
-### 4. Platform and AI rules
+### 5. Platform and AI rules
 
 - About forty genres were compared; science and tech came out on top.
   Sponsors pay about $53 per 1,000 views for software and AI, against
@@ -207,9 +280,11 @@ Start making. The intent and the numbers do not conflict: questions about
 everyday technology are also where the search demand and sponsor money
 are.
 
-- **Start with Shazam.** Build a small recogniser so viewers can see why
-  the song with fewer matches wins.
-- **Then QR codes and JPEG.** Both give an experiment viewers can repeat.
+- **Make the first two videos from the shortlist** in section 3. A
+  suggested order: Neuralink, then AI and mathematics once its claims are
+  checked, then Shazam. Start the reading for the second while making
+  the first.
+- **QR codes and JPEG come next.** Their scenes are already worked out.
 - On the first video, log the hours per finished minute and set the real
   pace from that number.
 - On the first three, note the RPM YouTube shows, which countries watch,
@@ -223,7 +298,12 @@ are.
 1. Which of these questions would you enjoy spending weeks on?
 2. Build a small working version on screen, or focus on one experiment
    that reveals how it works?
-3. Does the 1,000-subscriber bar still stand, now that the first month is
+3. Neuralink and AI in mathematics are frontier technology, not the
+   everyday technology in the Intent. Start in that lane anyway, or widen
+   the Intent line?
+4. Which two of the three shortlisted ideas are made first, and in what
+   order?
+5. Does the 1,000-subscriber bar still stand, now that the first month is
    about the routine?
 
 ## Sources
