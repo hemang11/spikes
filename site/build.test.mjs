@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { build, deriveStatus, stripRepeatedHeader, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
+import { build, withToc, deriveStatus, stripRepeatedHeader, parseDoc, parseOrphans, readMinutes, stripHeader, summarize } from './build.mjs';
 
 const NOW = new Date('2026-12-29T12:00:00Z');
 const daysAgo = (days) => new Date(NOW.getTime() - days * 86_400_000);
@@ -331,4 +331,19 @@ test('a document that repeats the spike header loses it, other titles and fields
   const plan = stripRepeatedHeader('# demo: plan\n\n- **Decision:** pursue\n- **Status:** x\n\n## Decision\n\n- **Status:** kept\n', spike);
   assert.ok(plan.startsWith('# demo: plan\n\n- **Decision:** pursue\n\n## Decision'));
   assert.match(plan, /- \*\*Status:\*\* kept/);
+});
+
+test('withToc adds ids and a collapsible contents list', () => {
+  const html = '<h2>Idea</h2><p>a</p><h2>Findings</h2><h3>1. Genre &amp; money</h3><h2>Idea</h2>';
+  const { body, toc } = withToc(html);
+  assert.match(body, /<h2 id="idea">Idea<\/h2>/);
+  assert.match(body, /<h3 id="1-genre-money">/);
+  assert.match(body, /<h2 id="idea-2">Idea<\/h2>/);
+  assert.match(toc, /<details open>\n<summary>On this page<\/summary>/);
+  assert.match(toc, /<li class="l3"><a href="#1-genre-money">1\. Genre &amp; money<\/a><\/li>/);
+});
+
+test('withToc leaves short pages alone', () => {
+  const html = '<h2>One</h2><h2>Two</h2>';
+  assert.deepEqual(withToc(html), { body: html, toc: '' });
 });

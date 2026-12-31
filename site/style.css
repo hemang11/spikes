@@ -542,3 +542,57 @@ footer p {
   color: var(--link);
   font-weight: 600;
 }
+
+/* Contents list in the right margin. It is fixed beside the 820px column, so
+   the column, header and footer stay where they are on every page. */
+.toc {
+  display: none;
+}
+
+@media (min-width: 1340px) {
+  .toc {
+    display: block;
+    position: fixed;
+    top: 48px;
+    left: calc(50% + 410px + 24px);
+    width: 220px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .toc summary {
+    margin: 0 0 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .toc ul {
+    margin: 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+    border-left: 1px solid var(--line);
+  }
+
+  .toc li {
+    margin: 0 0 6px;
+  }
+
+  .toc li.l3 {
+    padding-left: 12px;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--text);
+  }
+}

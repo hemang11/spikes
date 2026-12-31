@@ -877,8 +877,44 @@ ${rows}
   return `${listing}\n<section class="preview">\n${fileContent(spike, shown, out)}\n</section>`;
 }
 
+const TOC_MIN = 3;
+
+/**
+ * Gives every h2 and h3 in a rendered page an id and returns the page with a
+ * contents list for the right-hand margin. Pages with fewer than TOC_MIN
+ * headings get no list.
+ */
+export function withToc(html) {
+  const seen = new Map();
+  const entries = [];
+  const body = html.replace(/<h([23])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/g, (whole, level, attrs, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    if (!text) return whole;
+    let id = /\sid="([^"]+)"/.exec(attrs)?.[1];
+    if (!id) {
+      const base =
+        text
+          .toLowerCase()
+          .replace(/&[a-z0-9#]+;/g, '')
+          .replace(/[^\p{L}\p{N}]+/gu, '-')
+          .replace(/^-+|-+$/g, '') || 'section';
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      id = count ? `${base}-${count + 1}` : base;
+    }
+    entries.push({ level, id, text });
+    return /\sid="/.test(attrs) ? whole : `<h${level}${attrs} id="${id}">${inner}</h${level}>`;
+  });
+  if (entries.length < TOC_MIN) return { body: html, toc: '' };
+  const items = entries
+    .map((entry) => `<li class="l${entry.level}"><a href="#${entry.id}">${entry.text}</a></li>`)
+    .join('\n');
+  return { body, toc: `<nav class="toc" aria-label="On this page">\n<details open>\n<summary>On this page</summary>\n<ul>\n${items}\n</ul>\n</details>\n</nav>\n` };
+}
+
 function renderPage(spike, { out, title, minutes = null, current = null, location = '', content }, options) {
   const rootPath = '../'.repeat(out.split('/').length);
+  const page = withToc(content);
   const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
@@ -889,8 +925,9 @@ ${registryNote(spike)}
 ${docLinks(spike, { local: (to) => hrefFrom(out, to), current })}
 </header>
 ${location ? `<nav class="path" aria-label="Location">${location}</nav>\n` : ''}<article class="doc">
-${content}
-</article>`;
+${page.body}
+</article>
+${page.toc}`;
   return layout({ title, rootPath, body, now: options.now });
 }
 
