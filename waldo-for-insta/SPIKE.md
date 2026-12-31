@@ -1,7 +1,7 @@
 # waldo-for-insta
 
 - **Started:** 2026-12-31
-- **Last updated:** 2026-12-31
+- **Last updated:** 2027-01-01
 - **Status:** active
 
 ## Idea
@@ -30,7 +30,7 @@ Decided so far:
 | Part | Decision |
 |---|---|
 | Name | Champak. "Waldo" was the placeholder and stays only in the folder name |
-| Handle | `@champakbolega` on Instagram. Facebook availability is still unknown. |
+| Handle | `@champakbolega` on Instagram, account created on 1 January 2027. Facebook availability is still unknown. |
 | Platforms | Instagram and Facebook only |
 | Order | Facts first, opinion later |
 | Facts | True, with the source in the caption |
