@@ -6,30 +6,41 @@
 
 ## Idea
 
-A cartoon character, working name **Waldo**, that talks politics on
+A cartoon character named **Champak** that talks politics on
 Instagram and Facebook the way young people talk when nobody is moderating
 themselves. He is blunt, dry, funny and hard to shut up. He takes a side.
 
 Most posts are Reels lasting 20 to 45 seconds. Each covers one idea, with
-a fact first and Waldo's opinion second. The pipeline researches and writes
-the script. You record Waldo's lines in your own voice. The pipeline builds
+a fact first and Champak's opinion second. The pipeline researches and writes
+the script. You record Champak's lines in your own voice. The pipeline builds
 the cartoon around your recording. **Nothing goes live without your explicit
 approval.**
+
+The bio:
+
+```text
+Your digital hamsafar.
+Facts with a pinch of namak.
+Single.
+📍 India
+```
 
 Decided so far:
 
 | Part | Decision |
 |---|---|
+| Name | Champak. "Waldo" was the placeholder and stays only in the folder name |
+| Handle | `@champakbolega` on Instagram. Facebook availability is still unknown. |
 | Platforms | Instagram and Facebook only |
 | Order | Facts first, opinion later |
 | Facts | True, with the source in the caption |
-| Voice | Yours for now: you record every voiceover. Waldo sounds unhinged, funny and one-sided. |
+| Voice | Yours for now: you record every voiceover. Champak sounds unhinged, funny and one-sided. |
 | Target | Whoever holds power, not one party |
-| Identity | A cartoon. Waldo doesn't introduce himself as an AI character in every Reel. |
+| Identity | A cartoon. Champak doesn't introduce himself as an AI character in every Reel. |
 | Honesty | One plain line somewhere findable that he's made with AI tools |
 | Speed | No need to wait for stories to settle, as long as the fact used is confirmed |
 | Your work | Record the narration and approve each finished post. Review allegations about named people closely and give the rest a quick review. |
-| Money | Followers and the Waldo brand first; merch later; no ads target |
+| Money | Followers and the Champak brand first; merch later; no ads target |
 | Legal notice | Avoid that kind of content, or take the post down |
 | Elections | He becomes most active and spreads awareness |
 | Approval | Always yours. No Reel is published without it |
@@ -88,7 +99,7 @@ How he sounds:
   unexpected observation or a genuinely funny contradiction.
 - Being factually correct is necessary, but never sufficient.
 
-The first post is a funny introduction: Waldo says he is not an AI
+The first post is a funny introduction: Champak says he is not an AI
 character, he is your digital hamsafar, and he is single too, just like
 you.
 
@@ -201,9 +212,36 @@ hand.
   Page" (reported).
 
 Not researched: Indian election rules for political and AI-made content,
-what a takedown does once a police complaint exists, and whether the name
-"Waldo" is free to use. Waldo is also a well-known children's book
-character.
+and what a takedown does once a police complaint exists.
+
+### 6. The name Champak
+
+When you checked Instagram on 31 December 2026, both `@champakbolega` and
+`@bolchampak` were available. Your first choice, `@oyechampak`, was taken.
+
+[Champak](https://www.champak.in/pages/our-story) is already an Indian
+children's magazine known for cartoon animals. Its publisher
+[challenged the IPL's use of the name for a robot dog](https://indianexpress.com/article/cities/delhi/ipl-robo-dog-champak-delhi-high-court-9976230/).
+Availability for this character and its merchandise is still unverified.
+
+It is also an ordinary first name, used for a character in the sitcom
+Taarak Mehta Ka Ooltah Chashmah. The name is chosen for the page. Before
+any merchandise, run a trademark search, and keep his look well away from
+the magazine's cartoon animals.
+
+### 7. How Champak performs in a Reel
+
+[Champak](research/champak/AVATAR.png) is a talkative, full-body detective
+simple enough for anyone to draw. His mouth follows your recording. His
+eyes, hands and posture help tell the story, whatever the topic.
+
+In a Reel about delimitation, he addresses the camera, steps aside as the
+actual document fills the screen and points just beside the relevant line.
+Once viewers have read it, he turns back with his take. A raised eyebrow
+or a swing of the hips can deliver the joke.
+
+The [avatar guide](research/champak/AVATAR.md) covers his look and movement.
+You set the tone and scripts after graduation.
 
 ### The numbers
 
@@ -221,6 +259,8 @@ None yet. The ones this spike needs come from running the pipeline:
 
 Pursue as a pipeline test.
 
+- **Test the detective in one short scene.** Check that his gestures
+  read on mute and that viewers can read the line he points to on a phone.
 - **Run in shadow mode first** (the agent's view, not yet agreed). Let
   the pipeline draft one script a day for two to four weeks and publish
   nothing. Check every claim before recording. Track retakes and edits
@@ -234,13 +274,13 @@ Pursue as a pipeline test.
 
 ## Open questions
 
-1. His name. "Waldo" is a placeholder. Suggested: Kauwa, from "jhooth
-   bole kauwa kaate".
-2. Shadow mode before the first post: yes or no, and for how long?
-3. Where should Waldo explain how he's made, in the bio or a pinned post?
+1. Shadow mode before the first post: yes or no, and for how long?
+2. Where should Champak explain how he's made, in the bio or a pinned post?
    This is separate from any disclosure required on a particular Reel.
-4. What does "most active" around elections mean in practice?
-5. What does he look like?
+3. What does "most active" around elections mean in practice?
+4. Is `@champakbolega` available on Facebook too?
+5. "Oye Champak" as the profile's display name, the opening call of each
+   Reel and the hashtag: yes or no?
 
 ## Sources
 
