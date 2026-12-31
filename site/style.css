@@ -90,8 +90,44 @@ h1 a:hover {
 }
 
 .crumbs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 20px;
   font-size: 0.9rem;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.action[hidden] {
+  display: none;
+}
+
+.action:hover {
+  color: var(--text);
+}
+
+.action-note {
+  color: var(--muted);
 }
 
 .crumbs a::before {

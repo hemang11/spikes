@@ -699,6 +699,7 @@ ${body}
 <strong>Shelved</strong> and <strong>graduated</strong> are recorded by hand in <code>ORPHANS.md</code>.</p>
 </footer>
 ${LIVE_SCRIPT}
+${body.includes('class="actions"') ? SHARE_SCRIPT : ''}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('${rootPath}sw.js');
 </script>
@@ -885,6 +886,46 @@ ${rows}
   return `${listing}\n<section class="preview">\n${fileContent(spike, shown, out)}\n</section>`;
 }
 
+// Two page actions beside "All spikes": copy the link, and open the phone's
+// share sheet (WhatsApp and the rest). Both stay hidden until the script has
+// run, and Share appears only where the browser has a share sheet.
+const ICON = (paths) =>
+  `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+
+const SHARE_BUTTON = `<span class="actions"><span class="action-note" aria-live="polite"></span><button class="action" data-action="copy" type="button" aria-label="Copy link" title="Copy link" hidden>${ICON(
+  '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>',
+)}</button><button class="action" data-action="share" type="button" aria-label="Share this page" title="Share" hidden>${ICON(
+  '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+)}</button></span>`;
+
+const SHARE_SCRIPT = `<script>
+(() => {
+  const box = document.querySelector('.actions');
+  if (!box) return;
+  const note = box.querySelector('.action-note');
+  const say = (text) => {
+    note.textContent = text;
+    setTimeout(() => (note.textContent = ''), 2000);
+  };
+  const copy = box.querySelector('[data-action="copy"]');
+  const share = box.querySelector('[data-action="share"]');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', () =>
+      navigator.clipboard.writeText(location.href).then(() => say('Link copied'), () => say('Could not copy')),
+    );
+  }
+  if (navigator.share) {
+    share.hidden = false;
+    share.addEventListener('click', () =>
+      navigator.share({ title: document.title, url: location.href }).catch((error) => {
+        if (error.name !== 'AbortError') say('Could not share');
+      }),
+    );
+  }
+})();
+</script>`;
+
 const TOC_MIN = 3;
 
 /**
@@ -923,7 +964,7 @@ export function withToc(html) {
 function renderPage(spike, { out, title, minutes = null, current = null, location = '', content }, options) {
   const rootPath = '../'.repeat(out.split('/').length);
   const page = withToc(content);
-  const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a></nav>
+  const body = `<nav class="crumbs"><a href="${rootPath}index.html">All spikes</a>${SHARE_BUTTON}</nav>
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
 ${registryNote(spike)}

@@ -166,6 +166,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.match(index, /<li>Plan: pursue<\/li>/);
   assert.match(index, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/);
   assert.match(index, /<link rel="manifest" href="manifest\.webmanifest">/);
+  assert.doesNotMatch(index, /class="actions"/);
   assert.match(index, /serviceWorker\.register\('sw\.js'\)/);
   const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.display, 'standalone');
@@ -183,6 +184,10 @@ test('build writes a page per spike and a browsable view of research/', () => {
 
   // Links in SPIKE.md go to the rendered page, the folder view, or the file itself.
   const page = read('fresh', 'index.html');
+  assert.match(page, /<nav class="crumbs"><a href="\.\.\/index\.html">All spikes<\/a><span class="actions">/);
+  assert.match(page, /data-action="copy"[^>]*aria-label="Copy link"[^>]*hidden/);
+  assert.match(page, /data-action="share"[^>]*aria-label="Share this page"[^>]*hidden/);
+  assert.match(page, /navigator\.share\(\{ title: document\.title, url: location\.href \}\)/);
   assert.match(page, /href="research\/PLAN\.md\.html"/);
   assert.match(page, /href="research\/data\.csv\.html"/);
   assert.match(page, /href="research\/index\.html">all research</);
