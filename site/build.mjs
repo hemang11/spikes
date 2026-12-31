@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
 
 export const IDLE_DAYS = 30;
@@ -1070,9 +1070,10 @@ function main() {
   const root = path.resolve(option('--root') ?? path.join(here, '..'));
   unshallow(root);
 
+  const out = path.resolve(option('--out') ?? path.join(here, 'dist'));
   const result = build({
     root,
-    out: path.resolve(option('--out') ?? path.join(here, 'dist')),
+    out,
     now: option('--now') ? new Date(option('--now')) : new Date(),
   });
 
@@ -1086,6 +1087,7 @@ function main() {
     console.log(`${STATUSES[spike.status].padEnd(16)} ${spike.name.padEnd(24)} last worked on ${spike.lastActivity} (${spike.lastActivitySource})`);
   }
   console.log(`Built ${result.spikes.length} spikes.`);
+  if (!GITHUB_ACTIONS) console.log(`Open ${pathToFileURL(path.join(out, 'index.html')).href}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
