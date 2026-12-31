@@ -1,6 +1,7 @@
 # password-keeper
 
 - **Started:** 2026-11-30
+- **Last updated:** 2026-12-17
 - **Status:** active (research phase)
 
 ## Idea

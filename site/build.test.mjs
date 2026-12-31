@@ -35,7 +35,7 @@ function fixture(files) {
   return root;
 }
 
-test('parseOrphans reads shelved and graduated entries', () => {
+test('parseOrphans reads shelved entries', () => {
   const registry = parseOrphans(`# Orphans
 
 ## old-idea
@@ -44,16 +44,10 @@ test('parseOrphans reads shelved and graduated entries', () => {
 - **Shelved:** 2026-03-01
 - **Why:** Too costly
 - **Revive if:** n/a
-
-## shipped-thing (graduated)
-
-- **Graduated:** 2026-02-01
-- **New repo:** shipped-thing
 `);
   assert.equal(registry.get('old-idea').state, 'shelved');
   assert.equal(registry.get('old-idea').fields.why, 'Too costly');
-  assert.equal(registry.get('shipped-thing').state, 'graduated');
-  assert.equal(registry.get('shipped-thing').fields['new repo'], 'shipped-thing');
+  assert.equal(registry.size, 1);
 });
 
 test('parseDoc reads header fields and ignores headings inside code fences', () => {
@@ -358,4 +352,30 @@ test('withToc adds ids and a collapsible contents list', () => {
 test('withToc leaves short pages alone', () => {
   const html = '<h2>One</h2><h2>Two</h2>';
   assert.deepEqual(withToc(html), { body: html, toc: '' });
+});
+
+test('graduation is read from the SPIKE.md header, not from ORPHANS.md', () => {
+  const header = (extra) => SPIKE('shipped').replace('- **Status:** active\n', `- **Status:** graduated\n${extra}`);
+  const plan = '# shipped: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo.\n';
+  const root = fixture({
+    'shipped/SPIKE.md': header('- **Graduated:** 2026-02-01\n- **New repo:** https://example.com/shipped\n'),
+    'shipped/research/PLAN.md': plan,
+  });
+  const out = path.join(root, 'out');
+  const result = build({ root, out, now: NOW, git: () => [daysAgo(900)] });
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.spikes[0].status, 'graduated');
+  const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(index, /class="badge s-graduated"><span/);
+  assert.match(index, /Graduated 2026-02-01 · New repo: https:\/\/example\.com\/shipped/);
+
+  // A graduated spike needs the date, the new repo and the plan.
+  const bare = fixture({ 'shipped/SPIKE.md': header('') });
+  const warned = build({ root: bare, out: path.join(bare, 'out'), now: NOW, git: () => [] });
+  assert.equal(warned.spikes[0].status, 'graduated');
+  assert.deepEqual(warned.warnings.sort(), [
+    'shipped/: graduated, but research/PLAN.md is missing',
+    'shipped/SPIKE.md: graduated, but header field "graduated" is missing',
+    'shipped/SPIKE.md: graduated, but header field "new repo" is missing',
+  ]);
 });

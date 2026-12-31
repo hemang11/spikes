@@ -28,17 +28,15 @@ export const STATUSES = {
 
 // ---------------------------------------------------------------- parsing
 
-/** ORPHANS.md -> Map(name -> { state: 'shelved' | 'graduated', fields }) */
+/** ORPHANS.md -> Map(name -> { state: 'shelved', fields }). Only shelved spikes are listed there. */
 export function parseOrphans(text) {
   const registry = new Map();
   let current = null;
   for (const line of text.split('\n')) {
     const heading = line.match(/^##\s+(.+?)\s*$/);
     if (heading) {
-      const graduated = /\s+\(graduated\)$/i.test(heading[1]);
-      const name = heading[1].replace(/\s+\(graduated\)$/i, '');
-      current = { state: graduated ? 'graduated' : 'shelved', fields: {} };
-      registry.set(name, current);
+      current = { state: 'shelved', fields: {} };
+      registry.set(heading[1], current);
       continue;
     }
     const field = line.match(FIELD);
@@ -117,7 +115,8 @@ function parseDate(value) {
 // ----------------------------------------------------------------- status
 
 /**
- * ORPHANS.md is the only source for shelved/graduated (a human decision).
+ * Shelved comes from ORPHANS.md and graduated from the SPIKE.md header (both a
+ * human decision).
  * Everything else is derived from how long ago the spike was last worked on.
  */
 export function deriveStatus({ registryState, lastActivity, now }) {
@@ -368,8 +367,16 @@ export function collect({ root, now = new Date(), git = gitDates }) {
     if (entry && headerStatus && !headerStatus.startsWith(entry.state)) {
       warnings.push(`${name}/SPIKE.md: Status is "${doc.fields.status}" but ORPHANS.md says ${entry.state}`);
     }
-    if (!entry && /^(shelved|graduated)/.test(headerStatus)) {
+    if (!entry && headerStatus.startsWith('shelved')) {
       warnings.push(`${name}/SPIKE.md: Status is "${doc.fields.status}" but ORPHANS.md has no entry`);
+    }
+    // Graduation is recorded in the spike's own header, with the plan as the handoff.
+    const graduated = !entry && headerStatus.startsWith('graduated');
+    if (graduated) {
+      for (const key of ['graduated', 'new repo']) {
+        if (!doc.fields[key]) warnings.push(`${name}/SPIKE.md: graduated, but header field "${key}" is missing`);
+      }
+      if (!plan) warnings.push(`${name}/: graduated, but research/PLAN.md is missing`);
     }
 
     const commits = git(root, name);
@@ -394,7 +401,7 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       name,
       title: doc.title ?? name,
       summary: summarize(doc),
-      status: deriveStatus({ registryState: entry?.state, lastActivity, now }),
+      status: deriveStatus({ registryState: entry?.state ?? (graduated ? 'graduated' : undefined), lastActivity, now }),
       started: started ? isoDate(started) : null,
       lastActivity: isoDate(lastActivity),
       lastActivityAt: lastActivity.toISOString(),
@@ -406,7 +413,9 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       planDecision: plan ? (plan.fields.decision ?? 'pending') : null,
       files: countFiles(folders.research),
       hasReport: Boolean(folders.research?.entries.some(isReportFile)),
-      registry: entry?.fields ?? null,
+      registry:
+        entry?.fields ??
+        (graduated ? { graduated: doc.fields.graduated, 'new repo': doc.fields['new repo'] } : null),
       folders,
       byPath,
       docs,
@@ -696,7 +705,7 @@ ${body}
 <footer>
 <p>Built ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without a commit and a
 <strong>dormant</strong> after ${DORMANT_DAYS}, counted from today each time this page is opened.
-<strong>Shelved</strong> and <strong>graduated</strong> are recorded by hand in <code>ORPHANS.md</code>.</p>
+<strong>Shelved</strong> is recorded by hand in <code>ORPHANS.md</code>, <strong>graduated</strong> in the spike's own <code>SPIKE.md</code>.</p>
 </footer>
 ${LIVE_SCRIPT}
 ${body.includes('class="actions"') ? SHARE_SCRIPT : ''}

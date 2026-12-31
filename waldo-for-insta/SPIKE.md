@@ -2,7 +2,9 @@
 
 - **Started:** 2026-12-31
 - **Last updated:** 2027-01-01
-- **Status:** active
+- **Status:** graduated
+- **Graduated:** 2027-01-01
+- **New repo:** https://github.com/hemang11/champakbolega
 
 ## Idea
 
@@ -257,7 +259,9 @@ None yet. The ones this spike needs come from running the pipeline:
 
 ## Recommendation
 
-Pursue as a pipeline test.
+Pursue as a pipeline test. **You graduated the spike on 1 January 2027.**
+The content and the pipeline are built in their own project, starting
+from the [plan](research/PLAN.md).
 
 - **Test the detective in one short scene.** Check that his gestures
   read on mute and that viewers can read the line he points to on a phone.

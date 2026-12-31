@@ -9,8 +9,9 @@ A spike is a folder here where you:
 1. Explore a quick idea or question
 2. Prototype, benchmark, or research it (raw material in `research/`, the
    summary in `SPIKE.md`)
-3. Draft `research/PLAN.md` — the pre-implementation memo that concretes the
-   decision (findings, tradeoffs, chosen approach, go/no-go recommendation)
+3. Decide: pursue or shelve. On graduation, write `research/PLAN.md` from
+   `SPIKE.md` — the handoff memo for whoever builds it (goals, chosen
+   approach, risks, go/no-go criteria)
 
 Spikes are cheap. They exist so curiosity has a place to land without ceremony.
 No build setup or CI per spike (the only tooling here is the status site in
@@ -22,13 +23,13 @@ templates below, so every spike looks the same and agents never have to guess.
 
 ```
 idea → create folder in spikes/ → research / prototype
-     → draft implementation memo
      → decision: pursue or shelve
+     → on pursue: write the plan and hand off to the new repo
 ```
 
 - **Pursue:** the project graduates. From that point it gets its own repo,
   its own workflow, its own conventions. That workflow is custom per project
-  and has **nothing to do with spikes**.
+  and has **nothing to do with spikes**. See **Graduation** below.
 - **Shelve:** most spikes end up here (roughly 95%). That is the normal
   outcome, not the goal. They are not deleted — they are tracked as **orphan
   projects**.
@@ -62,13 +63,26 @@ re-research something you already shelved.
 - **Shelved:** YYYY-MM-DD
 - **Why:** <one or two lines>
 - **Revive if:** <condition, or "n/a">
-
-## <spike-name> (graduated)
-
-- **Summary:** <one line>
-- **Graduated:** YYYY-MM-DD
-- **New repo:** <name or URL>
 ```
+
+`ORPHANS.md` lists shelved spikes only. A graduated spike is not an orphan
+and is never entered there.
+
+## Graduation
+
+A spike graduates when the human decides to build it. Three things happen
+here, in the spike folder:
+
+1. `SPIKE.md` gets **Status** `graduated` and two more header lines:
+   `- **Graduated:** YYYY-MM-DD` and `- **New repo:** <name or URL>`.
+2. `research/PLAN.md` is written from `SPIKE.md`, using the template
+   below. It is the handoff: an agent or person starting in the new repo
+   should be able to work from it alone.
+3. `SPIKE.md` stays as it is, as the record of the research. The plan is
+   made from it and does not replace it.
+
+After that the work happens in the new repo. `PLAN.md` becomes its
+`IMPLEMENTATION.md`, and the folder here is no longer worked on.
 
 ## Conventions
 
@@ -84,7 +98,7 @@ re-research something you already shelved.
 ```
 spikes/
 ├── AGENTS.md            # this file: rules and templates (source of truth)
-├── ORPHANS.md           # registry of shelved and graduated spikes
+├── ORPHANS.md           # registry of shelved spikes
 ├── site/                # status site generator (not a spike)
 ├── package.json         # root `npm run build`, delegates to site/
 ├── wrangler.jsonc       # Cloudflare deploy config for the status site
@@ -93,7 +107,7 @@ spikes/
     ├── SPIKE.md         # required: the summary a person reads
     └── research/        # optional: everything else
         ├── REPORT.html    # optional: the finished write-up, listed first
-        ├── PLAN.md      # optional: the pre-implementation memo
+        ├── PLAN.md      # on graduation: the handoff memo
         └── ...          # raw notes, sources, data, code, prototypes
 ```
 
@@ -114,7 +128,7 @@ does.
   click opens it under the site header and footer. Only a file with
   that name directly inside `research/` is treated as the report, and a
   spike has at most one.
-- `research/PLAN.md` is written once a decision is being made.
+- `research/PLAN.md` is written when the spike graduates, not before.
 - Do not keep a second summary beside these: no extra `SPIKE` files, no
   `SUMMARY.md`, no `reports/` folder. A long write-up produced along the
   way is a research note; name it for what it is (`synthesis.md`).
@@ -217,8 +231,9 @@ Rules:
   answered questions and dropped directions all go in. A research note in
   `research/` that `SPIKE.md` does not yet reflect is unfinished work.
 - Update **Last updated** every time the file changes.
-- **Status** must match `ORPHANS.md` (`shelved` and `graduated` entries live
-  there).
+- **Status** `shelved` must match an entry in `ORPHANS.md`. **Status**
+  `graduated` is recorded here in the header, with the **Graduated** and
+  **New repo** lines, and nowhere else.
 
 ### PLAN.md template
 
@@ -258,8 +273,8 @@ Milestones in order, each with a rough size.
 What must be true to start, and what would make us stop.
 ```
 
-This is the doc that gets converted to `IMPLEMENTATION.md` if the project
-graduates.
+It is written at graduation, from `SPIKE.md`, and gets converted to
+`IMPLEMENTATION.md` in the new repo.
 
 ## Writing for the reader
 
@@ -351,7 +366,10 @@ builds every pull request into `live` and never deploys.
 - The plan's decision is read from `research/PLAN.md` and shown on the spike's
   card.
 - Status shown on the site:
-  - **Shelved / Graduated:** the spike has an entry in `ORPHANS.md`.
+  - **Shelved:** the spike has an entry in `ORPHANS.md`.
+  - **Graduated:** the spike's `SPIKE.md` header says so. The build warns
+    when the **Graduated** date, the **New repo** line or
+    `research/PLAN.md` is missing.
   - **Active:** last commit touching the folder is 30 days old or less.
   - **Idle:** no commit for more than 30 days.
   - **Dormant:** no commit for more than 365 days. This is a label on the
@@ -371,7 +389,7 @@ builds every pull request into `live` and never deploys.
 - The templates in this file are the only formatting reference. Don't copy
   layout from other spikes.
 - Only write inside the current spike folder, plus `ORPHANS.md` when
-  marking a spike shelved or graduated.
+  marking a spike shelved.
 - Inside the spike folder, write only `SPIKE.md` and `research/`.
 - `AGENTS.md` is frozen. Do not edit it unless the human asks for a
   change to it in so many words. If a rule here seems wrong or gets in
@@ -390,7 +408,9 @@ builds every pull request into `live` and never deploys.
   question or changes direction, update `SPIKE.md` before finishing:
   findings, recommendation and open questions. Remove what no longer
   holds; do not just append.
-- When a decision is made: write `research/PLAN.md` from the template.
+- When the human graduates a spike: follow **Graduation** above. Set the
+  header lines and write `research/PLAN.md` from the template. Do not
+  write a plan before that.
 - One report per spike. Never add a second one beside it; update or replace
   it.
 
@@ -406,11 +426,11 @@ The **agent** does the bookkeeping; the **human** makes the call.
   for this spike.
 - Graduation is always human-decided. Agent never marks a spike as pursued on
   its own.
-- An unmarked spike (no ORPHANS.md entry, no graduation note) is assumed
+- An unmarked spike (no `ORPHANS.md` entry, not marked graduated) is assumed
   **still active**. Agents reviewing this folder should flag stale spikes
   (no activity for ~30 days) and ask whether to orphan them.
 
 - When a spike is pursued: convert `PLAN.md` into `IMPLEMENTATION.md` in the
-  new project's repo (not here), note the graduation in `ORPHANS.md`, and
-  follow that project's own custom workflow.
+  new project's repo (not here), and follow that project's own custom
+  workflow. Do this only when the human asks.
 

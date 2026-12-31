@@ -1,5 +1,9 @@
 # Constitutional AI: Harmlessness from AI Feedback
 
+- **Started:** 2026-11-30
+- **Last updated:** 2026-11-30
+- **Status:** active
+
 **Paper:** [arXiv:2212.08073](https://arxiv.org/abs/2212.08073) (Dec 2022, Anthropic)
 **Authors:** Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jared Kaplan, et al.
 
