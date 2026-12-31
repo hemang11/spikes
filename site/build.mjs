@@ -17,7 +17,7 @@ const FIELD = /^- \*\*(.+?):\*\*\s*(.*)$/;
 // Root folders that are tooling, not spikes (this generator lives in site/).
 const NOT_SPIKES = new Set(['site', 'node_modules']);
 
-// Display order on the index page.
+// The statuses a spike can show, in the order of the tally on the index page.
 export const STATUSES = {
   active: 'Active',
   idle: 'Idle',
@@ -411,6 +411,7 @@ export function collect({ root, now = new Date(), git = gitDates }) {
       readMinutes: readMinutes(spikeText),
       openQuestions: (doc.sections.get('open questions') ?? []).filter((line) => /^\d+\.\s/.test(line)).length,
       planDecision: plan ? (plan.fields.decision ?? 'pending') : null,
+      planPath: plan ? planFile.path : null,
       files: countFiles(folders.research),
       hasReport: Boolean(folders.research?.entries.some(isReportFile)),
       registry:
@@ -426,13 +427,8 @@ export function collect({ root, now = new Date(), git = gitDates }) {
     if (!fs.existsSync(path.join(root, name))) warnings.push(`ORPHANS.md: "${name}" has no folder`);
   }
 
-  const order = Object.keys(STATUSES);
-  spikes.sort(
-    (a, b) =>
-      order.indexOf(a.status) - order.indexOf(b.status) ||
-      b.lastActivity.localeCompare(a.lastActivity) ||
-      a.name.localeCompare(b.name),
-  );
+  // Last worked on first, whatever the status.
+  spikes.sort((a, b) => b.lastActivityAt.localeCompare(a.lastActivityAt) || a.name.localeCompare(b.name));
   return { spikes, errors, warnings };
 }
 
@@ -606,16 +602,14 @@ const LIVE_SCRIPT = `<script>
   const list = document.querySelector('.spikes');
   if (list) {
     const SIZE = ${PAGE_SIZE};
-    const ORDER = Object.keys(LABELS);
     const rows = Array.from(list.children);
     const pages = Math.ceil(rows.length / SIZE);
     const sorter = document.querySelector('.sorter');
     const select = sorter.querySelector('select');
     const pager = document.querySelector('.pager');
     const [prev, label, next] = pager.children;
-    const rank = (row) => ORDER.findIndex((status) => row.querySelector('.badge').classList.contains('s-' + status));
     const toggle = sorter.querySelector('button');
-    // d is 1 for the default direction (newest or most active first), -1 for reversed.
+    // d is 1 for the default direction (newest first), -1 for reversed.
     // A spike with no date always sorts last.
     const byDate = (key) => (a, b, d) => {
       const x = a.dataset[key] || '';
@@ -624,12 +618,10 @@ const LIVE_SCRIPT = `<script>
       return d * y.localeCompare(x);
     };
     const SORTS = {
-      status: (a, b, d) => d * (rank(a) - rank(b)) || byDate('modified')(a, b, d),
       modified: byDate('modified'),
       created: byDate('created'),
     };
     const DIRECTIONS = {
-      status: ['Active first', 'Shelved first'],
       modified: ['Newest first', 'Oldest first'],
       created: ['Newest first', 'Oldest first'],
     };
@@ -638,22 +630,22 @@ const LIVE_SCRIPT = `<script>
     const clamp = (value) => Math.min(pages, Math.max(1, value || 1));
     const render = () => {
       const d = reversed ? -1 : 1;
+      rows.sort((a, b) => SORTS[select.value](a, b, d)).forEach((row, i) => {
+        list.appendChild(row);
+        row.hidden = Math.floor(i / SIZE) + 1 !== page;
+      });
       const direction = DIRECTIONS[select.value][reversed ? 1 : 0];
       toggle.textContent = reversed ? '\\u2191' : '\\u2193';
       toggle.title = direction;
       toggle.setAttribute('aria-label', 'Order: ' + direction + '. Click to reverse.');
       toggle.setAttribute('aria-pressed', String(reversed));
-      rows.sort((a, b) => SORTS[select.value](a, b, d)).forEach((row, i) => {
-        list.appendChild(row);
-        row.hidden = Math.floor(i / SIZE) + 1 !== page;
-      });
       label.textContent = 'Page ' + page + ' of ' + pages;
       prev.disabled = page === 1;
       next.disabled = page === pages;
     };
     const read = () => {
       const params = new URLSearchParams(location.search);
-      select.value = SORTS[params.get('sort')] ? params.get('sort') : 'status';
+      select.value = SORTS[params.get('sort')] ? params.get('sort') : 'modified';
       reversed = params.get('dir') === 'asc';
       page = clamp(Number(params.get('page')));
       render();
@@ -661,7 +653,7 @@ const LIVE_SCRIPT = `<script>
     const go = (target) => {
       page = clamp(target);
       const url = new URL(location.href);
-      if (select.value === 'status') url.searchParams.delete('sort');
+      if (select.value === 'modified') url.searchParams.delete('sort');
       else url.searchParams.set('sort', select.value);
       if (reversed) url.searchParams.set('dir', 'asc');
       else url.searchParams.delete('dir');
@@ -725,7 +717,8 @@ function badge(spike) {
 }
 
 /** Returns HTML fragments. Pass `minutes: null` for pages with no prose to time. */
-function metaItems(spike, minutes = spike.readMinutes) {
+/** `base` is the path from the page being written to the spike's own folder. */
+function metaItems(spike, base, minutes = spike.readMinutes) {
   const items = [];
   if (spike.started) items.push(`Started ${spike.started}`);
   items.push(
@@ -733,7 +726,11 @@ function metaItems(spike, minutes = spike.readMinutes) {
   );
   if (minutes) items.push(`${minutes} min read`);
   if (spike.openQuestions) items.push(`${spike.openQuestions} open question${spike.openQuestions === 1 ? '' : 's'}`);
-  if (spike.planDecision) items.push(`Plan: ${esc(spike.planDecision)}`);
+  if (spike.planDecision) {
+    // The plan is the handoff, so the card links straight to it.
+    const text = spike.planDecision.toLowerCase() === 'pursue' ? 'Read the plan' : `Plan: ${esc(spike.planDecision)}`;
+    items.push(`<a href="${base}${encodeURI(docOut(spike.planPath))}">${text}</a>`);
+  }
   return items;
 }
 
@@ -748,7 +745,11 @@ function registryNote(spike) {
   if (fields.shelved) parts.push(`Shelved ${esc(fields.shelved)}`);
   if (fields.graduated) parts.push(`Graduated ${esc(fields.graduated)}`);
   if (fields.why) parts.push(esc(fields.why));
-  if (fields['new repo']) parts.push(`New repo: ${esc(fields['new repo'])}`);
+  if (fields['new repo']) {
+    const repo = fields['new repo'];
+    // A web address is shown as a link; a bare name stays text.
+    parts.push(`New repo: ${/^https?:\/\/\S+$/.test(repo) ? `<a href="${esc(repo)}">${esc(repo)}</a>` : esc(repo)}`);
+  }
   if (fields['revive if'] && fields['revive if'].toLowerCase() !== 'n/a') {
     parts.push(`Revive if: ${esc(fields['revive if'])}`);
   }
@@ -774,10 +775,9 @@ function docLinks(spike, { local, current = null }) {
 
 // Both controls are revealed by the page script: the sorter when there is more
 // than one spike, the pager when there are more than PAGE_SIZE. Without
-// JavaScript the whole list stays visible in build order (by status).
+// JavaScript the whole list stays visible in build order (last worked on first).
 const SORTER = `<div class="sorter" hidden>
 <label>Sort by <select>
-<option value="status">Status</option>
 <option value="modified">Last modified</option>
 <option value="created">Date created</option>
 </select></label>
@@ -803,7 +803,7 @@ function renderIndex(spikes, options) {
 <div class="spike-head"><h2><a href="${spike.name}/index.html">${esc(spike.name)}</a></h2>${badge(spike)}</div>
 ${spike.summary ? `<p class="summary">${esc(spike.summary)}</p>` : ''}
 ${registryNote(spike)}
-<ul class="meta">${metaItems(spike)
+<ul class="meta">${metaItems(spike, `${spike.name}/`)
         .map((item) => `<li>${item}</li>`)
         .join('')}</ul>
 ${docLinks(spike, { local: (out) => hrefFrom('index.html', `${spike.name}/${out}`) })}
@@ -965,7 +965,7 @@ function renderPage(spike, { out, title, minutes = null, current = null, locatio
 <header class="top">
 <div class="spike-head"><h1>${esc(spike.name)}</h1>${badge(spike)}</div>
 ${registryNote(spike)}
-<ul class="meta">${metaItems(spike, minutes)
+<ul class="meta">${metaItems(spike, `${rootPath}${spike.name}/`, minutes)
     .map((item) => `<li>${item}</li>`)
     .join('')}</ul>
 ${docLinks(spike, { local: (to) => hrefFrom(out, to), current })}

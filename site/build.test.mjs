@@ -134,9 +134,9 @@ test('build writes a page per spike and a browsable view of research/', () => {
     result.spikes.map((spike) => [spike.name, spike.status]),
     [
       ['fresh', 'active'],
+      ['dropped', 'shelved'],
       ['quiet', 'idle'],
       ['ancient', 'dormant'],
-      ['dropped', 'shelved'],
     ],
   );
   const fresh = result.spikes[0];
@@ -157,7 +157,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.deepEqual(hrefs.filter((href) => /^https?:/.test(href)), []);
   for (const href of hrefs) assert.ok(exists(href), `broken link on index: ${href}`);
   assert.match(index, /Not worth it/);
-  assert.match(index, /<li>Plan: pursue<\/li>/);
+  assert.match(index, /<li><a href="fresh\/research\/PLAN\.md\.html">Read the plan<\/a><\/li>/);
   assert.match(index, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/);
   assert.match(index, /<link rel="manifest" href="manifest\.webmanifest">/);
   assert.doesNotMatch(index, /class="actions"/);
@@ -367,7 +367,7 @@ test('graduation is read from the SPIKE.md header, not from ORPHANS.md', () => {
   assert.equal(result.spikes[0].status, 'graduated');
   const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(index, /class="badge s-graduated"><span/);
-  assert.match(index, /Graduated 2026-02-01 · New repo: https:\/\/example\.com\/shipped/);
+  assert.match(index, /Graduated 2026-02-01 · New repo: <a href="https:\/\/example\.com\/shipped">https:\/\/example\.com\/shipped<\/a>/);
 
   // A graduated spike needs the date, the new repo and the plan.
   const bare = fixture({ 'shipped/SPIKE.md': header('') });
