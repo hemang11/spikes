@@ -133,7 +133,13 @@ whole folder. Link to a file only where the text needs to point at it.
 
 ## Idea
 
-What the idea is, why it matters, who it is for. A few short paragraphs.
+What is being explored, who it is for, and the constraints and decisions
+so far. A few short paragraphs.
+
+## Intent
+
+Why this is worth doing, and what it should feel like if it works. A few
+lines, in the human's own words.
 
 ## Questions to answer
 
@@ -150,6 +156,10 @@ assumption.
 ### 2. <question or topic>
 
 ...
+
+### The numbers
+
+Only when the spike has a money or market side: costs, income, odds.
 
 ## Recommendation
 
@@ -175,10 +185,37 @@ Rules:
 
 - Keep these headings and this order. Add `###` subsections inside
   **Findings** freely; don't add new `##` sections.
+- Who changes what:
+
+  | Section | Holds | Who changes it |
+  |---|---|---|
+  | Idea | What is being explored, and the decisions so far | The human decides, the agent records |
+  | Intent | Why this is worth doing | Only the human |
+  | Findings | Everything measured, including the money | Research |
+  | Recommendation | What to do, checked against the Intent | The agent proposes, the human decides |
+
+- **Intent** is the human's. An agent may tidy its wording but never
+  rewrites it into research language, replaces it with findings, or
+  changes it because of what the research found. If the human has not
+  given one, ask; do not invent it.
+- **Idea** is the what, not the why. The reason for doing it belongs in
+  **Intent**.
+- When a spike has a money or market side, put costs, income and odds in
+  one **Findings** subsection named "The numbers", apart from the
+  findings about the idea itself. Leave it out otherwise.
+- Check every recommendation against **Intent**. Numbers may rank the
+  options inside it. If they point outside it, say so as a conflict for
+  the human to decide; do not quietly swap the goal.
+- **Intent** is required for new spikes. Older spikes without one are
+  left as they are until they are next worked on.
 - **Related files** is optional. The site already shows `research/`, so add
   it only to point the reader at a specific file.
 - Follow **Writing for the reader** below. `SPIKE.md` is the summary, not
   the research log.
+- Update `SPIKE.md` after every round of research and every decision the
+  human makes, in the same session. New findings, changed numbers,
+  answered questions and dropped directions all go in. A research note in
+  `research/` that `SPIKE.md` does not yet reflect is unfinished work.
 - Update **Last updated** every time the file changes.
 - **Status** must match `ORPHANS.md` (`shelved` and `graduated` entries live
   there).
@@ -336,6 +373,9 @@ builds every pull request into `live` and never deploys.
 - Only write inside the current spike folder, plus `ORPHANS.md` when
   marking a spike shelved or graduated.
 - Inside the spike folder, write only `SPIKE.md` and `research/`.
+- `AGENTS.md` is frozen. Do not edit it unless the human asks for a
+  change to it in so many words. If a rule here seems wrong or gets in
+  the way, say so and wait.
 - Don't commit or push unless the human asks.
 
 ### Tasks
@@ -346,6 +386,10 @@ builds every pull request into `live` and never deploys.
 - Raw research output (agent notes, long source-by-source write-ups, data,
   code) goes in `research/`. Then write `SPIKE.md`, and `research/REPORT.html`
   if one is wanted, fresh for a reader, following **Writing for the reader**.
+- After every round of research, and whenever the human answers an open
+  question or changes direction, update `SPIKE.md` before finishing:
+  findings, recommendation and open questions. Remove what no longer
+  holds; do not just append.
 - When a decision is made: write `research/PLAN.md` from the template.
 - One report per spike. Never add a second one beside it; update or replace
   it.
