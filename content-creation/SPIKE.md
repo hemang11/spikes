@@ -60,80 +60,7 @@ How far to trust each number: **measured** is from a stated dataset;
 **tracker** is vidIQ's public channel pages, 29-30 Dec 2026; **my math**
 is calculated here; **judgement** is an opinion, not data.
 
-### 1. Three episodes already have their key scene
-
-Each has a moment where the obvious answer turns out wrong.
-
-**Episode 1: Why the song with the most matches can be wrong**
-
-[Shazam’s original algorithm](https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf) turns a noisy café recording into dots marking frequencies that stand out over time. Pairs of dots act as fingerprints.
-
-**Proposed scene.** Song A matches four fingerprints. Song B matches three. Make a guess, then check the timing in this simplified example.
-
-| Time in the café clip | Match in Song A | Match in Song B |
-| ---: | ---: | ---: |
-| 1 second | 12 seconds | 41 seconds |
-| 2 seconds | 29 seconds | 42 seconds |
-| 3 seconds | 34 seconds | — |
-| 4 seconds | 68 seconds | 44 seconds |
-
-Subtract the clip time from each match. Song A gives four different starting points. Every match in Song B says the recording started **40 seconds in**. Plot clip time against song time and Song B’s dots line up diagonally, just as in figure 3A of the paper.
-
-**Episode 2: Why shuffling pixels made a JPEG 17.5 times larger**
-
-Shuffle a black-to-white gradient. Same dimensions, same number of pixels of every shade. Should the files be the same size?
-
-**Measured on 31 December 2026.** A 256 × 256 greyscale gradient took 2,542 bytes as a JPEG. Three shuffles took 44,387–44,497 bytes each (Pillow 12.3, quality 85). The ratio is specific to this test.
-
-**Proposed scene.** Rebuild an 8 × 8 patch from stripes, checks and a flat shade. A few patterns recreate the smooth patch. The shuffled one needs many more.
-
-The [discrete cosine transform](https://web.stanford.edu/class/ee398a/handouts/papers/Wallace%20-%20JPEG%20-%201992.pdf#page=4) replaces 64 pixel values with 64 pattern strengths. The count hasn’t changed. JPEG saves space by rounding many strengths to zero and encoding the result efficiently.
-
-**Episode 3: A damaged QR code leads to photographs from Uranus**
-
-**Proposed opening.** Cover part of a printed QR code and scan it again. Where was the missing information hiding?
-
-[QR codes carry extra information](https://www.qrcode.com/en/about/error_correction.html) to correct some damage. Plot five equally spaced points along a straight line on a grid. Hide the line and erase two points, leaving their columns marked. Can you restore them? Now move one point instead. Can you tell which one is wrong?
-
-That’s the intuition behind Reed–Solomon error correction. The same family of codes helped [Voyager 2 send photographs of Uranus home](https://ntrs.nasa.gov/citations/19860056298). End by putting one of those photographs beside a scuffed payment sign at a chai stall.
-
-### 2. The pipeline has twenty questions in two lanes
-
-Both lists use the same **potential score** out of 10. It’s an editorial judgement of curiosity, research depth, storytelling and visual possibilities. We haven’t tested these titles with viewers.
-
-**Everyday technology (the first lane)**
-
-| Video idea | Concept | Potential score | Why someone would click |
-| --- | --- | ---: | --- |
-| How does Shazam recognise a song in seconds? | Fourier analysis and audio fingerprints | 10/10 | You missed the opening and people are talking over the music. How can a few seconds still give the song away? |
-| How does a damaged QR code still work? | Reed–Solomon error correction | 10/10 | Cover part of the code and the whole message can still come back. Where was the missing part stored? |
-| What does JPEG throw away when it shrinks a photo? | Spatial frequencies, rounding and human vision | 10/10 | Put the original beside a much smaller copy. Can you spot what disappeared? |
-| How does Google Maps know there’s a traffic jam? | [Live traffic estimates, prediction and route selection](https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/) | 9.5/10 | In 2020, [one man with 99 phones in a handcart](https://simonweckert.com/googlemapshacks.html) turned a street red on Google Maps. What did the map actually measure? |
-| How does GPS know where you are? | [Trilateration and clock error](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29), [relativity](https://gssc.esa.int/navipedia/index.php/Fundamental_Physics) | 9.5/10 | A clock a millionth of a second fast adds about 300 metres to each distance reading. How does the blue dot land on the right street? |
-| How does Face ID recognise you in the dark? | [Infrared depth sensing and facial recognition](https://support.apple.com/en-us/102381) | 9/10 | Your phone projects thousands of invisible dots. What can the pattern tell it about the shape of your face? |
-| How do noise-cancelling headphones make silence by adding sound? | [Wave interference](https://www.sony.com/electronics/support/articles/00203389) | 9/10 | Why does the roar of a plane fade while you can still hear the person beside you? |
-| How does a contactless card pay without a battery? | [Electromagnetic induction and near-field communication](https://nfc-forum.org/learn/what-nfc-does/) | 8.5/10 | The chip has to power up and answer the reader in a single tap. Where does it get the energy? |
-| How does Wi-Fi get through walls? | [Radio waves, frequency and absorption](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html) | 8.5/10 | A brick wall blocks the light from the next room. Why does it let a video call through? |
-| How does a touchscreen know where your finger is? | [Capacitance and sensor grids](https://onlinedocs.microchip.com/oxy/GUID-7EC2A1B7-D9CD-4812-9F14-AE4A958E4C2F-en-US-8/GUID-2DE8250A-F32E-45BC-8AC7-0E5F4A752865.html) | 8/10 | Pinch to zoom. How does the screen keep track of two moving fingers through a sheet of glass? |
-
-**Science and engineering documentaries (for later)**
-
-| Video idea | Concept | Potential score | Why someone would click |
-| --- | --- | ---: | --- |
-| How did NASA weigh India’s missing water from space? | [Gravity and satellite orbits](https://www.jpl.nasa.gov/news/satellites-unlock-secret-to-northern-indias-vanishing-water/) | 10/10 | The gap between two satellites helped reveal an [estimated 109 trillion litres of groundwater lost in 2002–08](https://grace.jpl.nasa.gov/applications/groundwater/). |
-| How do you make the first flat surface? | [Precision measurement and the three-plate method](https://collection.sciencemuseumgroup.org.uk/objects/co59390/two-whitworth-surface-plates-6-x-4-in-box) | 9.5/10 | A hollow plate fits a bulging one perfectly. How can a third plate expose the illusion? |
-| We can predict an eclipse in 2045. Why can’t we predict the weather that day? | [Chaos and sensitivity to initial conditions](https://www.atmos.albany.edu/daes/atmclasses/atm401/chaos.pdf#page=3) | 10/10 | We can [map the Moon’s shadow](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2045Aug12Tpath.html) decades ahead. What makes a cloud’s shadow so different? |
-| How do you print something smaller than the wavelength of light? | [Diffraction and immersion lithography](https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors) | 9.5/10 | A [chipmaking machine](https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2050i) prints 38-nanometre features with 193-nanometre light. Why put water under the lens? |
-| Can you make traffic faster by closing a road? | [Braess’s paradox and game theory](https://www.cs.cornell.edu/~rafael/networks-html/chapter7.html) | 9/10 | In a model city, opening a shortcut turns everyone’s 65-minute commute into 80 minutes. |
-| How can a tree break the 10-metre limit? | [Atmospheric pressure and tension in water](https://faculty.buffalostate.edu/penaloj/bio408/chapt3water_plant.html) | 8.5/10 | An ordinary straw tops out near 10 metres at sea level. How does a tree lift water 100 metres? |
-| Can you see yellow without any yellow light? | [Colour perception and metamerism](https://msl.cs.uiuc.edu/vr/node182.html) | 9/10 | Magnify a yellow patch on a typical phone screen. The only lights on are red and green. |
-| How can a camera see around corners? | [Reconstructing shapes from laser reflections](https://news.stanford.edu/stories/2019/07/seeing-moving-objects-around-corners) | 9.5/10 | A camera points at a blank wall. How does it track someone jumping out of sight? |
-| How does a QR code know what’s missing? | [Reed–Solomon codes in deep space](https://ntrs.nasa.gov/citations/19860056298) | 10/10 | The maths behind a scuffed payment sign also helped Voyager 2 send pictures of Uranus home. |
-| Why can Wi-Fi be faster in a room full of reflections? | [Multiple antennas and linear algebra](https://web.stanford.edu/~dntse/papers/book121004.pdf#page=343) | 9/10 | Reflections can help a receiver untangle two messages sent simultaneously on the same frequency. |
-
-**Two overlaps.** The QR pitches could form one episode, from a damaged code to Voyager. Wi-Fi offers two experiments, one about transmission through walls and one about reflections.
-
-### 3. The shortlist for the first two videos
+### 1. The shortlist for the first three videos
 
 Three ideas you picked on 31 December 2026, with your titles. You like
 the first two most, the second above all because it needs deep research.
@@ -216,9 +143,83 @@ Rabbit holes:
 - Risk: it can drift into philosophy. Follow one concrete case from start
   to finish.
 
-**3. Shazam.** The scene is worked out in section 1.
+**3. How does Shazam recognise a song in seconds?**
 
-### 4. Titles: a question people already type
+The moment the obvious answer breaks: why the song with the most matches
+can be wrong.
+
+[Shazam’s original algorithm](https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf) turns a noisy café recording into dots marking frequencies that stand out over time. Pairs of dots act as fingerprints.
+
+**Proposed scene.** Song A matches four fingerprints. Song B matches three. Make a guess, then check the timing in this simplified example.
+
+| Time in the café clip | Match in Song A | Match in Song B |
+| ---: | ---: | ---: |
+| 1 second | 12 seconds | 41 seconds |
+| 2 seconds | 29 seconds | 42 seconds |
+| 3 seconds | 34 seconds | — |
+| 4 seconds | 68 seconds | 44 seconds |
+
+Subtract the clip time from each match. Song A gives four different starting points. Every match in Song B says the recording started **40 seconds in**. Plot clip time against song time and Song B’s dots line up diagonally, just as in figure 3A of the paper.
+
+### 2. The pipeline has twenty questions in two lanes
+
+Both lists use the same **potential score** out of 10. It’s an editorial judgement of curiosity, research depth, storytelling and visual possibilities. We haven’t tested these titles with viewers.
+
+**Everyday technology (the first lane)**
+
+| Video idea | Concept | Potential score | Why someone would click |
+| --- | --- | ---: | --- |
+| How does Shazam recognise a song in seconds? | Fourier analysis and audio fingerprints | 10/10 | You missed the opening and people are talking over the music. How can a few seconds still give the song away? |
+| How does a damaged QR code still work? | Reed–Solomon error correction | 10/10 | Cover part of the code and the whole message can still come back. Where was the missing part stored? |
+| What does JPEG throw away when it shrinks a photo? | Spatial frequencies, rounding and human vision | 10/10 | Put the original beside a much smaller copy. Can you spot what disappeared? |
+| How does Google Maps know there’s a traffic jam? | [Live traffic estimates, prediction and route selection](https://blog.google/products-and-platforms/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/) | 9.5/10 | In 2020, [one man with 99 phones in a handcart](https://simonweckert.com/googlemapshacks.html) turned a street red on Google Maps. What did the map actually measure? |
+| How does GPS know where you are? | [Trilateration and clock error](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29), [relativity](https://gssc.esa.int/navipedia/index.php/Fundamental_Physics) | 9.5/10 | A clock a millionth of a second fast adds about 300 metres to each distance reading. How does the blue dot land on the right street? |
+| How does Face ID recognise you in the dark? | [Infrared depth sensing and facial recognition](https://support.apple.com/en-us/102381) | 9/10 | Your phone projects thousands of invisible dots. What can the pattern tell it about the shape of your face? |
+| How do noise-cancelling headphones make silence by adding sound? | [Wave interference](https://www.sony.com/electronics/support/articles/00203389) | 9/10 | Why does the roar of a plane fade while you can still hear the person beside you? |
+| How does a contactless card pay without a battery? | [Electromagnetic induction and near-field communication](https://nfc-forum.org/learn/what-nfc-does/) | 8.5/10 | The chip has to power up and answer the reader in a single tap. Where does it get the energy? |
+| How does Wi-Fi get through walls? | [Radio waves, frequency and absorption](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html) | 8.5/10 | A brick wall blocks the light from the next room. Why does it let a video call through? |
+| How does a touchscreen know where your finger is? | [Capacitance and sensor grids](https://onlinedocs.microchip.com/oxy/GUID-7EC2A1B7-D9CD-4812-9F14-AE4A958E4C2F-en-US-8/GUID-2DE8250A-F32E-45BC-8AC7-0E5F4A752865.html) | 8/10 | Pinch to zoom. How does the screen keep track of two moving fingers through a sheet of glass? |
+
+**Science and engineering documentaries (for later)**
+
+| Video idea | Concept | Potential score | Why someone would click |
+| --- | --- | ---: | --- |
+| How did NASA weigh India’s missing water from space? | [Gravity and satellite orbits](https://www.jpl.nasa.gov/news/satellites-unlock-secret-to-northern-indias-vanishing-water/) | 10/10 | The gap between two satellites helped reveal an [estimated 109 trillion litres of groundwater lost in 2002–08](https://grace.jpl.nasa.gov/applications/groundwater/). |
+| How do you make the first flat surface? | [Precision measurement and the three-plate method](https://collection.sciencemuseumgroup.org.uk/objects/co59390/two-whitworth-surface-plates-6-x-4-in-box) | 9.5/10 | A hollow plate fits a bulging one perfectly. How can a third plate expose the illusion? |
+| We can predict an eclipse in 2045. Why can’t we predict the weather that day? | [Chaos and sensitivity to initial conditions](https://www.atmos.albany.edu/daes/atmclasses/atm401/chaos.pdf#page=3) | 10/10 | We can [map the Moon’s shadow](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2045Aug12Tpath.html) decades ahead. What makes a cloud’s shadow so different? |
+| How do you print something smaller than the wavelength of light? | [Diffraction and immersion lithography](https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors) | 9.5/10 | A [chipmaking machine](https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2050i) prints 38-nanometre features with 193-nanometre light. Why put water under the lens? |
+| Can you make traffic faster by closing a road? | [Braess’s paradox and game theory](https://www.cs.cornell.edu/~rafael/networks-html/chapter7.html) | 9/10 | In a model city, opening a shortcut turns everyone’s 65-minute commute into 80 minutes. |
+| How can a tree break the 10-metre limit? | [Atmospheric pressure and tension in water](https://faculty.buffalostate.edu/penaloj/bio408/chapt3water_plant.html) | 8.5/10 | An ordinary straw tops out near 10 metres at sea level. How does a tree lift water 100 metres? |
+| Can you see yellow without any yellow light? | [Colour perception and metamerism](https://msl.cs.uiuc.edu/vr/node182.html) | 9/10 | Magnify a yellow patch on a typical phone screen. The only lights on are red and green. |
+| How can a camera see around corners? | [Reconstructing shapes from laser reflections](https://news.stanford.edu/stories/2019/07/seeing-moving-objects-around-corners) | 9.5/10 | A camera points at a blank wall. How does it track someone jumping out of sight? |
+| How does a QR code know what’s missing? | [Reed–Solomon codes in deep space](https://ntrs.nasa.gov/citations/19860056298) | 10/10 | The maths behind a scuffed payment sign also helped Voyager 2 send pictures of Uranus home. |
+| Why can Wi-Fi be faster in a room full of reflections? | [Multiple antennas and linear algebra](https://web.stanford.edu/~dntse/papers/book121004.pdf#page=343) | 9/10 | Reflections can help a receiver untangle two messages sent simultaneously on the same frequency. |
+
+**Two overlaps.** The QR pitches could form one episode, from a damaged code to Voyager. Wi-Fi offers two experiments, one about transmission through walls and one about reflections.
+
+**Two more scenes already worked out**
+
+Both have a moment where the obvious answer turns out wrong.
+
+**JPEG: Why shuffling pixels made a JPEG 17.5 times larger**
+
+Shuffle a black-to-white gradient. Same dimensions, same number of pixels of every shade. Should the files be the same size?
+
+**Measured on 31 December 2026.** A 256 × 256 greyscale gradient took 2,542 bytes as a JPEG. Three shuffles took 44,387–44,497 bytes each (Pillow 12.3, quality 85). The ratio is specific to this test.
+
+**Proposed scene.** Rebuild an 8 × 8 patch from stripes, checks and a flat shade. A few patterns recreate the smooth patch. The shuffled one needs many more.
+
+The [discrete cosine transform](https://web.stanford.edu/class/ee398a/handouts/papers/Wallace%20-%20JPEG%20-%201992.pdf#page=4) replaces 64 pixel values with 64 pattern strengths. The count hasn’t changed. JPEG saves space by rounding many strengths to zero and encoding the result efficiently.
+
+**QR codes: A damaged QR code leads to photographs from Uranus**
+
+**Proposed opening.** Cover part of a printed QR code and scan it again. Where was the missing information hiding?
+
+[QR codes carry extra information](https://www.qrcode.com/en/about/error_correction.html) to correct some damage. Plot five equally spaced points along a straight line on a grid. Hide the line and erase two points, leaving their columns marked. Can you restore them? Now move one point instead. Can you tell which one is wrong?
+
+That’s the intuition behind Reed–Solomon error correction. The same family of codes helped [Voyager 2 send photographs of Uranus home](https://ntrs.nasa.gov/citations/19860056298). End by putting one of those photographs beside a scuffed payment sign at a chai stall.
+
+### 3. Titles: a question people already type
 
 - A search for a concept ("neural network") is won by an established
   channel. A new channel will not outrank 3Blue1Brown (judgement).
@@ -228,7 +229,7 @@ Rabbit holes:
   passes two tests: a stranger would click it, and people type it.
 - Search demand and existing videos for each title were not checked.
 
-### 5. Platform and AI rules
+### 4. Platform and AI rules
 
 - About forty genres were compared; science and tech came out on top.
   Sponsors pay about $53 per 1,000 views for software and AI, against
@@ -292,7 +293,7 @@ Start making. The intent and the numbers do not conflict: questions about
 everyday technology are also where the search demand and sponsor money
 are.
 
-- **Make the first two videos from the shortlist** in section 3. A
+- **Make the first three videos from the shortlist** in section 1. A
   suggested order: Neuralink, then AI and mathematics once its claims are
   checked, then Shazam. Start the reading for the second while making
   the first.
@@ -313,7 +314,7 @@ are.
 3. Neuralink and AI in mathematics are frontier technology, not the
    everyday technology in the Intent. Start in that lane anyway, or widen
    the Intent line?
-4. Which two of the three shortlisted ideas are made first, and in what
+4. Which of the three shortlisted ideas is made first, and in what
    order?
 5. Does the 1,000-subscriber bar still stand, now that the first month is
    about the routine?
