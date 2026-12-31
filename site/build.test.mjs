@@ -185,8 +185,8 @@ test('build writes a page per spike and a browsable view of research/', () => {
   // Links in SPIKE.md go to the rendered page, the folder view, or the file itself.
   const page = read('fresh', 'index.html');
   assert.match(page, /<nav class="crumbs"><a href="\.\.\/index\.html">All spikes<\/a><span class="actions">/);
-  assert.match(page, /data-action="copy"[^>]*aria-label="Copy link"[^>]*hidden/);
-  assert.match(page, /data-action="share"[^>]*aria-label="Share this page"[^>]*hidden/);
+  assert.equal(page.match(/<button class="action"/g).length, 1);
+  assert.match(page, /<button class="action" type="button" aria-label="Share this page" title="Share" hidden>/);
   assert.match(page, /navigator\.share\(\{ title: document\.title, url: location\.href \}\)/);
   assert.match(page, /href="research\/PLAN\.md\.html"/);
   assert.match(page, /href="research\/data\.csv\.html"/);
