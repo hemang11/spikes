@@ -380,14 +380,20 @@ export function collect({ root, now = new Date(), git = gitDates }) {
     }
 
     const commits = git(root, name);
-    const headerDate = parseDate(doc.fields['last updated']) ?? parseDate(doc.fields.started);
+    // The header's Last updated line comes first: it is set when the spike is
+    // really edited, while any commit touching the folder moves the git date.
+    const updated = parseDate(doc.fields['last updated']);
+    const startedDate = parseDate(doc.fields.started);
     let lastActivity;
     let lastActivitySource;
-    if (commits.length) {
+    if (updated) {
+      lastActivity = updated;
+      lastActivitySource = 'header';
+    } else if (commits.length) {
       lastActivity = new Date(Math.max(...commits.map((date) => date.getTime())));
       lastActivitySource = 'git';
-    } else if (headerDate) {
-      lastActivity = headerDate;
+    } else if (startedDate) {
+      lastActivity = startedDate;
       lastActivitySource = 'header';
     } else {
       lastActivity = fs.statSync(path.join(dir, 'SPIKE.md')).mtime;
@@ -695,7 +701,7 @@ function layout({ title, rootPath, body, now }) {
 ${body}
 </main>
 <footer>
-<p>Built ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without a commit and a
+<p>Built ${isoDate(now)}. A spike is <strong>idle</strong> after ${IDLE_DAYS} days without an edit and a
 <strong>dormant</strong> after ${DORMANT_DAYS}, counted from today each time this page is opened.
 <strong>Shelved</strong> is recorded by hand in <code>ORPHANS.md</code>, <strong>graduated</strong> in the spike's own <code>SPIKE.md</code>.</p>
 </footer>
@@ -738,7 +744,7 @@ function registryNote(spike) {
   const fields = spike.registry;
   if (!fields) {
     return spike.status === 'dormant'
-      ? `<p class="note">No commits for over a year. Shelve it in <code>ORPHANS.md</code> or pick it back up.</p>`
+      ? `<p class="note">Not worked on for over a year. Shelve it in <code>ORPHANS.md</code> or pick it back up.</p>`
       : '';
   }
   const parts = [];

@@ -91,7 +91,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
     'fresh/SPIKE.md': SPIKE(
       'fresh',
       '\nSee [the plan](research/PLAN.md), [data](research/data.csv), [all research](research/) and ![chart](research/chart.png).\n',
-    ),
+    ).replace('2026-01-12', '2026-12-26'),
     'fresh/research/PLAN.md': '# fresh: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo. See [deep dive](deep.md).\n',
     'fresh/research/report.html': '<!DOCTYPE html><title>report</title>',
     'fresh/research/deep.md': '# Deep dive\n\nBack to [notes](../SPIKE.md#idea) and [plan](PLAN.md).\n',
@@ -119,13 +119,15 @@ test('build writes a page per spike and a browsable view of research/', () => {
         },
       ],
     }),
-    'quiet/SPIKE.md': SPIKE('quiet'),
-    'ancient/SPIKE.md': SPIKE('ancient'),
-    'dropped/SPIKE.md': SPIKE('dropped').replace('active', 'shelved'),
+    'quiet/SPIKE.md': SPIKE('quiet').replace('2026-01-12', '2026-09-20'),
+    'ancient/SPIKE.md': SPIKE('ancient').replace('2026-01-12', '2025-11-24'),
+    'dropped/SPIKE.md': SPIKE('dropped').replace('active', 'shelved').replace('2026-01-12', '2026-12-24'),
     'site/ignored.txt': 'tooling folders are not spikes',
   });
   const out = path.join(root, 'site', 'dist');
-  const ages = { fresh: [3, 20], quiet: [100], ancient: [400], dropped: [5] };
+  // The header's Last updated line sets the age (3, 100, 400 and 5 days). The
+  // commit dates differ on purpose: a commit alone does not move a spike.
+  const ages = { fresh: [1, 20], quiet: [2], ancient: [2], dropped: [2] };
   const result = build({ root, out, now: NOW, git: (_root, name) => ages[name].map(daysAgo) });
 
   assert.deepEqual(result.errors, []);
@@ -142,6 +144,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
   const fresh = result.spikes[0];
   assert.equal(fresh.commits, 2);
   assert.equal(fresh.daysSinceActivity, 3);
+  assert.equal(fresh.lastActivitySource, 'header');
   assert.equal(fresh.openQuestions, 2);
   assert.equal(fresh.planDecision, 'pursue');
   assert.equal(fresh.files, 9);
@@ -169,11 +172,11 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.ok(fs.existsSync(path.join(out, 'icons/apple-touch-icon.png')));
   assert.match(index, /<nav class="pager" aria-label="Pages" hidden>/);
   assert.match(index, /<div class="sorter" hidden>/);
-  assert.match(index, /<li class="spike" data-created="2026-01-10" data-modified="2026-12-26T12:00:00\.000Z">/);
+  assert.match(index, /<li class="spike" data-created="2026-01-10" data-modified="2026-12-26T00:00:00\.000Z">/);
   // Live spikes carry a timestamp for the browser to recompute from; shelved ones do not.
   assert.equal((index.match(/class="badge s-[a-z-]+" data-last="/g) ?? []).length, 3);
   assert.match(index, /class="badge s-shelved"><span/);
-  assert.match(index, /Last worked on <span data-ago="2026-12-26T12:00:00\.000Z" title="2026-12-26">3 days ago<\/span><\/li>/);
+  assert.match(index, /Last worked on <span data-ago="2026-12-26T00:00:00\.000Z" title="2026-12-26">3 days ago<\/span><\/li>/);
   assert.match(index, /data-tally="graduated" hidden/);
 
   // Links in SPIKE.md go to the rendered page, the folder view, or the file itself.

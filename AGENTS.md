@@ -230,7 +230,11 @@ Rules:
   human makes, in the same session. New findings, changed numbers,
   answered questions and dropped directions all go in. A research note in
   `research/` that `SPIKE.md` does not yet reflect is unfinished work.
-- Update **Last updated** every time the file changes.
+- Update **Last updated** every time the spike changes: an edit to
+  `SPIKE.md` or to anything in `research/`. The status site reads this
+  line to say when the spike was last worked on, so a stale date makes
+  the spike look older than it is. Do not bump it for a change that is
+  not work on the spike, such as a repo-wide formatting fix.
 - **Status** `shelved` must match an entry in `ORPHANS.md`. **Status**
   `graduated` is recorded here in the header, with the **Graduated** and
   **New repo** lines, and nowhere else.
@@ -370,9 +374,12 @@ builds every pull request into `live` and never deploys.
   - **Graduated:** the spike's `SPIKE.md` header says so. The build warns
     when the **Graduated** date, the **New repo** line or
     `research/PLAN.md` is missing.
-  - **Active:** last commit touching the folder is 30 days old or less.
-  - **Idle:** no commit for more than 30 days.
-  - **Dormant:** no commit for more than 365 days. This is a label on the
+  - "Last worked on" is the **Last updated** line in the `SPIKE.md`
+    header. Only when that line is missing does the site fall back to the
+    last commit touching the folder.
+  - **Active:** last worked on 30 days ago or less.
+  - **Idle:** not worked on for more than 30 days.
+  - **Dormant:** not worked on for more than 365 days. This is a label on the
     site only. Nothing writes to `ORPHANS.md` automatically; shelving still
     needs the human's call and a reason.
 - Run locally: `cd site && npm ci && npm test && npm run build`, then open
