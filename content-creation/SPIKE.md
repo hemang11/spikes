@@ -2,7 +2,9 @@
 
 - **Started:** 2026-12-30
 - **Last updated:** 2027-01-01
-- **Status:** active
+- **Status:** graduated
+- **Graduated:** 2027-01-01
+- **New repo:** https://github.com/hemang11/TheFourthShape
 
 ## Idea
 
@@ -13,9 +15,9 @@ is told through off-camera narration, in English for now.
 
 Decided so far:
 
-- The channel is called **Fourth Shape**, with the handle `@fourthshape`.
-  On 1 January 2027 no YouTube channel was found at that handle; the
-  channel is not yet created.
+- The channel is called **Fourth Shape**. It was created on 1 January
+  2027 at [youtube.com/@FourthShape](https://www.youtube.com/@FourthShape),
+  with the logo, banner and bio in place and no videos yet.
 - The [profile picture](research/profile.png) and [full logo](research/avatar.png)
   use two black discs and one orange disc on an off-white background.
   The space between them forms the fourth shape, a play button.
@@ -311,7 +313,9 @@ Veritasium, 3Blue1Brown or ColdFusion.
 
 ## Recommendation
 
-Start making. The intent and the numbers do not conflict: questions about
+Start making. **You graduated the spike on 1 January 2027**; the videos
+are made in their own project, starting from the
+[plan](research/PLAN.md). The intent and the numbers do not conflict: questions about
 everyday technology are also where the search demand and sponsor money
 are.
 
@@ -366,4 +370,5 @@ Every figure is cited in the [research notes](research/). Key sources:
 
 ## Related files
 
+- [Plan](research/PLAN.md)
 - [Research](research/): raw notes from both research rounds.
