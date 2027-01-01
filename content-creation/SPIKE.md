@@ -1,7 +1,7 @@
 # content-creation
 
 - **Started:** 2026-12-30
-- **Last updated:** 2026-12-31
+- **Last updated:** 2027-01-01
 - **Status:** active
 
 ## Idea
@@ -13,6 +13,12 @@ is told through off-camera narration, in English for now.
 
 Decided so far:
 
+- The channel is called **Fourth Shape**, with the handle `@fourthshape`.
+  On 1 January 2027 no YouTube channel was found at that handle; the
+  channel is not yet created.
+- The [profile picture](research/profile.png) and [full logo](research/avatar.png)
+  use two black discs and one orange disc on an off-white background.
+  The space between them forms the fourth shape, a play button.
 - Everyday technology first. Science and engineering documentaries come
   later; widen only if the first lane does not work.
 - The title is the question. The concept's name goes inside the video,
@@ -24,6 +30,20 @@ Decided so far:
 - Income target: about INR 2.5 lakh a month, in time.
 - Continue if the channel has at least 1,000 subscribers after ten
   videos.
+
+**YouTube bio**
+
+> Somewhere above your head, atomic clocks are orbiting the Earth.
+>
+> Your food app is using them to track your dinner.
+>
+> When did that start feeling normal?
+>
+> Most of us use thousands of things we couldn't begin to explain. I'm one of those people.
+>
+> So I spend weeks trying to understand one, then show you what I found.
+>
+> P.S. There are only three shapes in the logo. Your brain drew the fourth.
 
 ## Intent
 
