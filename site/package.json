@@ -8,7 +8,10 @@
     "test": "node --test"
   },
   "dependencies": {
-    "marked": "^15.0.0"
+    "esbuild": "0.28.2",
+    "flowchart.js": "1.18.1",
+    "marked": "^15.0.0",
+    "mermaid": "13.0.0"
   },
   "engines": {
     "node": ">=22"

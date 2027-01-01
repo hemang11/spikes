@@ -385,6 +385,47 @@ h1 a:hover {
   max-width: 100%;
 }
 
+.diagram-frame {
+  margin: 1em 0 .25em;
+  padding: 12px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.doc .diagram-frame img.diagram {
+  display: block;
+  max-width: none;
+  margin-inline: auto;
+}
+
+.diagram-fit {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  margin-top: .5em;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .85rem;
+}
+
+.diagram-fit:not([hidden]) + .diagram-frame {
+  margin-top: .25em;
+}
+
+.diagram-view:has(.diagram-fit input:checked) img.diagram {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-source summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .85rem;
+}
+
 footer {
   margin-top: 48px;
   padding-bottom: 48px;

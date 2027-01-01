@@ -85,7 +85,7 @@ test('readMinutes counts prose at 220 words per minute and skips code', () => {
   assert.equal(readMinutes(`intro\n\`\`\`\n${'code '.repeat(900)}\n\`\`\`\n`), 1);
 });
 
-test('build writes a page per spike and a browsable view of research/', () => {
+test('build writes a page per spike and a browsable view of research/', async () => {
   const root = fixture({
     'ORPHANS.md': '# Orphans\n\n## dropped\n\n- **Shelved:** 2026-06-01\n- **Why:** Not worth it\n',
     'fresh/SPIKE.md': SPIKE(
@@ -128,7 +128,7 @@ test('build writes a page per spike and a browsable view of research/', () => {
   // The header's Last updated line sets the age (3, 100, 400 and 5 days). The
   // commit dates differ on purpose: a commit alone does not move a spike.
   const ages = { fresh: [1, 20], quiet: [2], ancient: [2], dropped: [2] };
-  const result = build({ root, out, now: NOW, git: (_root, name) => ages[name].map(daysAgo) });
+  const result = await build({ root, out, now: NOW, git: (_root, name) => ages[name].map(daysAgo) });
 
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings, []);
@@ -264,7 +264,74 @@ test('build writes a page per spike and a browsable view of research/', () => {
   assert.equal(status.spikes[0].hasReport, true);
 });
 
-test('a markdown report is the first row of the research view and opens as its own page', () => {
+test('diagram fences render in notes, research documents, and folder previews', async (t) => {
+  const graph = 'flowchart LR\n  A[Receive] --> B[Render]';
+  const mermaid = ['```mermaid', graph, '```'].join('\n');
+  const flowchart = ['```flowchart', graph, '```'].join('\n');
+  const legacyFlowchart = ['```flowchart', 'st=>start: Start', 'e=>end: End', 'st->e', '```'].join('\n');
+  const invalid = ['```mermaid', 'unknown syntax 1 < 2', '```'].join('\n');
+  const ordinaryCode = ['```js', 'const mermaid = a < b;', '```'].join('\n');
+  const root = fixture({
+    'demo/SPIKE.md': SPIKE('demo', [mermaid, mermaid, ordinaryCode].join('\n\n')),
+    'demo/research/charts/steps.md': flowchart,
+    'demo/research/workbooks/steps.ipynb': JSON.stringify({
+      cells: [{ cell_type: 'markdown', source: mermaid }],
+    }),
+    'demo/research/plain.md': ordinaryCode,
+    'demo/research/bad.md': invalid,
+    'demo/research/legacy/chart.md': legacyFlowchart,
+    'demo/research/code.ipynb': JSON.stringify({
+      cells: [{ cell_type: 'code', source: mermaid, outputs: [] }],
+    }),
+  });
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const out = path.join(root, 'out');
+  const result = await build({ root, out, now: NOW, git: () => [] });
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.warnings.some((warning) => warning.includes('bad.md')), 'missing warning for invalid diagram');
+  const read = (file) => fs.readFileSync(path.join(out, file), 'utf8');
+  const loader = /<script\b[^>]*\bsrc="([^"]*\bdiagrams\.js)"[^>]*>/g;
+  for (const [file, count] of [
+    ['demo/index.html', 2],
+    ['demo/research/charts/steps.md.html', 1],
+    ['demo/research/charts/index.html', 1],
+    ['demo/research/workbooks/steps.ipynb.html', 1],
+    ['demo/research/workbooks/index.html', 1],
+  ]) {
+    const page = read(file);
+    const images = [...page.matchAll(/<img\b[^>]*\bsrc="data:image\/svg\+xml([^,]*),([^"]+)"[^>]*>/g)];
+    assert.equal(images.length, count, file);
+    for (const [, encoding, data] of images) {
+      const svg = encoding.includes(';base64') ? Buffer.from(data, 'base64').toString('utf8') : decodeURIComponent(data);
+      assert.match(svg, /<svg\b/, file);
+      assert.match(svg, />Receive<\/text>/, file);
+      assert.match(svg, />Render<\/text>/, file);
+      assert.match(svg, /class="edge [^"]*flowchart-link[^"]*"[^>]*>\s*<path\b/, file);
+    }
+    const sources = [...page.matchAll(/<details class="diagram-source">\s*<summary>Diagram source<\/summary>\s*<pre><code class="language-(?:mermaid|flowchart)">[\s\S]*?<\/code><\/pre>\s*<\/details>/g)];
+    assert.equal(sources.length, count, file);
+    assert.doesNotMatch(page, loader, file);
+  }
+  for (const file of ['demo/research/legacy/chart.md.html', 'demo/research/legacy/index.html']) {
+    const page = read(file);
+    assert.match(page, /<pre><code class="language-flowchart">st=&gt;start: Start/, file);
+    const scripts = [...page.matchAll(loader)];
+    assert.equal(scripts.length, 1, file);
+    const [, src] = scripts[0];
+    assert.doesNotMatch(src, /^(?:\/|[a-z]+:)/i, file);
+    assert.ok(fs.statSync(path.resolve(out, path.dirname(file), src)).isFile(), file);
+  }
+
+  for (const file of ['index.html', 'demo/research/index.html', 'demo/research/plain.md.html', 'demo/research/code.ipynb.html', 'demo/research/bad.md.html']) {
+    const page = read(file);
+    assert.doesNotMatch(page, loader, file);
+    assert.doesNotMatch(page, /<img\b[^>]*\bsrc="data:image\/svg\+xml/, file);
+  }
+  assert.match(read('demo/research/bad.md.html'), /<pre><code class="language-mermaid">unknown syntax 1 &lt; 2/);
+  assert.match(read('demo/index.html'), /<pre><code class="language-js">const mermaid = a &lt; b;/);
+});
+
+test('a markdown report is the first row of the research view and opens as its own page', async () => {
   const root = fixture({
     'solo/SPIKE.md': SPIKE('solo'),
     'solo/research/REPORT.md': '# The answer\n\nSee [notes](notes/a.md).\n',
@@ -272,7 +339,7 @@ test('a markdown report is the first row of the research view and opens as its o
     'solo/research/notes/REPORT.md': '# Not the report: only research/REPORT.md is pinned\n',
   });
   const out = path.join(root, 'out');
-  const result = build({ root, out, now: NOW, git: () => [] });
+  const result = await build({ root, out, now: NOW, git: () => [] });
   assert.deepEqual(result.warnings, []);
   const research = fs.readFileSync(path.join(out, 'solo', 'research', 'index.html'), 'utf8');
   assert.match(research, /<tbody>\n<tr class="report"><td><a href="REPORT\.md\.html">REPORT\.md<\/a><\/td><td>Report<\/td>/);
@@ -284,28 +351,28 @@ test('a markdown report is the first row of the research view and opens as its o
   assert.doesNotMatch(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), />Report</);
 });
 
-test('a folder without SPIKE.md is an error and nothing is written', () => {
+test('a folder without SPIKE.md is an error and nothing is written', async () => {
   const root = fixture({ 'broken/notes.txt': 'no spike file', 'fine/SPIKE.md': SPIKE('fine') });
   const out = path.join(root, 'site', 'dist');
-  const result = build({ root, out, now: NOW, git: () => [] });
+  const result = await build({ root, out, now: NOW, git: () => [] });
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /broken\/: missing SPIKE\.md/);
   assert.equal(fs.existsSync(out), false);
 });
 
-test('without git history the SPIKE.md header date is used, and layout drift is warned', () => {
+test('without git history the SPIKE.md header date is used, and layout drift is warned', async () => {
   const root = fixture({
     'loose/SPIKE.md': SPIKE('loose').replace('- **Status:** active\n', ''),
     'loose/scratch.txt': 'stray',
   });
-  const result = build({ root, out: path.join(root, 'out'), now: NOW, git: () => [] });
+  const result = await build({ root, out: path.join(root, 'out'), now: NOW, git: () => [] });
   assert.equal(result.spikes[0].lastActivity, '2026-01-12');
   assert.equal(result.spikes[0].lastActivitySource, 'header');
   assert.equal(result.spikes[0].status, 'idle');
   assert.equal(result.warnings.length, 2);
 });
 
-test('stray root files, broken links, links out of the folder and page clashes are warned', () => {
+test('stray root files, broken links, links out of the folder and page clashes are warned', async () => {
   const root = fixture({
     'messy/SPIKE.md': SPIKE('messy', '\n[gone](research/missing.md) [up](../other/SPIKE.md) [ok](research/notes.md)\n'),
     'messy/PLAN.md': '# messy: plan\n\n- **Decision:** pursue\n',
@@ -315,7 +382,7 @@ test('stray root files, broken links, links out of the folder and page clashes a
     'messy/research/notes.md.html': '<p>would be overwritten</p>',
   });
   const out = path.join(root, 'out');
-  const result = build({ root, out, now: NOW, git: () => [] });
+  const result = await build({ root, out, now: NOW, git: () => [] });
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings.sort(), [
     'messy/PLAN.md: only SPIKE.md and research/ belong at the spike root (move it into research/)',
@@ -357,7 +424,7 @@ test('withToc leaves short pages alone', () => {
   assert.deepEqual(withToc(html), { body: html, toc: '' });
 });
 
-test('graduation is read from the SPIKE.md header, not from ORPHANS.md', () => {
+test('graduation is read from the SPIKE.md header, not from ORPHANS.md', async () => {
   const header = (extra) => SPIKE('shipped').replace('- **Status:** active\n', `- **Status:** graduated\n${extra}`);
   const plan = '# shipped: plan\n\n- **Decision:** pursue\n\n## Decision\n\nGo.\n';
   const root = fixture({
@@ -365,7 +432,7 @@ test('graduation is read from the SPIKE.md header, not from ORPHANS.md', () => {
     'shipped/research/PLAN.md': plan,
   });
   const out = path.join(root, 'out');
-  const result = build({ root, out, now: NOW, git: () => [daysAgo(900)] });
+  const result = await build({ root, out, now: NOW, git: () => [daysAgo(900)] });
   assert.deepEqual(result.warnings, []);
   assert.equal(result.spikes[0].status, 'graduated');
   const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
@@ -374,7 +441,7 @@ test('graduation is read from the SPIKE.md header, not from ORPHANS.md', () => {
 
   // A graduated spike needs the date, the new repo and the plan.
   const bare = fixture({ 'shipped/SPIKE.md': header('') });
-  const warned = build({ root: bare, out: path.join(bare, 'out'), now: NOW, git: () => [] });
+  const warned = await build({ root: bare, out: path.join(bare, 'out'), now: NOW, git: () => [] });
   assert.equal(warned.spikes[0].status, 'graduated');
   assert.deepEqual(warned.warnings.sort(), [
     'shipped/: graduated, but research/PLAN.md is missing',

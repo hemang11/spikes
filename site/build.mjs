@@ -6,7 +6,9 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { Marked } from 'marked';
+import { Marked, Renderer } from 'marked';
+import { build as bundle } from 'esbuild';
+import { diagramRenderer } from './diagrams.mjs';
 
 export const IDLE_DAYS = 30;
 export const DORMANT_DAYS = 365;
@@ -514,11 +516,27 @@ function hrefFrom(fromOut, toOut) {
     .join('/');
 }
 
-function renderMarkdown(markdown, { spike, docPath }) {
+function renderMarkdown(markdown, { spike, docPath, renderDiagram }) {
   const from = docOut(docPath);
   const marked = new Marked({
     gfm: true,
+    async: true,
+    renderer: {
+      code(token) {
+        const source = Renderer.prototype.code.call(this, token);
+        if (token.legacyFlowchart) return `<div data-flowchart>${source}</div>\n`;
+        if (token.diagramError) return `<p class="note">Could not render this diagram.</p>\n${source}`;
+        if (!token.diagram) return source;
+        const { src, width, height, alt } = token.diagram;
+        return `<div class="diagram-view">
+<label class="diagram-fit" hidden><input type="checkbox"> Fit to width</label>
+<div class="diagram-frame" tabindex="0" role="region" aria-label="Diagram"><img class="diagram" width="${width}" height="${height}" alt="${esc(alt)}" src="${src}"></div>
+<details class="diagram-source"><summary>Diagram source</summary>${source}</details>
+</div>\n`;
+      },
+    },
     walkTokens(token) {
+      if (token.type === 'code') return renderDiagram(token, `${spike.name}/${docPath}`);
       if (token.type !== 'link' && token.type !== 'image') return;
       if (isExternal(token.href)) return;
       const target = resolveRef(docPath, token.href);
@@ -555,11 +573,11 @@ function notebookProse(text) {
 }
 
 /** Jupyter notebook as static HTML: markdown cells, code cells, and their saved outputs. */
-function renderNotebook(text, context) {
+async function renderNotebook(text, context) {
   const cells = parseNotebook(text);
   if (!cells) return '<p class="note">This notebook could not be read.</p>';
-  return cells
-    .map((cell) => {
+  const fragments = await Promise.all(
+    cells.map((cell) => {
       const source = cellText(cell.source);
       if (cell.cell_type === 'markdown') return renderMarkdown(source, context);
       if (cell.cell_type !== 'code' || !source.trim()) return '';
@@ -577,14 +595,23 @@ function renderNotebook(text, context) {
         })
         .join('\n');
       return `<div class="cell">\n<pre><code>${esc(source)}</code></pre>\n${outputs}\n</div>`;
-    })
-    .join('\n');
+    }),
+  );
+  return fragments.join('\n');
 }
 
 // The build bakes in ages as of build time. This recomputes them from the
 // current time on page load, so the site stays correct between deploys.
 const LIVE_SCRIPT = `<script>
 (() => {
+  for (const view of document.querySelectorAll('.diagram-view')) {
+    const frame = view.querySelector('.diagram-frame');
+    const image = frame.querySelector('img');
+    const fit = view.querySelector('.diagram-fit');
+    new ResizeObserver(([entry]) => {
+      fit.hidden = Number(image.getAttribute('width')) <= entry.contentRect.width;
+    }).observe(frame);
+  }
   const DAY = 86400000;
   const LABELS = ${JSON.stringify(STATUSES)};
   const days = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / DAY));
@@ -706,6 +733,7 @@ ${body}
 <strong>Shelved</strong> is recorded by hand in <code>ORPHANS.md</code>, <strong>graduated</strong> in the spike's own <code>SPIKE.md</code>.</p>
 </footer>
 ${LIVE_SCRIPT}
+${body.includes('<div data-flowchart>') ? `<script defer src="${rootPath}_assets/diagrams.js"></script>` : ''}
 ${body.includes('class="actions"') ? SHARE_SCRIPT : ''}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('${rootPath}sw.js');
@@ -845,15 +873,15 @@ function trail(nodePath, out) {
 }
 
 /** A file shown in place: rendered, embedded, or offered as a download, by kind. */
-function fileContent(spike, file, out) {
+async function fileContent(spike, file, out, renderDiagram) {
   const raw = esc(hrefFrom(out, file.path));
   const name = esc(file.name);
-  const context = { spike, docPath: file.path };
+  const context = { spike, docPath: file.path, renderDiagram };
   switch (file.kind) {
     case 'md':
       return renderMarkdown(stripRepeatedHeader(spike.docs.get(file.path), spike), context);
     case 'notebook':
-      return `<p class="note">Saved outputs of <code>${name}</code>. <a href="${raw}" download>Download the notebook</a> to run it.</p>\n${renderNotebook(spike.docs.get(file.path), context)}`;
+      return `<p class="note">Saved outputs of <code>${name}</code>. <a href="${raw}" download>Download the notebook</a> to run it.</p>\n${await renderNotebook(spike.docs.get(file.path), context)}`;
     case 'text':
       return `<p class="note"><a href="${raw}">Open the raw file</a></p>\n<pre class="source"><code>${esc(spike.docs.get(file.path))}</code></pre>`;
     case 'html':
@@ -878,7 +906,7 @@ function shownFile(dir) {
  * A folder view: the listing, and when the folder holds a single file, that
  * file shown under it. The report is the first row, marked so it stands out.
  */
-function dirContent(spike, dir, out) {
+async function dirContent(spike, dir, out, renderDiagram) {
   const rows = dir.entries
     .map((entry) => {
       const href = esc(hrefFrom(out, pagePath(entry)));
@@ -898,7 +926,7 @@ ${rows}
 </table>`;
   const shown = shownFile(dir);
   if (!shown) return listing;
-  return `${listing}\n<section class="preview">\n${fileContent(spike, shown, out)}\n</section>`;
+  return `${listing}\n<section class="preview">\n${await fileContent(spike, shown, out, renderDiagram)}\n</section>`;
 }
 
 // One page action beside "All spikes": open the device's share sheet (WhatsApp,
@@ -991,11 +1019,13 @@ function fileMinutes(spike, file) {
 
 // ------------------------------------------------------------------ build
 
-export function build({ root, out, now = new Date(), git = gitDates }) {
+export async function build({ root, out, now = new Date(), git = gitDates }) {
   const result = collect({ root, now, git });
   if (result.errors.length) return result;
 
   const options = { now };
+  const renderDiagram = diagramRenderer(result.warnings);
+  let hasLegacyFlowchart = false;
   const here = path.dirname(fileURLToPath(import.meta.url));
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
@@ -1021,14 +1051,17 @@ export function build({ root, out, now = new Date(), git = gitDates }) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       return file;
     };
-    const page = (spec) => fs.writeFileSync(target(spec.out), renderPage(spike, spec, options));
+    const page = (spec) => {
+      if (spec.content.includes('<div data-flowchart>')) hasLegacyFlowchart = true;
+      fs.writeFileSync(target(spec.out), renderPage(spike, spec, options));
+    };
 
     page({
       out: 'index.html',
       title: `${spike.name}: notes`,
       minutes: spike.readMinutes,
       current: 'SPIKE.md',
-      content: renderMarkdown(stripHeader(spike.docs.get('SPIKE.md')), { spike, docPath: 'SPIKE.md' }),
+      content: await renderMarkdown(stripHeader(spike.docs.get('SPIKE.md')), { spike, docPath: 'SPIKE.md', renderDiagram }),
     });
 
     for (const node of spike.byPath.values()) {
@@ -1041,7 +1074,7 @@ export function build({ root, out, now = new Date(), git = gitDates }) {
           minutes: shown ? fileMinutes(spike, shown) : null,
           current: Object.hasOwn(FOLDERS, node.path) ? node.path : null,
           location: trail(node.path, pageOut),
-          content: dirContent(spike, node, pageOut),
+          content: await dirContent(spike, node, pageOut, renderDiagram),
         });
         continue;
       }
@@ -1054,10 +1087,19 @@ export function build({ root, out, now = new Date(), git = gitDates }) {
           title: `${spike.name}: ${node.path}`,
           minutes: fileMinutes(spike, node),
           location: trail(node.path, pageOut),
-          content: fileContent(spike, node, pageOut),
+          content: await fileContent(spike, node, pageOut, renderDiagram),
         });
       }
     }
+  }
+  if (hasLegacyFlowchart) {
+    await bundle({
+      entryPoints: [path.join(here, 'flowchart-renderer.js')],
+      outfile: path.join(out, '_assets', 'diagrams.js'),
+      bundle: true,
+      minify: true,
+      platform: 'browser',
+    });
   }
   return result;
 }
@@ -1076,7 +1118,7 @@ function unshallow(root) {
   }
 }
 
-function main() {
+async function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -1086,7 +1128,7 @@ function main() {
   unshallow(root);
 
   const out = path.resolve(option('--out') ?? path.join(here, 'dist'));
-  const result = build({
+  const result = await build({
     root,
     out,
     now: option('--now') ? new Date(option('--now')) : new Date(),
@@ -1105,4 +1147,4 @@ function main() {
   if (!GITHUB_ACTIONS) console.log(`Open ${pathToFileURL(path.join(out, 'index.html')).href}`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

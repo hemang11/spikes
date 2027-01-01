@@ -46,6 +46,18 @@ opens a browsable view of the folder, with `REPORT.html` listed first when there
 is one. Everything in the folder is published, except dotfiles, names starting with an underscore, dependency
 folders, key files, and files over 5 MB.
 
+Use a fenced `mermaid` block in spike notes, research Markdown, or a
+notebook Markdown cell. The site builds the diagram into the page. For
+example:
+
+```mermaid
+flowchart LR
+  A[Capture screen] --> B[Choose action] --> C[Click]
+```
+
+For flowchart.js syntax, use a `flowchart` fence. Those diagrams are
+drawn in the browser. If a diagram cannot be drawn, its source stays visible.
+
 > Don't judge the code in `site/`. Code quality doesn't matter here: the site is
 > just a spike too, lol.
 
