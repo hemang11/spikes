@@ -245,6 +245,11 @@ or a swing of the hips can deliver the joke.
 The [avatar guide](research/champak/AVATAR.md) covers his look and movement.
 You set the tone and scripts after graduation.
 
+Changed on 1 January 2027: a Reel is told as a story, with a new shot
+every second or two and Champak inside the scene. The document becomes a
+short proof beat, not the whole Reel. The [plan](research/PLAN.md) has
+the format and how Reels are edited.
+
 ### The numbers
 
 None yet. The ones this spike needs come from running the pipeline:
