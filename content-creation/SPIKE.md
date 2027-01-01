@@ -19,6 +19,8 @@ Decided so far:
 - The [profile picture](research/profile.png) and [full logo](research/avatar.png)
   use two black discs and one orange disc on an off-white background.
   The space between them forms the fourth shape, a play button.
+- The [YouTube banner](research/banner.png) centres the full logo on a
+  2048 × 1152 pixel canvas so it stays visible on phones.
 - Everyday technology first. Science and engineering documentaries come
   later; widen only if the first lane does not work.
 - The title is the question. The concept's name goes inside the video,
